@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-color-mode="light" data-light-theme="light" data-dark-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Repositories</title>
+    <meta name="user-login" content="octocat" />
+    <!--
+      仿 GitHub 新版仓库页 github.com/repos（存储库仪表板，已登录）结构的离线夹具：存储库分组（core/groups）的端到端与单元测试用。
+      按截图仿造：左侧栏（我的贡献 / 我的仓库 / 我的复刻 / 管理员权限、视图）、标题与「新建存储库」、搜索框「contributor:@me」、
+      带外框的列表（「N repositories」、排序「Relevance」、紧凑 / 列表切换）、每行：图标、owner/repo 链接、描述、语言、设置齿轮、复刻数、星标数。
+      真实页面是 React 渲染、类名带哈希；这里的类名都是随意起的（data-fx 只给测试用），识别逻辑不能依赖它们。
+      下面的脚本模拟 React：搜索、点侧栏时先清空列表（加载中），300 毫秒后整块重绘外框。
+    -->
+    <style>
+      body { font: 14px/1.5 -apple-system, "Segoe UI", sans-serif; margin: 0; color: #1f2328; }
+      .x1a { display: flex; }
+      .x2b { width: 240px; padding: 16px; border-right: 1px solid #d1d9e0; }
+      .x2b a { display: block; padding: 4px 8px; color: inherit; text-decoration: none; }
+      main { flex: 1; padding: 24px 48px; max-width: 1232px; }
+      .x3c { display: flex; justify-content: space-between; align-items: center; }
+      .x4d { display: flex; border: 1px solid #d1d9e0; border-radius: 6px; margin: 8px 0 16px; }
+      .x4d input { flex: 1; border: 0; padding: 6px 12px; }
+      .x5e { border: 1px solid #d1d9e0; border-radius: 6px; }
+      .x6f { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #f6f8fa; border-bottom: 1px solid #d1d9e0; }
+      .x6f h2 { font-size: 14px; margin: 0; }
+      .x7g { list-style: none; margin: 0; padding: 0; }
+      .x8h { display: flex; gap: 8px; align-items: center; padding: 8px 16px; border-top: 1px solid #d1d9e0; }
+      .x8h:first-child { border-top: 0; }
+      .x9i { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .x9i a { font-weight: 600; color: inherit; text-decoration: none; }
+      .x0j { color: #59636e; font-size: 12px; margin-left: 8px; }
+      .xak { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+      .xbl { color: #59636e; text-decoration: none; display: inline-flex; gap: 4px; align-items: center; min-width: 48px; }
+    </style>
+  </head>
+  <body class="logged-in env-production page-responsive">
+    <div class="x1a">
+      <div class="x2b" data-fx="sidebar">
+        <a href="/repos?q=contributor%3A%40me" aria-current="page" data-fx="nav-contrib">My contributions</a>
+        <a href="/repos?q=owner%3A%40me" data-fx="nav-mine">My repositories</a>
+        <a href="/repos?q=owner%3A%40me+fork%3Aonly" data-fx="nav-forks">My forks</a>
+        <a href="/repos?q=admin%3A%40me" data-fx="nav-admin">Admin access</a>
+        <div><span>Views</span> <button type="button" aria-label="Create view">+</button></div>
+        <p>No saved views</p>
+      </div>
+      <main>
+        <div data-fx="page">
+          <div class="x3c"><h1 data-fx="title">My contributions</h1><a href="/new">New repository</a></div>
+          <form class="x4d" role="search" data-fx="search" onsubmit="return false">
+            <input type="text" aria-label="Search repositories" name="q" value="contributor:@me" />
+            <button type="submit" aria-label="Search">⌕</button>
+          </form>
+          <div data-fx="results"></div>
+          <p data-fx="tip"><strong>ProTip!</strong> Don't forget you can create saved views to track your most important repositories!</p>
+        </div>
+      </main>
+    </div>
+    <script>
+      const REPOS = [{"owner": "octocat", "name": "alpha-console", "desc": null, "lang": "TypeScript", "color": "#3178c6", "icon": "locked", "admin": true, "forks": 0, "stars": 0}, {"owner": "octocat", "name": "mail-tools", "desc": null, "lang": "Go", "color": "#00ADD8", "icon": "locked", "admin": true, "forks": 0, "stars": 0}, {"owner": "octocat", "name": "api-gateway", "desc": "API 网关", "lang": "Go", "color": "#00ADD8", "icon": "repo", "admin": true, "forks": 0, "stars": 0}, {"owner": "octocat", "name": "GoTools", "desc": "私有工具集", "lang": "Python", "color": "#3572A5", "icon": "locked", "admin": true, "forks": 0, "stars": 0}, {"owner": "octocat", "name": "chat-bot", "desc": "客服机器人", "lang": "JavaScript", "color": "#f1e05a", "icon": "locked", "admin": true, "forks": 0, "stars": 0}, {"owner": "octocat", "name": "WinMulti", "desc": null, "lang": "C#", "color": "#178600", "icon": "locked", "admin": true, "forks": 0, "stars": 0}, {"owner": "octocat", "name": "DeskBox", "desc": "一款免费开源的 Windows 桌面管理器，具有原生风格的 WinUI 3 小部件。", "lang": "C#", "color": "#178600", "icon": "forked", "admin": true, "forks": 523, "stars": 0}, {"owner": "other-dev", "name": "agent-hub", "desc": "多个 AI 代理的桌面工作区", "lang": "TypeScript", "color": "#3178c6", "icon": "repo", "admin": false, "forks": 20, "stars": 196}, {"owner": "octocat", "name": "web-console", "desc": "Web 控制台", "lang": "Python", "color": "#3572A5", "icon": "locked", "admin": true, "forks": 0, "stars": 0}, {"owner": "octocat", "name": "agent-hub", "desc": "多个 AI 代理的桌面工作区", "lang": "TypeScript", "color": "#3178c6", "icon": "forked", "admin": true, "forks": 20, "stars": 0}, {"owner": "octocat", "name": "chat-bot-releases", "desc": "安装包与更新清单", "lang": null, "color": null, "icon": "repo", "admin": true, "forks": 0, "stars": 0}, {"owner": "octocat", "name": "github-groups-config", "desc": "分组配置", "lang": null, "color": null, "icon": "repo", "admin": true, "forks": 0, "stars": 0}]
+      const ICON = {
+        locked: '<svg class="octicon octicon-repo-locked" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4h8v8H4z"></path></svg>',
+        forked: '<svg class="octicon octicon-repo-forked" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4h8v8H4z"></path></svg>',
+        repo: '<svg class="octicon octicon-repo" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4h8v8H4z"></path></svg>'
+      }
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+      function row(r) {
+        const full = r.owner + '/' + r.name
+        return '<li class="x8h">' + ICON[r.icon] +
+          '<div class="x9i"><a href="/' + full + '" data-hovercard-type="repository">' + esc(full) + '</a>' +
+          (r.desc ? '<span class="x0j">' + esc(r.desc) + '</span>' : '') + '</div>' +
+          (r.lang ? '<span><span class="xak" style="background-color: ' + r.color + '"></span><span>' + esc(r.lang) + '</span></span>' : '') +
+          (r.admin ? '<a class="xbl" href="/' + full + '/settings" aria-label="Repository settings"><svg class="octicon octicon-gear" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4h8v8H4z"></path></svg></a>' : '') +
+          '<a class="xbl" href="/' + full + '/forks"><svg class="octicon octicon-repo-forked" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4h8v8H4z"></path></svg>' + r.forks + '</a>' +
+          '<a class="xbl" href="/' + full + '/stargazers"><svg class="octicon octicon-star" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4h8v8H4z"></path></svg>' + r.stars + '</a>' +
+          '</li>'
+      }
+      function matches(r, q) {
+        const words = q.split(/\s+/).filter(w => w && !w.includes(':'))
+        const full = (r.owner + '/' + r.name).toLowerCase()
+        if (/owner:@me/.test(q) && r.owner !== 'octocat') return false
+        if (/fork:only/.test(q) && r.icon !== 'forked') return false
+        return words.every(w => full.includes(w.toLowerCase()))
+      }
+      /** 像 React 那样整块换掉外框（新的元素，旧的丢弃） */
+      function render(q) {
+        const list = REPOS.filter(r => matches(r, q))
+        const results = document.querySelector('[data-fx="results"]')
+        if (list.length === 0) {
+          results.innerHTML = '<div data-fx="blank"><h3>No repositories matched your search.</h3></div>'
+          return
+        }
+        results.innerHTML =
+          '<div class="x5e" data-fx="box">' +
+          '<div class="x6f"><h2 data-fx="count">' + list.length + ' repositories</h2>' +
+          '<div><button type="button" aria-haspopup="true">Relevance</button> ' +
+          '<span role="group" aria-label="View"><button type="button" aria-pressed="true" aria-label="Compact view">▤</button><button type="button" aria-pressed="false" aria-label="List view">☰</button></span></div></div>' +
+          '<ul class="x7g" data-fx="list" aria-label="Repositories">' + list.map(row).join('') + '</ul></div>'
+      }
+      /** 加载中：先清空，300 毫秒后渲染 */
+      function navigate(q, push) {
+        const results = document.querySelector('[data-fx="results"]')
+        results.innerHTML = '<div data-fx="loading" aria-busy="true">Loading…</div>'
+        if (push) history.pushState({}, '', '/repos?q=' + encodeURIComponent(q))
+        document.querySelector('[data-fx="search"] input').value = q
+        setTimeout(() => {
+          render(q)
+          document.dispatchEvent(new Event('soft-nav:end'))
+        }, 300)
+      }
+      document.querySelector('[data-fx="search"]').addEventListener('submit', e => {
+        e.preventDefault()
+        navigate(e.target.q.value, true)
+      })
+      document.querySelector('[data-fx="sidebar"]').addEventListener('click', e => {
+        const a = e.target.closest('a')
+        if (!a) return
+        e.preventDefault()
+        navigate(new URL(a.href).searchParams.get('q') || '', true)
+      })
+      render(new URL(location.href).searchParams.get('q') || 'contributor:@me')
+    </script>
+  </body>
+</html>

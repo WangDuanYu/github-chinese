@@ -1,0 +1,226 @@
+# 推送 v* 标签：检查、打包（Safari 版在 macOS 上打包），创建 GitHub Release；
+# 手动运行：检查、打包（xpi 不签名），产物在运行记录的 Artifacts 里
+name: 发布
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      OUT: .output/release
+      # 推送标签时发布；在标签上手动运行也只打包
+      RELEASE: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+          no-cache: true
+
+      # vitest、tsx、web-ext 在 Node 上运行
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: 安装依赖
+        run: bun install --frozen-lockfile
+
+      - name: 核对版本号
+        id: version
+        run: |
+          version="$(jq -r .version package.json)"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::标签 $GITHUB_REF_NAME 与 package.json 的版本 $version 不符"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: 检查
+        run: |
+          bun run lint
+          bun run compile
+          bun run check:parity
+          bun run check:locale
+          bun run check:locale --locale=zh-TW
+          bun run test
+
+      - name: 打包 zip
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          bun run zip:all
+          bun run lint:firefox
+          mkdir -p "$OUT"
+          for target in chrome edge firefox sources; do
+            cp ".output/github-chinese-$VERSION-$target.zip" "$OUT/"
+          done
+
+      - name: 打包 crx
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
+        run: |
+          if [ -z "$CRX_PRIVATE_KEY" ]; then
+            echo "::warning title=crx::未配置 CRX_PRIVATE_KEY，已用临时私钥，扩展 ID 每次不同"
+            CRX_PRIVATE_KEY="$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048)"
+            export CRX_PRIVATE_KEY
+          fi
+          bun run pack:crx "$OUT/github-chinese-$VERSION-chrome.zip" "$OUT/github-chinese-$VERSION-edge.zip"
+
+      # 先建 Release 草稿：签名后的 xpi 立即存进去，重跑时沿用（AMO 同一版本号只能提交一次）
+      - name: 创建 Release 草稿
+        if: env.RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            flags=(--draft --title "$GITHUB_REF_NAME" --generate-notes --verify-tag)
+            # 带 - 的版本（如 v1.0.0-beta.1）作预发布
+            case "$GITHUB_REF_NAME" in *-*) flags+=(--prerelease) ;; esac
+            gh release create "$GITHUB_REF_NAME" "${flags[@]}"
+          fi
+
+      - name: 打包 xpi
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          name="github-chinese-$VERSION-firefox.xpi"
+          xpi="$OUT/$name"
+          unsigned() {
+            echo "::$1 title=xpi::$2，xpi 未签名"
+            cp "$OUT/github-chinese-$VERSION-firefox.zip" "$xpi"
+          }
+          if [ "$RELEASE" = true ] && gh release download "$GITHUB_REF_NAME" --pattern "$name" --dir "$OUT" 2> /dev/null &&
+            unzip -l "$xpi" | grep -q -E 'META-INF/(cose\.sig|mozilla\.rsa)'; then
+            echo "沿用 Release 中已签名的 $name"
+          elif [ "$RELEASE" != true ]; then
+            unsigned notice 手动运行
+          elif [[ "$VERSION" == *-* ]]; then
+            # Firefox 的版本号去掉 - 之后的部分（1.0.0-beta.1 → 1.0.0），签名会占用正式版的版本号
+            unsigned warning 预发布版本
+          elif [ -z "$WEB_EXT_API_KEY" ] || [ -z "$WEB_EXT_API_SECRET" ]; then
+            unsigned warning '未配置 AMO_JWT_ISSUER、AMO_JWT_SECRET'
+          else
+            # 自行分发（unlisted）：提交 AMO 签名，下载签名包后立即存进 Release 草稿
+            bunx web-ext sign --channel unlisted --source-dir .output/firefox-mv3 --artifacts-dir .output/signed \
+              --upload-source-code "$OUT/github-chinese-$VERSION-sources.zip"
+            mv .output/signed/*.xpi "$xpi"
+            gh release upload "$GITHUB_REF_NAME" "$xpi" --clobber
+          fi
+
+      - name: 校验和
+        working-directory: ${{ env.OUT }}
+        run: |
+          sha256sum -- *.zip *.crx *.xpi > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: 上传产物
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: github-chinese-${{ steps.version.outputs.version }}
+          path: ${{ env.OUT }}/
+          if-no-files-found: error
+
+  # Safari 版：宿主应用（临时签名，不公证），与上面并行
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+          no-cache: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: 安装依赖
+        run: bun install --frozen-lockfile
+
+      - name: 版本号
+        id: version
+        run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: 打包
+        run: |
+          xcodebuild -version
+          bun run build:safari
+          bun run pack:safari --out .output/release
+
+      # Safari 18.4+ 可直接加载扩展目录/压缩包（设置 → 开发者 → 添加临时扩展），
+      # 无需宿主应用；新版 macOS 对未签名宿主应用更严格，这条路径最稳。
+      - name: 打包纯扩展（供添加临时扩展）
+        run: |
+          VERSION=$(jq -r .version package.json)
+          cd .output/safari-mv3
+          zip -qr "../release/github-chinese-${VERSION}-safari.zip" .
+
+      - name: 上传产物
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: github-chinese-${{ steps.version.outputs.version }}-safari
+          path: .output/release/
+          if-no-files-found: error
+
+  # 汇总产物发布 Release；Safari 版打包失败时照常发布，不含 Safari 版
+  publish:
+    needs: [release, safari]
+    if: ${{ !cancelled() && needs.release.result == 'success' && github.event_name == 'push' && github.ref_type == 'tag' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OUT: release
+    steps:
+      - name: 下载产物
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ env.OUT }}
+          merge-multiple: true
+
+      - name: 核对 Safari 版
+        if: needs.safari.result != 'success'
+        run: echo "::warning title=safari::Safari 版打包失败，Release 不含 Safari 版"
+
+      - name: 校验和
+        working-directory: ${{ env.OUT }}
+        run: |
+          sha256sum -- *.zip *.crx *.xpi > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" "$OUT"/* --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false

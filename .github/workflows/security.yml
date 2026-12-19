@@ -1,0 +1,125 @@
+name: 安全扫描
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '26 19 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  semgrep:
+    name: Semgrep · TypeScript 与 Vue
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: 检出项目
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 安装 Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: 安装 Semgrep CE
+        run: python -m pip install --disable-pip-version-check semgrep==1.187.0
+
+      # 固定官方规则版本；不执行规则仓库中的脚本，也不重复下载相同的 JS/TS 规则包。
+      - name: 检出安全规则
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: semgrep/semgrep-rules
+          ref: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+          path: .security-rules
+          persist-credentials: false
+          sparse-checkout: |
+            javascript/browser/security
+            javascript/lang/security
+            javascript/vue/security
+
+      - name: 扫描源代码
+        run: |
+          semgrep scan --strict --metrics=off --disable-version-check \
+            --config .security-rules/javascript/browser/security \
+            --config .security-rules/javascript/lang/security \
+            --config .security-rules/javascript/vue/security \
+            --sarif --output "$RUNNER_TEMP/semgrep.sarif" \
+            src scripts wxt.config.ts
+
+      - name: 上传 Semgrep 结果
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          sarif_file: ${{ runner.temp }}/semgrep.sarif
+          category: semgrep
+
+  trivy:
+    name: Trivy · Bun 依赖
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: 检出项目
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 扫描锁定的依赖版本
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        env:
+          TRIVY_INCLUDE_DEV_DEPS: 'true'
+        with:
+          version: v0.77.0
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          vuln-type: library
+          format: sarif
+          output: ${{ runner.temp }}/trivy.sarif
+          skip-dirs: node_modules,.git,.output,.wxt,.harvest,tests,coverage,test-results,playwright-report
+          cache: 'false'
+          ignore-unfixed: 'false'
+          exit-code: '0'
+          timeout: 10m
+
+      - name: 上传 Trivy 结果
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          sarif_file: ${{ runner.temp }}/trivy.sarif
+          category: trivy
+
+  zizmor:
+    name: zizmor · Actions 与 Dependabot
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: 检出项目
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 扫描并上传结果
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          inputs: .github
+          collect: all
+          strict-collection: 'true'
+          advanced-security: 'true'

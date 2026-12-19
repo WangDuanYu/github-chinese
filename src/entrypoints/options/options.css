@@ -1,0 +1,143 @@
+/* 设置页公共布局：各分区共用的标题、工具栏、操作行、开关列表、列表与空列表 */
+
+/* 切换标签页时页面高度变化：始终留出纵向滚动条的位置，滚动条出现、消失时内容不左右跳动 */
+html {
+  scrollbar-gutter: stable;
+}
+
+.section {
+  display: grid;
+  gap: 12px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gcn-border);
+}
+
+.section > .section-title {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gcn-border);
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-tools {
+  display: flex;
+  gap: 8px;
+}
+
+/* 标签页里的导入、导出：靠右放在最上方 */
+.section > .transfer-tools {
+  justify-content: flex-end;
+}
+
+.switches {
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+  border: 1px solid var(--gcn-border);
+  border-radius: var(--gcn-radius-lg);
+}
+
+/* 只选直接子项：行内的下拉框（列表也是 li）不受影响 */
+.switches > li {
+  padding: 6px 0;
+}
+
+.switches > li + li {
+  border-top: 1px solid var(--gcn-border-muted);
+}
+
+/* 开关列表里的下拉框（替换原链接、检查频率）：名称在左、下拉框在右 */
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field-label {
+  cursor: pointer;
+}
+
+.field-select {
+  min-width: 160px;
+}
+
+/*
+ * 列表（自定义词条、加速源、排除路径、屏蔽规则）：限高（约 10 行），超出时在框内滚动，表头固定在顶部；
+ * 圆角裁切表头与悬停底色
+ */
+.list-frame {
+  /* 表头高度：键盘切换焦点时滚动留出这段，行不被固定的表头遮住 */
+  --list-head: 36px;
+  max-height: min(480px, 60vh);
+  overflow-y: auto;
+  scroll-padding-top: var(--list-head);
+  border: 1px solid var(--gcn-border);
+  border-radius: var(--gcn-radius-lg);
+}
+
+.list-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.list-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--list-head);
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--gcn-fg-muted);
+  background: var(--gcn-bg-muted);
+  border-bottom: 1px solid var(--gcn-border);
+}
+
+/* 单元格里是行内输入框：表头文字与输入框文字对齐（单元格内边距 8 + 边框 1 + 输入框内边距 12） */
+.list-table-inline th {
+  padding: 0 8px 0 21px;
+}
+
+/* 多选：复选框列按内容收窄，表头的全选框与各行的复选框对齐 */
+.list-table .select-cell {
+  width: 1%;
+  padding-right: 0;
+}
+
+/* 删除所选：在表头的操作列，与各行的删除按钮对齐 */
+.list-table .bulk-cell {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.list-table-inline th:is(.select-cell, .bulk-cell) {
+  padding-left: 8px;
+}
+
+.blankslate {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--gcn-fg-muted);
+  background: var(--gcn-bg-muted);
+  border: 1px dashed var(--gcn-border);
+  border-radius: var(--gcn-radius-lg);
+}

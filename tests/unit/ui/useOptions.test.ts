@@ -1,0 +1,456 @@
+import { ref } from 'vue'
+import { fakeBrowser } from 'wxt/testing/fake-browser'
+import { REVOKE_DELAY_MS, downloadText } from '../../../src/components/download'
+import { clearToasts } from '../../../src/components/toast'
+import { useSettings } from '../../../src/components/useSettings'
+import { useCustomEntries } from '../../../src/entrypoints/options/useCustomEntries'
+import { useExcludedPaths } from '../../../src/entrypoints/options/useExcludedPaths'
+import { useTextList } from '../../../src/entrypoints/options/useTextList'
+import { EXPORT_FILE_NAME } from '../../../src/shared/custom-entries'
+import {
+  DEFAULT_SETTINGS,
+  customEntriesItem,
+  getCustomEntries,
+  getSettings,
+  settingsItem,
+  updateSettings
+} from '../../../src/shared/settings'
+import { settle, shownToasts, withScope, type Scoped } from './helpers'
+
+const stops: Array<() => void> = []
+
+/** 在作用域内运行，用例结束时停止（共用的设置随最后一个使用者释放，不带到下一个用例） */
+function track<T>(factory: () => T): Scoped<T> {
+  const scope = withScope(factory)
+  stops.push(scope.stop)
+  return scope
+}
+
+function scoped<T>(factory: () => T): T {
+  return track(factory).result
+}
+
+function failStorage(area: 'sync' | 'local', method: 'get' | 'set'): void {
+  vi.spyOn(fakeBrowser.storage[area], method).mockRejectedValue(new Error('存储不可用'))
+}
+
+/** 拦截下载：返回导出的文本 */
+function captureDownload(): { readonly text: () => Promise<string>; readonly click: ReturnType<typeof vi.fn> } {
+  let blob: Blob | undefined
+  vi.spyOn(URL, 'createObjectURL').mockImplementation(value => {
+    blob = value as Blob
+    return 'blob:github-chinese/export'
+  })
+  vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
+  const click = vi.fn()
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+    click(this.download, this.href)
+  })
+  return {
+    text: async () => {
+      if (!blob) throw new Error('未下载')
+      return blob.text()
+    },
+    click
+  }
+}
+
+beforeEach(() => {
+  fakeBrowser.reset()
+})
+
+afterEach(() => {
+  stops.splice(0).forEach(stop => stop())
+  clearToasts()
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+})
+
+describe('useSettings', () => {
+  it('读取存储并跟随变化', async () => {
+    await settingsItem.setValue({ ...DEFAULT_SETTINGS, translateTime: false })
+    const { settings, loaded, ready } = scoped(useSettings)
+    expect(loaded.value).toBe(false)
+    expect(ready.value).toBe(false)
+    await settle()
+    expect(loaded.value).toBe(true)
+    expect(ready.value).toBe(true)
+    expect(settings.value.translateTime).toBe(false)
+
+    await updateSettings({ translateTitle: false })
+    await settle()
+    expect(settings.value.translateTitle).toBe(false)
+  })
+
+  it('写入成功返回 true', async () => {
+    const { settings, update } = scoped(useSettings)
+    await settle()
+    expect(await update({ translateTitle: false })).toBe(true)
+    expect(settings.value.translateTitle).toBe(false)
+    expect((await getSettings()).translateTitle).toBe(false)
+  })
+
+  it('连续写入不丢失', async () => {
+    const { update } = scoped(useSettings)
+    await settle()
+    await Promise.all([update({ translateTime: false }), update({ translateTitle: false }), update({ enabled: false })])
+    expect(await getSettings()).toEqual({
+      ...DEFAULT_SETTINGS,
+      translateTime: false,
+      translateTitle: false,
+      enabled: false
+    })
+  })
+
+  it('写入失败返回 false，之后仍可写入', async () => {
+    const { update } = scoped(useSettings)
+    await settle()
+    const set = vi.spyOn(fakeBrowser.storage.sync, 'set').mockRejectedValueOnce(new Error('配额'))
+    expect(await update({ enabled: false })).toBe(false)
+    expect(await update({ translateTime: false })).toBe(true)
+    expect(set).toHaveBeenCalledTimes(2)
+  })
+
+  it('读取失败', async () => {
+    failStorage('sync', 'get')
+    const { loadFailed, ready, settings } = scoped(useSettings)
+    await settle()
+    expect(loadFailed.value).toBe(true)
+    expect(ready.value).toBe(true)
+    expect(settings.value).toEqual(DEFAULT_SETTINGS)
+  })
+
+  it('同一页面内各处共用一份：只读一次存储，一处写入另一处立即可见，并发写入不互相覆盖', async () => {
+    const get = vi.spyOn(fakeBrowser.storage.sync, 'get')
+    const first = scoped(useSettings)
+    const second = scoped(useSettings)
+    await settle()
+    expect(get).toHaveBeenCalledTimes(1)
+
+    expect(await first.update({ translateTitle: false })).toBe(true)
+    expect(second.settings.value.translateTitle).toBe(false)
+
+    await Promise.all([first.update({ enabled: false }), second.update({ translateTime: false })])
+    expect(await getSettings()).toEqual({
+      ...DEFAULT_SETTINGS,
+      enabled: false,
+      translateTime: false,
+      translateTitle: false
+    })
+    expect(first.settings.value).toEqual(second.settings.value)
+  })
+
+  it('还有使用者时照常跟随；全部结束后停止监听，再次使用时重新读取', async () => {
+    const first = track(useSettings)
+    const second = track(useSettings)
+    await settle()
+    first.stop()
+    await updateSettings({ translateTitle: false })
+    await settle()
+    expect(second.result.settings.value.translateTitle).toBe(false)
+
+    second.stop()
+    await updateSettings({ translateTitle: true })
+    await settle()
+    expect(second.result.settings.value.translateTitle).toBe(false)
+
+    const get = vi.spyOn(fakeBrowser.storage.sync, 'get')
+    const next = scoped(useSettings)
+    await settle()
+    expect(get).toHaveBeenCalledTimes(1)
+    expect(next.settings.value.translateTitle).toBe(true)
+  })
+})
+
+describe('useTextList', () => {
+  /** 条目存在 ref 里；save 写入 ref，fail 为 true 时失败 */
+  function createList(initial: readonly string[], keyOf?: (item: string) => string) {
+    const items = ref<readonly string[]>(initial)
+    const state = { fail: false }
+    const save = vi.fn(async (next: readonly string[]) => {
+      if (state.fail) return false
+      items.value = next
+      return true
+    })
+    const normalize = (value: string): string | undefined => (value.trim() === '' ? undefined : value.trim())
+    const list = scoped(() => useTextList({ items, save, normalize, keyOf }))
+    return { items, state, save, list }
+  }
+
+  it('列表新添加的在前', () => {
+    const { list } = createList(['a', 'b'])
+    expect(list.rows.value).toEqual(['b', 'a'])
+  })
+
+  it('添加、改写、删除：规范化后保存', async () => {
+    const { items, list } = createList(['a'])
+    expect(await list.add(' b ')).toBe(true)
+    expect(items.value).toEqual(['a', 'b'])
+    expect(await list.edit('a', ' c ')).toBe('c')
+    expect(items.value).toEqual(['c', 'b'])
+    expect(await list.remove('b')).toBe(true)
+    expect(items.value).toEqual(['c'])
+    expect(shownToasts()).toEqual([])
+  })
+
+  it('格式错误、已存在：提示，不保存', async () => {
+    const { save, list } = createList(['a', 'b'])
+    expect(await list.add('  ')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'invalidFormat' }])
+    expect(await list.add(' a ')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'exists' }])
+    expect(await list.edit('a', 'b')).toBeUndefined()
+    expect(await list.edit('a', '')).toBeUndefined()
+    expect(save).not.toHaveBeenCalled()
+  })
+
+  it('判重按 keyOf：键相同即已存在；改写时不与自己比较', async () => {
+    const { items, list } = createList(['@octocat'], item => item.toLowerCase())
+    expect(await list.add('@OctoCat')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'exists' }])
+    expect(await list.edit('@octocat', '@OctoCat')).toBe('@OctoCat')
+    expect(items.value).toEqual(['@OctoCat'])
+    expect(shownToasts()).toEqual([])
+  })
+
+  it('改写后不变：不保存，返回规范化后的值，收起之前的提示', async () => {
+    const { save, list } = createList(['a'])
+    await list.add('a')
+    expect(await list.edit('a', ' a ')).toBe('a')
+    expect(save).not.toHaveBeenCalled()
+    expect(shownToasts()).toEqual([])
+  })
+
+  it('保存失败：提示，返回失败；再次成功时收起', async () => {
+    const { items, state, list } = createList(['a'])
+    state.fail = true
+    expect(await list.add('b')).toBe(false)
+    expect(await list.edit('a', 'c')).toBeUndefined()
+    expect(await list.remove('a')).toBe(false)
+    expect(items.value).toEqual(['a'])
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'saveFailed' }])
+    state.fail = false
+    expect(await list.add('b')).toBe(true)
+    expect(shownToasts()).toEqual([])
+  })
+
+  it('行的键：同一条不变；改写后沿用原来的键，保存失败时仍是原值的键', async () => {
+    const { state, list } = createList(['a', 'b'])
+    const a = list.rowKey('a')
+    expect(list.rowKey('a')).toBe(a)
+    expect(list.rowKey('b')).not.toBe(a)
+    await list.edit('a', 'c')
+    expect(list.rowKey('c')).toBe(a)
+    state.fail = true
+    await list.edit('c', 'd')
+    expect(list.rowKey('c')).toBe(a)
+    expect(list.rowKey('d')).not.toBe(a)
+  })
+})
+
+describe('useExcludedPaths', () => {
+  it('载入现有规则，新添加的在前；跟随存储变化（如弹出页排除此页）', async () => {
+    await settingsItem.setValue({ ...DEFAULT_SETTINGS, excludedPaths: ['/settings', '/*/*/wiki'] })
+    const { rows } = scoped(useExcludedPaths)
+    await settle()
+    expect(rows.value).toEqual(['/*/*/wiki', '/settings'])
+    await updateSettings({ excludedPaths: ['/settings', '/*/*/wiki', '/vuejs/core/issues'] })
+    await settle()
+    expect(rows.value).toEqual(['/vuejs/core/issues', '/*/*/wiki', '/settings'])
+  })
+
+  it('添加、改写、删除即时保存；去掉首尾空白', async () => {
+    const { add, edit, remove } = scoped(useExcludedPaths)
+    await settle()
+    expect(await add(' /settings ')).toBe(true)
+    expect(await add('/**/wiki')).toBe(true)
+    expect((await getSettings()).excludedPaths).toEqual(['/settings', '/**/wiki'])
+    expect(await edit('/settings', '/settings/profile')).toBe('/settings/profile')
+    expect(await remove('/**/wiki')).toBe(true)
+    expect((await getSettings()).excludedPaths).toEqual(['/settings/profile'])
+    expect(shownToasts()).toEqual([])
+  })
+
+  it('不以 / 开头 → 格式错误；重复 → 已存在；都不保存', async () => {
+    await settingsItem.setValue({ ...DEFAULT_SETTINGS, excludedPaths: ['/settings'] })
+    const { add } = scoped(useExcludedPaths)
+    await settle()
+    expect(await add('settings')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'invalidFormat' }])
+    expect(await add(' /settings')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'exists' }])
+    expect((await getSettings()).excludedPaths).toEqual(['/settings'])
+  })
+
+  it('写入失败 → 保存失败', async () => {
+    const { add, rows } = scoped(useExcludedPaths)
+    await settle()
+    failStorage('sync', 'set')
+    expect(await add('/settings')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'saveFailed' }])
+    expect(rows.value).toEqual([])
+  })
+
+  it('读取失败 → 加载失败；之后收到设置（其他页面写入）时不再算', async () => {
+    failStorage('sync', 'get')
+    const { loadFailed, rows } = scoped(useExcludedPaths)
+    await settle()
+    expect(loadFailed.value).toBe(true)
+    vi.restoreAllMocks()
+    await settingsItem.setValue({ ...DEFAULT_SETTINGS, excludedPaths: ['/settings'] })
+    await settle()
+    expect(loadFailed.value).toBe(false)
+    expect(rows.value).toEqual(['/settings'])
+  })
+})
+
+describe('useCustomEntries', () => {
+  it('载入并按新旧排序、搜索', async () => {
+    await customEntriesItem.setValue({ Code: '代码', Issues: '议题' })
+    const { rows, total, query } = scoped(useCustomEntries)
+    await settle()
+    expect(total.value).toBe(2)
+    expect(rows.value).toEqual([
+      ['Issues', '议题'],
+      ['Code', '代码']
+    ])
+    query.value = 'code'
+    expect(rows.value).toEqual([['Code', '代码']])
+  })
+
+  it('添加、修改、删除', async () => {
+    const { entries, add, edit, remove } = scoped(useCustomEntries)
+    await settle()
+
+    expect(await add(' Pull  requests ', '拉取请求')).toBe(true)
+    expect(await getCustomEntries()).toEqual({ 'Pull requests': '拉取请求' })
+
+    expect(await edit('Pull requests', 'Pull requests', '合并请求')).toBe(true)
+    expect(entries.value).toEqual({ 'Pull requests': '合并请求' })
+
+    expect(await edit('Pull requests', 'PRs', '合并请求')).toBe(true)
+    expect(await getCustomEntries()).toEqual({ PRs: '合并请求' })
+
+    expect(await remove('PRs')).toBe(true)
+    expect(await getCustomEntries()).toEqual({})
+    expect(shownToasts()).toEqual([])
+  })
+
+  it('保存后通知后台转发给已打开的页面；未保存时不通知', async () => {
+    const send = vi.spyOn(fakeBrowser.runtime, 'sendMessage').mockResolvedValue(undefined as never)
+    const { add } = scoped(useCustomEntries)
+    await settle()
+    expect(await add('Code', '代码')).toBe(true)
+    expect(send).toHaveBeenCalledWith({ type: 'gcn:custom-entries-saved' })
+    send.mockClear()
+    expect(await add('Code', '源码')).toBe(false)
+    expect(send).not.toHaveBeenCalled()
+  })
+
+  it('原文重复 → 已存在；空值 → 格式错误', async () => {
+    await customEntriesItem.setValue({ Code: '代码', Issues: '议题' })
+    const { add, edit } = scoped(useCustomEntries)
+    await settle()
+
+    expect(await add('Code', '源码')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'exists' }])
+    expect(await edit('Issues', 'Code', '议题')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'exists' }])
+    // 同一处的新提示替换旧的
+    expect(await add('  ', '空')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'invalidFormat' }])
+    expect(await getCustomEntries()).toEqual({ Code: '代码', Issues: '议题' })
+  })
+
+  it('导入合法 JSON：合并并提示条数', async () => {
+    await customEntriesItem.setValue({ Code: '代码', Issues: '议题' })
+    const { importText } = scoped(useCustomEntries)
+    await settle()
+    expect(await importText('{"Issues": "问题", "Wiki": "维基", "Bad": 1}')).toBe(true)
+    expect(shownToasts()).toEqual([{ tone: 'success', key: 'imported', params: { count: 2 } }])
+    expect(await getCustomEntries()).toEqual({ Code: '代码', Issues: '问题', Wiki: '维基' })
+  })
+
+  it.each(['not json', '["Code"]', '{"Bad": 1}'])('导入 %j → 格式错误，不写入', async text => {
+    await customEntriesItem.setValue({ Code: '代码' })
+    const { importText } = scoped(useCustomEntries)
+    await settle()
+    expect(await importText(text)).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'invalidFormat' }])
+    expect(await getCustomEntries()).toEqual({ Code: '代码' })
+  })
+
+  it('导入文件；读取失败 → 读取失败', async () => {
+    const { importFile } = scoped(useCustomEntries)
+    await settle()
+    expect(await importFile(new File(['{"Code": "代码"}'], 'entries.json'))).toBe(true)
+    expect(shownToasts()).toEqual([{ tone: 'success', key: 'imported', params: { count: 1 } }])
+
+    const broken = new Blob([])
+    vi.spyOn(broken, 'text').mockRejectedValue(new Error('无法读取'))
+    expect(await importFile(broken)).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'readFailed' }])
+  })
+
+  it('导出为 JSON 文件', async () => {
+    await customEntriesItem.setValue({ Code: '代码' })
+    const download = captureDownload()
+    const { exportFile } = scoped(useCustomEntries)
+    await settle()
+    exportFile()
+    expect(download.click).toHaveBeenCalledWith(EXPORT_FILE_NAME, 'blob:github-chinese/export')
+    expect(JSON.parse(await download.text())).toEqual({ Code: '代码' })
+  })
+
+  it('其他页面修改时同步', async () => {
+    const { entries } = scoped(useCustomEntries)
+    await settle()
+    await customEntriesItem.setValue({ Wiki: '维基' })
+    await settle()
+    expect(entries.value).toEqual({ Wiki: '维基' })
+  })
+
+  it('读取失败 → 加载失败（状态，不弹提示）；写入失败 → 提示保存失败', async () => {
+    failStorage('local', 'get')
+    const { add, loadFailed } = scoped(useCustomEntries)
+    await settle()
+    expect(loadFailed.value).toBe(true)
+    expect(shownToasts()).toEqual([])
+
+    failStorage('local', 'set')
+    expect(await add('Code', '代码')).toBe(false)
+    expect(shownToasts()).toEqual([{ tone: 'danger', key: 'saveFailed' }])
+    expect(loadFailed.value).toBe(true)
+  })
+
+  it('加载失败后收到词条（其他页面写入、本页保存成功）：不再算加载失败', async () => {
+    failStorage('local', 'get')
+    const first = scoped(useCustomEntries)
+    await settle()
+    expect(first.loadFailed.value).toBe(true)
+    await customEntriesItem.setValue({ Wiki: '维基' })
+    await settle()
+    expect(first.loadFailed.value).toBe(false)
+    expect(first.entries.value).toEqual({ Wiki: '维基' })
+
+    const second = scoped(useCustomEntries)
+    await settle()
+    expect(second.loadFailed.value).toBe(true)
+    expect(await second.add('Code', '代码')).toBe(true)
+    expect(second.loadFailed.value).toBe(false)
+  })
+})
+
+describe('downloadText', () => {
+  it('创建链接下载并延迟释放对象 URL', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout'] })
+    const download = captureDownload()
+    downloadText('a.json', '{}')
+    expect(download.click).toHaveBeenCalledWith('a.json', 'blob:github-chinese/export')
+    expect(document.querySelector('a[download]')).toBeNull()
+    expect(URL.revokeObjectURL).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(REVOKE_DELAY_MS)
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:github-chinese/export')
+    expect(await download.text()).toBe('{}')
+  })
+})

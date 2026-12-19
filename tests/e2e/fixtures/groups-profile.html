@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-color-mode="light" data-light-theme="light" data-dark-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>octo-user (Octo User) / Repositories · GitHub</title>
+    <meta name="user-login" content="octo-user" />
+    <!-- 仿 GitHub 个人主页「存储库」标签页（已登录、本人）结构的离线夹具：存储库分组（core/groups）的端到端测试用 -->
+  </head>
+  <body class="logged-in env-production page-responsive">
+    <main>
+      <turbo-frame id="user-profile-frame" target="_top">
+        <div class="position-relative">
+          <div data-fx="filters"><input type="search" placeholder="Find a repository…" aria-label="Find a repository…" /> <button type="button">Type</button> <button type="button">Language</button> <button type="button">Sort</button></div>
+          <div id="user-repositories-list">
+            <ul data-filterable-for="your-repos-filter" data-filterable-type="substring">
+              <li class="col-12 d-flex public source"><h3><a href="/octo-user/web-app" itemprop="name codeRepository">web-app</a></h3><p class="col-9 d-inline-block" itemprop="description" data-fx="original-description">Pull requests</p></li>
+              <li class="col-12 d-flex public source"><h3><a href="/octo-user/api-server" itemprop="name codeRepository">api-server</a></h3></li>
+              <li class="col-12 d-flex public source"><h3><a href="/octo-user/dotfiles" itemprop="name codeRepository">dotfiles</a></h3></li>
+            </ul>
+            <div class="paginate-container"><div class="BtnGroup"><span class="btn disabled">Previous</span> <a class="btn" href="/octo-user?page=2&amp;tab=repositories">Next</a></div></div>
+          </div>
+        </div>
+      </turbo-frame>
+    </main>
+  </body>
+</html>

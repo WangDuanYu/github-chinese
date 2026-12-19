@@ -1,0 +1,83 @@
+{
+  "name": "github-chinese",
+  "version": "1.8.80",
+  "private": true,
+  "type": "module",
+  "description": "GitHub 界面中文化浏览器扩展（Chrome / Edge / Firefox / Safari）",
+  "license": "MIT",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "wxt",
+    "dev:edge": "wxt -b edge",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:edge": "wxt build -b edge",
+    "build:firefox": "wxt build -b firefox",
+    "build:safari": "wxt build -b safari",
+    "build:all": "bun run build && bun run build:edge && bun run build:firefox && bun run build:safari",
+    "zip": "wxt zip",
+    "zip:edge": "wxt zip -b edge",
+    "zip:firefox": "wxt zip -b firefox",
+    "zip:all": "bun run zip && bun run zip:edge && bun run zip:firefox",
+    "pack:crx": "tsx scripts/pack-crx.ts",
+    "pack:safari": "tsx scripts/pack-safari.ts",
+    "compile": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "test:e2e": "bun run build && playwright test",
+    "test:e2e:live": "bun run build && node --env-file=tests/e2e/live.env node_modules/@playwright/test/cli.js test --project=live",
+    "icons": "tsx scripts/render-icons.ts",
+    "lint": "eslint .",
+    "lint:firefox": "web-ext lint --source-dir .output/firefox-mv3",
+    "format": "prettier --write .",
+    "check:locale": "tsx scripts/check-locale.ts",
+    "check:parity": "tsx scripts/check-parity.ts",
+    "harvest": "tsx scripts/harvest.ts",
+    "postinstall": "wxt prepare",
+    "coverage:locale": "tsx scripts/coverage.ts"
+  },
+  "dependencies": {
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "@wxt-dev/module-vue": "^1.0.3",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
+    "magic-string": "^1.4.5",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1",
+    "web-ext": "^10.8.0",
+    "wxt": "^0.21.5"
+  },
+  "overrides": {
+    "cheerio-select": {
+      "css-select": "6.0.0"
+    },
+    "cross-spawn": "7.1.2",
+    "css-what": "8.1.0",
+    "glob": "14.0.7",
+    "minimatch@10": "11.0.10",
+    "node-forge": "1.4.4",
+    "semver": "7.8.6",
+    "vite": "8.3.7",
+    "ws": "8.23.1"
+  },
+  "trustedDependencies": [
+    "esbuild"
+  ]
+}

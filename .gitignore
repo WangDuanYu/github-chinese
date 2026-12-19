@@ -1,0 +1,16 @@
+node_modules
+.output
+.wxt
+.harvest
+.workbuddy
+.local
+coverage
+.vitest
+test-results
+playwright-report
+web-ext-artifacts
+*.log
+.DS_Store
+.env
+.env.*
+*.pem
