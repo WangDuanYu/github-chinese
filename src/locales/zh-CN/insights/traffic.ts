@@ -31,6 +31,9 @@ export default {
     'Unique visitors': '独立访问者',
     'Unique Visitors': '独立访问者',
     'Referring sites': '推荐站点',
+    'Referring pages': '推荐页面',
+    // 流量页 tab 切换器：第二个 tab 的文本节点是「 / Referring pages」，规范化后保留斜杠；首尾空白由引擎加回
+    '/ Referring pages': '/ 推荐页面',
     'Popular content': '热门内容',
     'Unique Visits': '独立访问',
     "We don't have enough data to show anything useful.": '数据不足以显示有效信息。',

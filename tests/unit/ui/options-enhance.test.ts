@@ -29,7 +29,7 @@ const AUTO_LOAD_LABELS = [
 const NEW_TAB_LABELS = ['站外链接', '正文链接', '搜索结果', '议题与拉取请求', '通知', '首页', '个人与组织主页', '探索']
 
 /** 增强设置里的子标签，按显示顺序 */
-const ENHANCE_LABELS = ['自动加载', '下载次数', '新标签页打开', '更新时间着色', '时间格式', '中英对照']
+const ENHANCE_LABELS = ['自动加载', '下载次数', '新标签页打开', '更新时间着色', '时间格式', '中英对照', '存储库分组']
 
 function tabLabels(scope: VueWrapper | DOMWrapper<Element>, selector: string): string[] {
   return scope
@@ -94,7 +94,7 @@ describe.skipIf(!App)('设置页：自动加载、新标签页打开', () => {
 
   it('在增强设置（排在净化设置之后）中各一个子标签：自动加载、下载次数、新标签页打开、更新时间着色；图片预览只在弹出页开关', async () => {
     const wrapper = await render('自动加载')
-    expect(tabLabels(wrapper, '[role="tablist"]')).toEqual(['汉化设置', '加速设置', '净化设置', '增强设置', '企业版设置', '分组'])
+    expect(tabLabels(wrapper, '[role="tablist"]')).toEqual(['汉化设置', '加速设置', '净化设置', '增强设置', '企业版设置'])
     const enhance = panel(wrapper, '增强设置')
     expect(enhance.get('[role="tablist"]').attributes('aria-label')).toBe('增强设置')
     expect(tabLabels(enhance, '[role="tablist"]')).toEqual(ENHANCE_LABELS)

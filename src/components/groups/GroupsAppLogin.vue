@@ -1,5 +1,6 @@
 <template>
   <div class="app-login" data-test="groups-app-login">
+    <!-- 已登录：状态与操作 -->
     <template v-if="record">
       <p class="hint" role="status" data-test="groups-app-status">
         {{ record.login ? t('groupsAppSignedInAs', { login: record.login }) : t('groupsAppSignedIn') }}
@@ -9,6 +10,7 @@
       <div class="row">
         <UiButton
           size="sm"
+          variant="primary"
           :href="appInstallUrl(record.appSlug ?? (record.clientId === defaultClientId ? defaultSlug : null))"
           target="_blank"
           rel="noopener noreferrer"
@@ -19,6 +21,8 @@
         <UiButton size="sm" data-test="groups-app-signout" @click="signOut">{{ t('groupsAppSignOut') }}</UiButton>
       </div>
     </template>
+
+    <!-- 等待在 GitHub 上确认设备码 -->
     <template v-else-if="phase.kind === 'waiting'">
       <p class="hint">{{ t('groupsAppEnterCode') }}</p>
       <p class="code mono" data-test="groups-app-code">{{ phase.code.userCode }}</p>
@@ -30,6 +34,8 @@
       </div>
       <p class="hint" role="status" data-test="groups-app-waiting">{{ t('groupsAppWaiting') }}</p>
     </template>
+
+    <!-- 未登录：登录按钮 + 自建应用 -->
     <template v-else>
       <div class="row">
         <UiButton
@@ -42,48 +48,50 @@
           {{ phase.kind === 'requesting' ? t('groupsAppRequesting') : t('groupsAppSignIn') }}
         </UiButton>
       </div>
-      <p class="hint">{{ clientId ? t('groupsAppHint') : t('groupsAppNeedClientId') }}</p>
+      <!-- 没有 clientId 时由下方输入框的状态提示引导，避免同一句话显示两次 -->
+      <p v-if="clientId" class="hint">{{ t('groupsAppHint') }}</p>
       <p v-if="phase.kind === 'error'" class="hint" role="status" data-test="groups-app-error">{{ phase.message }}</p>
-      <details class="own-app" :open="!clientId || undefined" data-test="groups-app-own">
-        <summary>{{ t('groupsAppOwnTitle') }}</summary>
-        <ol class="own-steps">
-          <li>
-            <a :href="newAppUrl(seenLogin || null)" target="_blank" rel="noopener noreferrer" data-test="groups-app-new">
-              {{ t('groupsAppOwnStep1') }}
-            </a>
-          </li>
-          <li>
-            <strong>{{ t('groupsAppOwnStep2') }}</strong>
-          </li>
-          <li>{{ t('groupsAppOwnStep3') }}</li>
-          <li>{{ t('groupsAppOwnStep4') }}</li>
-        </ol>
-        <div class="row">
-          <UiInput
-            class="client-id"
-            mono
-            :model-value="clientDraft"
-            placeholder="Iv23li…"
-            :aria-label="t('groupsAppClientId')"
-            :aria-invalid="clientInvalid ? 'true' : undefined"
-            autocomplete="off"
-            spellcheck="false"
-            data-test="groups-app-client-id"
-            @update:model-value="clientDraft = $event"
-            @change="commitClientId"
-          />
+
+      <details class="fold" :open="!clientId || undefined" data-test="groups-app-own">
+        <summary class="fold-title">{{ t('groupsAppOwnTitle') }}</summary>
+        <div class="fold-body">
+          <ol class="steps">
+            <li>
+              <a class="link" :href="newAppUrl(seenLogin || null)" target="_blank" rel="noopener noreferrer" data-test="groups-app-new">
+                {{ t('groupsAppOwnStep1') }}
+              </a>
+            </li>
+            <li><strong>{{ t('groupsAppOwnStep2') }}</strong></li>
+            <li>{{ t('groupsAppOwnStep3') }}</li>
+            <li>{{ t('groupsAppOwnStep4') }}</li>
+          </ol>
+          <label class="field">
+            <span class="field-label">{{ t('groupsAppClientId') }}</span>
+            <UiInput
+              class="client-id"
+              mono
+              :model-value="clientDraft"
+              placeholder="Iv23li…"
+              :aria-invalid="clientInvalid ? 'true' : undefined"
+              autocomplete="off"
+              spellcheck="false"
+              data-test="groups-app-client-id"
+              @update:model-value="clientDraft = $event"
+              @change="commitClientId"
+            />
+          </label>
+          <p class="hint" :class="{ 'hint-warn': clientInvalid }" role="status" data-test="groups-app-client-status">
+            {{
+              clientInvalid
+                ? t('groupsAppClientIdInvalid')
+                : customClientId
+                  ? t('groupsAppClientIdOwn')
+                  : defaultClientId
+                    ? t('groupsAppClientIdDefault')
+                    : t('groupsAppNeedClientId')
+            }}
+          </p>
         </div>
-        <p class="hint" :class="{ 'hint-warn': clientInvalid }" role="status" data-test="groups-app-client-status">
-          {{
-            clientInvalid
-              ? t('groupsAppClientIdInvalid')
-              : customClientId
-                ? t('groupsAppClientIdOwn')
-                : defaultClientId
-                  ? t('groupsAppClientIdDefault')
-                  : t('groupsAppNeedClientId')
-          }}
-        </p>
       </details>
     </template>
   </div>
@@ -287,7 +295,7 @@
 <style scoped>
   .app-login {
     display: grid;
-    gap: 6px;
+    gap: 12px;
   }
 
   .row {
@@ -300,29 +308,81 @@
   .hint {
     margin: 0;
     font-size: 12px;
+    line-height: 1.5;
     color: var(--gcn-fg-muted);
   }
 
   .hint-warn {
-    color: var(--gcn-danger-fg);
+    color: var(--gcn-attention-fg);
   }
 
-  .own-app summary {
+  /* 折叠块：与设置页其他 details（如更新说明）一致的描边、圆角与标题交互 */
+  .fold {
+    border: 1px solid var(--gcn-border);
+    border-radius: var(--gcn-radius-lg);
+  }
+
+  .fold-title {
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    font-size: 12px;
+    border-radius: var(--gcn-radius-lg);
+  }
+
+  .fold-title:hover {
+    background: var(--gcn-invisible-hover-bg);
+  }
+
+  .fold-title:focus-visible {
+    outline: 2px solid var(--gcn-focus);
+    outline-offset: -2px;
+  }
+
+  .fold[open] > .fold-title {
+    border-bottom: 1px solid var(--gcn-border-muted);
+    border-radius: var(--gcn-radius-lg) var(--gcn-radius-lg) 0 0;
+  }
+
+  .fold-body {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .steps {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.5;
     color: var(--gcn-fg-muted);
   }
 
-  .own-steps {
-    margin: 6px 0;
-    padding-left: 20px;
+  .field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .field-label {
     font-size: 12px;
     color: var(--gcn-fg-muted);
   }
 
   .client-id {
-    flex: 1 1 auto;
-    max-width: 320px;
+    max-width: 360px;
+  }
+
+  .link {
+    color: var(--gcn-accent);
+    text-decoration: none;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .code {
@@ -333,6 +393,6 @@
   }
 
   .mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--gcn-font-mono);
   }
 </style>

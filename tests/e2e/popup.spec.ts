@@ -29,7 +29,7 @@ test.describe('弹出页', () => {
     await extension.setSettings({ uiLanguage: 'zh-CN', updateCheck: false })
     const { page } = extension
     // 与当前弹出页全部功能开关一致，包含汉化与双语对照等设置。
-    await expect(page.getByRole('switch')).toHaveCount(14)
+    await expect(page.getByRole('switch')).toHaveCount(16)
     await expect(page.getByText('收集未翻译')).toHaveCount(0)
     await expect(page.locator('[data-test="untranslated"]')).toHaveCount(0)
   })

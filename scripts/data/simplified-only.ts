@@ -48,7 +48,11 @@ const TRADITIONAL_WORDS: readonly string[] = [
   '貝里斯',
   '吉里巴斯',
   '葉里溫',
-  '喀里多尼亞'
+  '喀里多尼亞',
+  // 安全/审核日志地区城市音译名里的「里」
+  '布里斯班',
+  '里約熱內盧',
+  '阿里'
 ]
 const TRADITIONAL_WORDS_RE = new RegExp(TRADITIONAL_WORDS.join('|'), 'g')
 

@@ -30,8 +30,8 @@
       </li>
     </ul>
 
-    <section class="section" aria-labelledby="groups-storage-title" data-test="groups-storage">
-      <h2 id="groups-storage-title" class="section-title">{{ t('groupsStorage') }}</h2>
+    <section class="subsection" aria-labelledby="groups-storage-title" data-test="groups-storage">
+      <h2 id="groups-storage-title" class="subsection-title">{{ t('groupsStorage') }}</h2>
       <div class="row">
         <UiSelect
           :model-value="backendDraft"
@@ -55,14 +55,7 @@
       <!-- 新浏览器恢复：本机没有令牌时最显眼；填用户名或仓库 → 口令解锁 → 切到配置仓库 -->
       <div v-if="restoreVisible" class="restore" data-test="groups-restore">
         <GroupsAppLogin v-if="!restoreOpen" />
-        <UiButton
-          v-if="!restoreOpen"
-          class="restore-open"
-          variant="primary"
-          :disabled="busy"
-          data-test="groups-restore-open"
-          @click="openRestore"
-        >
+        <UiButton v-if="!restoreOpen" class="restore-open" :disabled="busy" data-test="groups-restore-open" @click="openRestore">
           {{ t('groupsRestoreOpen') }}
         </UiButton>
         <template v-else>
@@ -200,7 +193,8 @@
                 </template>
 
                 <template v-else-if="step.key === 'token'">
-                  <GroupsAppLogin />
+                  <!-- 恢复卡片已显示登录块时不重复渲染 -->
+                  <GroupsAppLogin v-if="!restoreVisible || restoreOpen" />
                   <h4 class="or-title">{{ t('groupsAppOrToken') }}</h4>
                   <p class="hint">{{ t('groupsStepTokenHint') }}</p>
                   <div class="row">
@@ -374,7 +368,7 @@
 
     <!-- 高级：仓库设置、令牌（浏览器同步时）、导入导出、备份、删除、说明 -->
     <details class="advanced" data-test="groups-advanced">
-      <summary class="section-title advanced-title">{{ t('groupsAdvanced') }}</summary>
+      <summary class="advanced-title">{{ t('groupsAdvanced') }}</summary>
       <div class="advanced-body">
         <template v-if="backendDraft === 'config-repo'">
           <div class="repo-fields">
@@ -419,8 +413,11 @@
           </div>
         </template>
         <template v-else>
-          <h3 class="sync-title">{{ t('groupsAppTitle') }}</h3>
-          <GroupsAppLogin />
+          <!-- 恢复卡片已显示登录块时不重复渲染：避免「用 GitHub 登录」整块在页面上出现两次 -->
+          <template v-if="!restoreVisible || restoreOpen">
+            <h3 class="sync-title">{{ t('groupsAppTitle') }}</h3>
+            <GroupsAppLogin />
+          </template>
           <h3 class="sync-title">{{ t('groupsToken') }}</h3>
           <GroupsTokenField
             :draft="draft"
@@ -1452,6 +1449,20 @@
 </script>
 
 <style scoped>
+  /* 组内小节：与设置页其他分区一致，标题用 16px 常规字重、下方一条分隔线 */
+  .subsection {
+    display: grid;
+    gap: 12px;
+  }
+
+  .subsection-title {
+    margin: 0;
+    padding-bottom: 8px;
+    font-size: 16px;
+    font-weight: 400;
+    border-bottom: 1px solid var(--gcn-border);
+  }
+
   .or-title {
     margin: 8px 0 0;
     font-size: 12px;
@@ -1492,19 +1503,19 @@
 
   .pass-fields {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
   }
 
   .repo-fields {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
-    gap: 8px;
+    gap: 12px;
   }
 
   .field {
     display: grid;
-    gap: 4px;
+    gap: 6px;
     min-width: 0;
   }
 
@@ -1517,21 +1528,23 @@
   }
 
   .hint-warn {
-    color: var(--gcn-attention-fg, var(--gcn-fg-muted));
+    color: var(--gcn-attention-fg);
   }
 
   .hint-danger {
     color: var(--gcn-danger-fg);
   }
 
+  /* 状态块、恢复区、询问区：同插件其他卡片的描边与圆角 */
   .ask,
   .sync,
-  .restore {
+  .restore,
+  .setup {
     display: grid;
-    gap: 6px;
-    padding: 10px 12px;
-    border: 1px solid var(--gcn-border, currentColor);
-    border-radius: 6px;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--gcn-border);
+    border-radius: var(--gcn-radius-lg);
   }
 
   .ask-text {
@@ -1544,41 +1557,68 @@
 
   .sync-title {
     margin: 0;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
   }
 
-  .setup,
   .advanced {
     display: grid;
-    gap: 8px;
-  }
-
-  .setup {
-    padding: 10px 12px;
-    border: 1px solid var(--gcn-border, currentColor);
-    border-radius: 6px;
+    gap: 12px;
+    padding: 0;
+    border: 1px solid var(--gcn-border);
+    border-radius: var(--gcn-radius-lg);
   }
 
   .setup-title,
   .step-title,
   .advanced-title {
     cursor: pointer;
-    font-weight: 600;
+  }
+
+  /* 折叠标题：与更新说明等 details 一致的悬停反馈与焦点框 */
+  .setup-title,
+  .advanced-title {
+    padding: 8px 12px;
+    border-radius: var(--gcn-radius-lg);
+  }
+
+  .setup-title:hover,
+  .advanced-title:hover {
+    background: var(--gcn-invisible-hover-bg);
+  }
+
+  .setup-title:focus-visible,
+  .advanced-title:focus-visible {
+    outline: 2px solid var(--gcn-focus);
+    outline-offset: -2px;
+  }
+
+  .setup[open] > .setup-title,
+  .advanced[open] > .advanced-title {
+    border-bottom: 1px solid var(--gcn-border-muted);
+    border-radius: var(--gcn-radius-lg) var(--gcn-radius-lg) 0 0;
   }
 
   .setup-title {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 600;
   }
 
+  /* 高级标题与「存储位置」等小节标题同为 16px 常规字重 */
   .advanced-title {
+    font-size: 16px;
     font-weight: 400;
+  }
+
+  /* 高级折叠块的内容与标题对齐：沿用卡片内边距 */
+  .advanced-body {
+    padding: 12px;
   }
 
   .steps {
     display: grid;
-    gap: 6px;
-    margin: 8px 0 0;
+    gap: 12px;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -1598,9 +1638,9 @@
   .step-mark {
     display: inline-grid;
     place-items: center;
-    width: 20px;
-    height: 20px;
-    border: 1px solid var(--gcn-border, currentColor);
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--gcn-border);
     border-radius: 50%;
     font-size: 12px;
     font-weight: 600;
@@ -1613,33 +1653,33 @@
 
   .step-done .step-mark,
   .check {
-    border-color: var(--gcn-success-fg, #1a7f37);
-    color: var(--gcn-success-fg, #1a7f37);
+    color: var(--gcn-success-fg);
+    border-color: var(--gcn-success-fg);
   }
 
   .step-body,
   .backup,
   .advanced-body {
     display: grid;
-    gap: 6px;
+    gap: 12px;
   }
 
   .step-body {
-    padding: 6px 0 4px 28px;
+    padding: 4px 0 0 30px;
   }
 
   .advanced-body {
-    padding-top: 8px;
+    padding-top: 0;
   }
 
   .mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--gcn-font-mono);
     font-weight: 400;
   }
 
   .notes {
     display: grid;
-    gap: 4px;
+    gap: 6px;
     margin: 0;
     padding-left: 24px;
   }
@@ -1652,5 +1692,12 @@
   .link:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+
+  /* 窄屏：仓库的三个字段改为单列，避免挤压 */
+  @media (max-width: 560px) {
+    .repo-fields {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -43,27 +43,27 @@
         </svg>
       </UiButton>
     </header>
-
-    <section class="popup-section popup-status">
-      <UiSwitch class="popup-enable" :label="t('enable')" :checked="settings.enabled" :disabled="!settingsReady" @change="setEnabled" />
-      <div class="popup-row">
-        <span>{{ t('status') }}</span>
-        <span class="popup-row-end">
-          <span class="state" :class="`state-${state}`" role="status" data-test="state">
-            <span class="state-dot" aria-hidden="true"></span>
-            {{ t(PAGE_STATE_MESSAGE[state]) }}
+    <div class="app">
+      <section class="popup-section popup-status">
+        <UiSwitch class="popup-enable" :label="t('enable')" :checked="settings.enabled" :disabled="!settingsReady" @change="setEnabled" />
+        <div class="popup-row">
+          <span>{{ t('status') }}</span>
+          <span class="popup-row-end">
+            <span class="state" :class="`state-${state}`" role="status" data-test="state">
+              <span class="state-dot" aria-hidden="true"></span>
+              {{ t(PAGE_STATE_MESSAGE[state]) }}
+            </span>
+            <UiButton v-if="state === 'not-ready'" size="sm" @click="reloadTab">{{ t('reload') }}</UiButton>
+            <UiButton v-else-if="state === 'unauthorized'" variant="primary" size="sm" @click="authorize">
+              {{ t('authorize') }}
+            </UiButton>
           </span>
-          <UiButton v-if="state === 'not-ready'" size="sm" @click="reloadTab">{{ t('reload') }}</UiButton>
-          <UiButton v-else-if="state === 'unauthorized'" variant="primary" size="sm" @click="authorize">
-            {{ t('authorize') }}
-          </UiButton>
-        </span>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <GeneralSection class="popup-section" />
-    <LanguageSection class="popup-section" />
-
+      <GeneralSection class="popup-section" />
+      <LanguageSection class="popup-section" />
+    </div>
     <footer class="popup-footer">
       <UiButton size="sm" @click="openOptions">{{ t('settings') }}</UiButton>
       <UiButton size="sm" data-test="sponsor-author" @click="donateOpen = true">{{ t('sponsorAuthor') }}</UiButton>
@@ -142,14 +142,24 @@
 <style scoped>
   /*
  * 宽度：语言标签（中文界面 4 字，英文界面一个单词）与下拉（最小 180px）放得下同一行。
- * 不设高度上限、不做内层滚动：内容低于弹出页上限 600px；超出时（页面缩放、最小字号）整页滚动。
- * Chromium 不随窗口收窄：自适应尺寸时先在很窄的窗口里排版，收窄后内容变高、超出上限，
- * 量出的宽度带上了滚动条；内容恢复 330px 后滚动条消失，宽度不变，右侧留下一条空白。
  * min-width：弹出页比 330px 宽时铺满，不留空白；计算弹出页宽度时百分比不计，仍为 330px
+ * 高度：弹性列布局，最多到浏览器弹出页上限 600px；头部与底部固定，只让中间的 .app 滚动，
+ * 这样滚动条只在内容区出现，不会让整个弹出页（连按钮一起）滚动。
  */
+  /* 整页不滚动：只让 .app 滚动。不设 height:100%——popup 视口高度随内容计算，百分比高度会塌缩 */
+  :global(html),
+  :global(body) {
+    overflow: hidden;
+  }
+
   .popup {
+    display: flex;
+    flex-direction: column;
     width: 330px;
     min-width: 100%;
+    /* 浏览器弹出页的高度上限；不用 vh——popup 的视口高度随内容计算，min(600px,100vh) 会塌缩 */
+    max-height: 600px;
+    overflow: hidden;
   }
 
   /* Firefox 出现占宽的纵向滚动条时不加宽弹出页：随之收窄，不出横向滚动条（判断方式同 theme.css 的滚动条样式） */
@@ -167,12 +177,20 @@
   /* 右侧是图标按钮：内边距小一些，图标与下方开关的右缘对齐 */
   .popup-header {
     display: flex;
+    flex: none;
     align-items: center;
     gap: 8px;
     min-height: 48px;
     padding: 8px 10px 8px 16px;
     background: var(--gcn-bg-muted);
     border-bottom: 1px solid var(--gcn-border);
+  }
+
+  /* 只有内容区滚动；min-height:0 让它在 flex 列里收缩到可滚动 */
+  .app {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
   }
 
   /* 图标自带深色底：描一圈细边，深色背景上也能看出轮廓 */
@@ -284,6 +302,7 @@
   /* 按钮放不下时换行（英文界面） */
   .popup-footer {
     display: flex;
+    flex: none;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;

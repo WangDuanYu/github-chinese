@@ -31,6 +31,9 @@ export default {
     'Unique visitors': '不重複訪客',
     'Unique Visitors': '不重複訪客',
     'Referring sites': '參照網站',
+    'Referring pages': '推薦頁面',
+    // 流量頁分頁切換器：第二個分頁的文字節點是「 / Referring pages」，正規化後保留斜線；首尾空白由引擎加回
+    '/ Referring pages': '/ 推薦頁面',
     'Popular content': '熱門內容',
     'Unique Visits': '不重複造訪次數',
     "We don't have enough data to show anything useful.": '資料不足以顯示有用的資訊。',

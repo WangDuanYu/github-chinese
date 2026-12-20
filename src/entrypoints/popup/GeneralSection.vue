@@ -20,16 +20,26 @@
           </template>
         </UiSwitch>
       </li>
+      <!-- 存储库分组：独立存储（sync:groupsConfig），不随 Settings 一起备份 -->
+      <li class="toggle-tile" :class="{ 'is-on': groupsEnabled }">
+        <UiSwitch compact :label="t('groupsEnable')" :checked="groupsEnabled" :disabled="!groupsReady" @change="setGroupsEnabled">
+          <template #default>
+            <UiHelpTip :label="t('helpAbout', { name: t('groupsEnable') })" :text="t('groupsNoteWhere')" />
+          </template>
+        </UiSwitch>
+      </li>
     </ul>
   </section>
 </template>
 
 <script setup lang="ts">
+  import { onBeforeUnmount, ref } from 'vue'
   import { createToastSource } from '../../components/toast'
   import UiHelpTip from '../../components/ui/UiHelpTip.vue'
   import UiSwitch from '../../components/ui/UiSwitch.vue'
   import { useI18n } from '../../components/ui-preferences'
   import { useSettings } from '../../components/useSettings'
+  import { getGroupsConfig, setGroupsConfig, watchGroupsConfig } from '../../core/groups/config'
   import type { MessageKey } from '../../i18n'
   import type { BooleanSettingKey, Settings } from '../../shared/settings'
 
@@ -76,6 +86,30 @@
     const patch: Partial<Settings> = { [key]: value }
     if (await update(patch)) toast.clear()
     else toast.show('danger', 'saveFailed')
+  }
+
+  /** 存储库分组：独立存储，弹出页与设置页通过 storage.watch 同步 */
+  const groupsEnabled = ref(false)
+  const groupsReady = ref(false)
+  void getGroupsConfig().then(config => {
+    groupsEnabled.value = config.enabled
+    groupsReady.value = true
+  })
+  const stopWatch = watchGroupsConfig(config => {
+    groupsEnabled.value = config.enabled
+    groupsReady.value = true
+  })
+  onBeforeUnmount(stopWatch)
+
+  async function setGroupsEnabled(value: boolean): Promise<void> {
+    groupsEnabled.value = value
+    try {
+      await setGroupsConfig({ enabled: value })
+      toast.clear()
+    } catch {
+      groupsEnabled.value = !value
+      toast.show('danger', 'saveFailed')
+    }
   }
 </script>
 

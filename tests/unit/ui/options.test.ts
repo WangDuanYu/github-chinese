@@ -127,11 +127,11 @@ describe.skipIf(!App)('设置页组件', () => {
   })
 
   describe('布局', () => {
-    it('先是汉化设置（汉化开关、汉化付款表单开关、排除路径；自定义词库、内置词库两个标签）、加速设置、净化设置、增强设置（自动加载、下载次数、新标签页打开、更新时间着色、时间格式、中英对照六个标签）、企业版设置、分组六个标签页，再是关于；常规开关、语言下拉、快捷键都不在这里', async () => {
+    it('先是汉化设置（汉化开关、汉化付款表单开关、排除路径；自定义词库、内置词库两个标签）、加速设置、净化设置、增强设置（自动加载、下载次数、新标签页打开、更新时间着色、时间格式、中英对照、存储库分组七个标签）、企业版设置五个标签页，再是关于；常规开关、语言下拉、快捷键都不在这里', async () => {
       const wrapper = await render()
       expect(wrapper.get('h1').text()).toBe('GitHub 中文化')
       expect(wrapper.get('[role="tablist"]').attributes('aria-label')).toBe('设置')
-      expect(tabLabels(wrapper)).toEqual(['汉化设置', '加速设置', '净化设置', '增强设置', '企业版设置', '分组'])
+      expect(tabLabels(wrapper)).toEqual(['汉化设置', '加速设置', '净化设置', '增强设置', '企业版设置'])
       expect(headings(wrapper)).toEqual([
         '排除路径',
         '加速源',
@@ -158,12 +158,16 @@ describe.skipIf(!App)('设置页组件', () => {
           .get('[role="tablist"][aria-label="增强设置"]')
           .findAll('[role="tab"]')
           .map(item => item.text())
-      ).toEqual(['自动加载', '下载次数', '新标签页打开', '更新时间着色', '时间格式', '中英对照'])
+      ).toEqual(['自动加载', '下载次数', '新标签页打开', '更新时间着色', '时间格式', '中英对照', '存储库分组'])
       for (const title of ['自动加载', '下载次数', '新标签页打开', '更新时间着色', '时间格式', '中英对照']) {
         expect(
           section(wrapper, title).element.closest('.options-main > .ui-tabs > [role="tabpanel"]')?.getAttribute('aria-labelledby')
         ).toBe(tab(wrapper, '增强设置').attributes('id'))
       }
+      // 存储库分组的子面板标题是「存储位置」，同样归属增强设置
+      expect(
+        section(wrapper, '存储位置').element.closest('.options-main > .ui-tabs > [role="tabpanel"]')?.getAttribute('aria-labelledby')
+      ).toBe(tab(wrapper, '增强设置').attributes('id'))
       expect(section(wrapper, '自定义词库').isVisible()).toBe(true)
       expect(section(wrapper, '内置词库').isVisible()).toBe(false)
       for (const title of ['排除路径', '自定义词库', '内置词库']) {
@@ -340,7 +344,7 @@ describe.skipIf(!App)('设置页组件', () => {
         'en',
         'GitHub Chinese',
         'Settings',
-        ['Translation', 'Acceleration', 'Search filter', 'Enhancements', 'Enterprise', 'Groups'],
+        ['Translation', 'Acceleration', 'Search filter', 'Enhancements', 'Enterprise'],
         [
           'Excluded paths',
           'Sources',
@@ -367,7 +371,7 @@ describe.skipIf(!App)('设置页组件', () => {
         'zh-TW',
         'GitHub 中文化',
         '設定',
-        ['中文化設定', '加速設定', '淨化設定', '增強設定', '企業版設定', '分組'],
+        ['中文化設定', '加速設定', '淨化設定', '增強設定', '企業版設定'],
         [
           '排除路徑',
           '加速來源',

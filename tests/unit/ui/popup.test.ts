@@ -321,21 +321,25 @@ describe.skipIf(!App)('弹出页组件', () => {
       mockContent(contentWith())
       const wrapper = await render()
       const children = [...wrapper.element.children]
+      const app = wrapper.get('.app').element
       const general = section(wrapper, '常规').element
       const language = section(wrapper, '语言').element
       const footer = wrapper.get('footer')
-      expect(children.map(item => item.tagName)).toEqual(['HEADER', 'SECTION', 'SECTION', 'SECTION', 'FOOTER', 'DIV', 'DIALOG'])
-      expect(children[5]?.getAttribute('aria-live')).toBe('polite')
+      // 内容区收进 .app：头部、内容、页脚固定，滚动条只在 .app 内
+      expect(children.map(item => item.tagName)).toEqual(['HEADER', 'DIV', 'FOOTER', 'DIV', 'DIALOG'])
+      expect(children[1]).toBe(app)
+      expect([...app.children].map(item => item.tagName)).toEqual(['SECTION', 'SECTION', 'SECTION'])
+      expect(children[3]?.getAttribute('aria-live')).toBe('polite')
       expect(toastTexts(wrapper)).toEqual([])
       // 总开关在状态行之前，同在第一个分区
-      const status = children[1]!
+      const status = app.children[0]!
       const toggle = status.querySelector('[role="switch"]')
       const state = status.querySelector('[data-test="state"]')
       expect(toggle?.id).toBe(wrapper.get('[role="switch"]').attributes('id'))
       expect(state).not.toBeNull()
       expect(toggle!.compareDocumentPosition(state!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-      expect(children.indexOf(general)).toBe(2)
-      expect(children.indexOf(language)).toBe(3)
+      expect([...app.children].indexOf(general)).toBe(1)
+      expect([...app.children].indexOf(language)).toBe(2)
       expect(footer.findAll('button, a').map(item => item.attributes('aria-label') ?? item.text())).toEqual([
         '设置',
         '赞助作者',
@@ -397,7 +401,7 @@ describe.skipIf(!App)('弹出页组件', () => {
       mockContent(contentWith())
       const wrapper = await render()
       expect(wrapper.findAll('label').filter(item => item.text() === '启用')).toHaveLength(1)
-      expect(wrapper.findAll('[role="switch"]')).toHaveLength(15)
+      expect(wrapper.findAll('[role="switch"]')).toHaveLength(16)
       expect(wrapper.findAll('[role="combobox"]').map(item => item.attributes('data-test'))).toEqual(['ui-language', 'page-language'])
       // 下拉是自绘的：没有原生 select（其弹出列表的样式改不了）
       expect(wrapper.find('select').exists()).toBe(false)
@@ -413,9 +417,9 @@ describe.skipIf(!App)('弹出页组件', () => {
         wrapper
           .findAll('[role="switch"], [data-test="theme-toggle"], [role="combobox"]')
           .map(item => (item.element as HTMLButtonElement).disabled)
-      expect(disabled()).toEqual(Array.from({ length: 18 }, () => true))
+      expect(disabled()).toEqual(Array.from({ length: 19 }, () => true))
       await settle()
-      expect(disabled()).toEqual(Array.from({ length: 18 }, () => false))
+      expect(disabled()).toEqual(Array.from({ length: 19 }, () => false))
     })
 
     it.each([
@@ -430,7 +434,7 @@ describe.skipIf(!App)('弹出页组件', () => {
       await button(wrapper, action).trigger('click')
       await settle()
       const children = [...wrapper.element.children]
-      expect(children.map(item => item.tagName)).toEqual(['HEADER', 'SECTION', 'SECTION', 'SECTION', 'FOOTER', 'DIV', 'DIALOG'])
+      expect(children.map(item => item.tagName)).toEqual(['HEADER', 'DIV', 'FOOTER', 'DIV', 'DIALOG'])
       expect(toastTexts(wrapper)).toEqual([message])
       expect(wrapper.find('[role="alert"]').exists()).toBe(false)
     })
@@ -457,7 +461,7 @@ describe.skipIf(!App)('弹出页组件', () => {
       expect(bilingual.attributes('aria-checked')).toBe('true')
     })
 
-    it('包含汉化、中英对照、时间本地化、翻译标题、加速下载、净化搜索、优化搜索下拉、自动加载、图片预览、下载次数、下载文件夹、新标签页打开、中文版自述、更新时间着色', async () => {
+    it('包含汉化、中英对照、时间本地化、翻译标题、加速下载、净化搜索、优化搜索下拉、自动加载、图片预览、下载次数、下载文件夹、新标签页打开、中文版自述、更新时间着色、存储库分组', async () => {
       mockContent(contentWith())
       const wrapper = await render()
       expect(
@@ -478,7 +482,8 @@ describe.skipIf(!App)('弹出页组件', () => {
         '下载文件夹',
         '新标签页打开',
         '中文版\u200b自述',
-        '更新时间着色'
+        '更新时间着色',
+        '存储库分组'
       ])
     })
 
@@ -509,8 +514,9 @@ describe.skipIf(!App)('弹出页组件', () => {
       const wrapper = await render(true)
       const general = section(wrapper, '常规')
       const helps = general.findAll('[data-test="help-tip"]')
-      expect(helps).toHaveLength(1)
-      const help = helps[0]!
+      expect(helps).toHaveLength(2)
+      const help = helps.find(item => item.attributes('aria-label') === '中文版\u200b自述说明')!
+      expect(help).toBeTruthy()
       expect(help.attributes('aria-label')).toBe('中文版\u200b自述说明')
       const toggle = switchOf(general, '中文版\u200b自述')
       await help.trigger('click')
@@ -576,7 +582,7 @@ describe.skipIf(!App)('弹出页组件', () => {
       mockContent(contentWith())
       const wrapper = await render()
       const tiles = (): DOMWrapper<Element>[] => section(wrapper, '常规').findAll('.toggle-grid > .toggle-tile')
-      expect(tiles()).toHaveLength(14)
+      expect(tiles()).toHaveLength(15)
       expect(tiles().every(tile => tile.get('.ui-switch').classes().includes('ui-switch-compact'))).toBe(true)
       const on = (): boolean[] => tiles().map(tile => tile.classes().includes('is-on'))
       const checked = (): boolean[] => tiles().map(tile => tile.get('[role="switch"]').attributes('aria-checked') === 'true')
@@ -636,7 +642,8 @@ describe.skipIf(!App)('弹出页组件', () => {
       mockContent(contentWith())
       const get = vi.spyOn(fakeBrowser.storage.sync, 'get')
       const wrapper = await render()
-      expect(get).toHaveBeenCalledTimes(1)
+      // 设置与分组配置各读一次
+      expect(get).toHaveBeenCalledTimes(2)
       await wrapper.get('[role="switch"]').trigger('click')
       await switchOf(section(wrapper, '常规'), '翻译标题').trigger('click')
       await settle()

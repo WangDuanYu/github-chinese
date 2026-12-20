@@ -49,10 +49,10 @@
             <template #freshness><FreshnessSection /></template>
             <template #time-format><TimeFormatSection /></template>
             <template #bilingual><BilingualSection /></template>
+            <template #groups><GroupsSection /></template>
           </UiTabs>
         </template>
         <template #enterprise><EnterpriseSection /></template>
-        <template #groups><GroupsSection /></template>
       </UiTabs>
 
       <UpdateSection />
@@ -125,8 +125,7 @@
     { value: 'accelerate', label: 'accelerateSection' },
     { value: 'purify', label: 'purifySection' },
     { value: 'enhance', label: 'enhanceSection' },
-    { value: 'enterprise', label: 'enterpriseSection' },
-    { value: 'groups', label: 'groupsSection' }
+    { value: 'enterprise', label: 'enterpriseSection' }
   ]
   /** 汉化设置里的词库：自定义词库、内置词库 */
   const DICTIONARY_TABS: readonly TabDef[] = [
@@ -134,7 +133,7 @@
     { value: 'builtin', label: 'builtinDictionary' }
   ]
   /**
-   * 增强设置里的各功能：自动加载、下载次数（个人访问令牌）、新标签页打开、更新时间着色（颜色）、时间格式、中英对照；
+   * 增强设置里的各功能：自动加载、下载次数（个人访问令牌）、新标签页打开、更新时间着色（颜色）、时间格式、中英对照、存储库分组；
    * 图片预览、下载文件夹、中文版自述只在弹出页开关
    */
   const ENHANCE_TABS: readonly TabDef[] = [
@@ -143,7 +142,8 @@
     { value: 'new-tab', label: 'newTab' },
     { value: 'freshness', label: 'freshness' },
     { value: 'time-format', label: 'timeFormat' },
-    { value: 'bilingual', label: 'bilingual' }
+    { value: 'bilingual', label: 'bilingual' },
+    { value: 'groups', label: 'groupsSection' }
   ]
 
   useUiPreferencesSync()
@@ -153,12 +153,12 @@
   const donateOpen = ref(false)
   const { exportScope, importScope } = useBackup()
   const labelled = (defs: readonly TabDef[]): UiTab[] => defs.map(({ value, label }) => ({ value, label: t(label) }))
-  // 地址带 #groups 时（分组视图的「打开分组设置」）直接显示分组标签
-  const tab = ref(location.hash === '#groups' ? 'groups' : 'translation')
+  // 地址带 #groups 时（分组视图的「打开分组设置」）直接显示增强设置里的存储库分组
+  const tab = ref(location.hash === '#groups' ? 'enhance' : 'translation')
   const tabs = computed(() => labelled(TABS))
   const dictionaryTab = ref('custom')
   const dictionaryTabs = computed(() => labelled(DICTIONARY_TABS))
-  const enhanceTab = ref('auto-load')
+  const enhanceTab = ref(location.hash === '#groups' ? 'groups' : 'auto-load')
   const enhanceTabs = computed(() => labelled(ENHANCE_TABS))
 </script>
 

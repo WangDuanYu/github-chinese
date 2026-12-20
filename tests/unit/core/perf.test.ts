@@ -9,9 +9,10 @@ import { defineFakeRelativeTime, settleTime, type FakeRelativeTime } from './tim
 
 /**
  * 首轮处理（start）上限：happy-dom 下2万个文本节点。
- * 单独运行约150 ms，并行负载下300 ms 以上，覆盖率插桩加满载时700 ms 左右；预算只防数量级退化
+ * 单独运行约150 ms，并行负载下300 ms 以上，覆盖率插桩加满载时700 ms 左右；预算只防数量级退化。
+ * CI 机器满载时偶发超过 1 秒（实测约 1.06 秒），放宽到 1.5 秒以免发行版构建被计时抖动卡住，仍只防数量级退化
  */
-const BUDGET_MS = 1000
+const BUDGET_MS = 1500
 const TARGET_TEXT_NODES = 20_000
 /** 反复构建2万节点页面的用例：解析占大头，满载时超过默认的5秒 */
 const HEAVY_TIMEOUT_MS = 30_000

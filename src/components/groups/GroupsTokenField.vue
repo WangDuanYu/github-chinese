@@ -45,7 +45,7 @@
 <style scoped>
   .token-field {
     display: grid;
-    gap: 4px;
+    gap: 6px;
   }
 
   .token {
@@ -61,6 +61,7 @@
     min-height: 1.5em;
     margin: 0;
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
     color: var(--gcn-fg-muted);
   }
 

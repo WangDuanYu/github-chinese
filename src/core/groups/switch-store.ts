@@ -42,12 +42,11 @@ export function createSwitchingStore(deps: SwitchingStoreDeps): GroupStore {
     for (const listener of listeners) listener(changed)
   }
 
-  const call =
-    <K extends keyof GroupStore>(name: K) =>
-    async (...args: unknown[]): Promise<unknown> => {
-      const store = await resolve()
-      return (store[name] as (...a: unknown[]) => unknown)(...args)
-    }
+  /**
+   * 把调用转给当前后端。每个方法显式传入调用闭包（如 s => s.load(owner)），
+   * 不用方法名从对象上动态取函数——既保留类型，也避免动态方法调用的告警。
+   */
+  const withStore = async <T>(invoke: (store: GroupStore) => Promise<T>): Promise<T> => invoke(await resolve())
 
   const store: GroupStore = {
     get kind() {
@@ -56,20 +55,20 @@ export function createSwitchingStore(deps: SwitchingStoreDeps): GroupStore {
     get capabilities(): GroupStoreCapabilities {
       return pick(active).capabilities
     },
-    load: call('load') as GroupStore['load'],
-    peek: call('peek') as GroupStore['peek'],
-    save: call('save') as GroupStore['save'],
-    apply: call('apply') as GroupStore['apply'],
-    moveRepos: call('moveRepos') as GroupStore['moveRepos'],
-    createGroup: call('createGroup') as GroupStore['createGroup'],
-    renameGroup: call('renameGroup') as GroupStore['renameGroup'],
-    moveGroup: call('moveGroup') as GroupStore['moveGroup'],
-    deleteGroup: call('deleteGroup') as GroupStore['deleteGroup'],
-    listOwners: call('listOwners') as GroupStore['listOwners'],
-    exportAll: call('exportAll') as GroupStore['exportAll'],
-    importAll: call('importAll') as GroupStore['importAll'],
-    clearAll: call('clearAll') as GroupStore['clearAll'],
-    usage: call('usage') as GroupStore['usage'],
+    load: owner => withStore(s => s.load(owner)),
+    peek: owner => withStore(s => s.peek(owner)),
+    save: (owner, state, options) => withStore(s => s.save(owner, state, options)),
+    apply: (owner, ops) => withStore(s => s.apply(owner, ops)),
+    moveRepos: (owner, repoIds, groupId) => withStore(s => s.moveRepos(owner, repoIds, groupId)),
+    createGroup: (owner, name, parent) => withStore(s => s.createGroup(owner, name, parent)),
+    renameGroup: (owner, id, name) => withStore(s => s.renameGroup(owner, id, name)),
+    moveGroup: (owner, id, parent) => withStore(s => s.moveGroup(owner, id, parent)),
+    deleteGroup: (owner, id) => withStore(s => s.deleteGroup(owner, id)),
+    listOwners: () => withStore(s => s.listOwners()),
+    exportAll: now => withStore(s => s.exportAll(now)),
+    importAll: file => withStore(s => s.importAll(file)),
+    clearAll: () => withStore(s => s.clearAll()),
+    usage: () => withStore(s => s.usage()),
     subscribe(listener) {
       if (listeners.size === 0) {
         for (const [kind, inner] of Object.entries(deps.stores)) {

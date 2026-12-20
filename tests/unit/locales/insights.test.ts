@@ -598,6 +598,8 @@ describe('insights 静态词条', () => {
     ['Not added yet', '尚未添加'],
     ['Unique visitors', '独立访问者'],
     ['Unique Visitors', '独立访问者'],
+    ['Referring sites', '推荐站点'],
+    ['Referring pages', '推荐页面'],
     ['Save Defaults', '保存默认设置'],
     ['Writing a README', '编写自述文件'],
     ['Dependency graph is disabled', '依赖项关系图已禁用'],
@@ -609,6 +611,10 @@ describe('insights 静态词条', () => {
     ['Repository admins accept content reports', '存储库管理员接受内容报告']
   ])('%s → %s', (input, expected) => {
     expect(translate(input)).toBe(expected)
+  })
+
+  it('流量页 tab 的真实文本节点（含前导「 / 」）译出并保留前导空白', () => {
+    expect(matcher.translateRaw(' / Referring pages', PAGES)).toBe(' / 推荐页面')
   })
 })
 
