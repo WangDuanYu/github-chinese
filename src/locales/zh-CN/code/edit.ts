@@ -268,15 +268,15 @@ export default {
     // 分支保护未生效横幅：Your <protected branch rules> <main> branch won't be enforced…
     // （方案名译「X 版」；原文只有句号，译文不加冒号、逗号）
     "branch won't be enforced on this private repository until you upgrade this organization to a GitHub Team or Enterprise account.":
-      '分支在此组织升级到 GitHub 团队版或企业版帐户之前不会在此专用存储库中强制实施。',
+      '分支在此组织升级到 GitHub 团队版或企业版帐户之前不会在此私有存储库中强制实施。',
     "branch won't be enforced on this private repository until you move to a GitHub Team or Enterprise account.":
-      '分支在转为 GitHub 团队版或企业版帐户之前不会在此专用存储库中强制实施。',
+      '分支在转为 GitHub 团队版或企业版帐户之前不会在此私有存储库中强制实施。',
     "branch won't be enforced on this private repository until you move to a GitHub Team organization account.":
-      '分支在转为 GitHub 团队版组织帐户之前不会在此专用存储库中强制实施。',
+      '分支在转为 GitHub 团队版组织帐户之前不会在此私有存储库中强制实施。',
     "branch won't be enforced on this private repository until you upgrade this organization to GitHub Team.":
-      '分支在此组织升级到 GitHub 团队版之前不会在此专用存储库中强制实施。',
+      '分支在此组织升级到 GitHub 团队版之前不会在此私有存储库中强制实施。',
     "branch won't be enforced on this private repository until your organization admins upgrade this organization account to GitHub Team.":
-      '分支在组织管理员将此组织帐户升级到 GitHub 团队版之前不会在此专用存储库中强制实施。',
+      '分支在组织管理员将此组织帐户升级到 GitHub 团队版之前不会在此私有存储库中强制实施。',
     'targeting your': '针对你的',
     'The rulesets targeting your': '规则集针对你的',
     "You've successfully submitted a request to your organization's admins for this feature.": '已向组织管理员提交此功能的申请。',

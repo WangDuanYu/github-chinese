@@ -58,6 +58,13 @@ export default {
       '包含的使用量达到 90% 和 100% 时将不再发送电子邮件警报。',
     'No budgets to show': '暂无可显示的预算'
   },
+  inline: [
+    ['{} minutes', '{} 分钟'],
+    ['{} gigabyte-hours', '{} GB·小时'],
+    ['{} ai-units', '{} AI 单位'],
+    ['{} hours', '{} 小时'],
+    ['{} gigabyte-months', '{} GB·月']
+  ],
   contextual: [
     [
       'react-app[app-name="billing-app"]',
@@ -89,6 +96,11 @@ export default {
     ]
   ],
   regexp: [
+    [new RegExp('^' + NUMBER + ' minutes?$'), '$1 分钟'],
+    [new RegExp('^' + NUMBER + ' hours?$'), '$1 小时'],
+    [new RegExp('^' + NUMBER + ' gigabyte-hours?$'), '$1 GB·小时'],
+    [new RegExp('^' + NUMBER + ' gigabyte-months?$'), '$1 GB·月'],
+    [new RegExp('^' + NUMBER + ' ai-units?$'), '$1 AI 单位'],
     [new RegExp('^' + NUMBER + ' compute-sec$'), '$1 计算秒'],
     [new RegExp('^' + NUMBER + ' GB-sec$'), '$1 GB·秒'],
     [/^\/ (\$\d[\d,]*(?:\.\d+)?) budget$/, '/ $1 预算'],

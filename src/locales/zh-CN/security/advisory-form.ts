@@ -24,9 +24,9 @@ export default {
     'I used AI assistance to find or write up this report': '我借助了 AI 来发现此问题或撰写此报告',
     // 页头说明
     "After the draft security advisory is open, you can privately discuss it with collaborators and create a temporary private fork where you can collaborate on a fix. If you've already fixed the vulnerability, just fill out the draft security advisory and then publish it.":
-      '安全公告草稿创建后，可与协作者私下讨论并创建临时专用复刻来协作修复。如果已修复该漏洞，填写安全公告草稿后直接发布即可。',
+      '安全公告草稿创建后，可与协作者私下讨论并创建临时私有复刻来协作修复。如果已修复该漏洞，填写安全公告草稿后直接发布即可。',
     'After the draft security advisory is open, you can privately discuss it with collaborators and create a temporary private fork where you can collaborate on a fix. If you’ve already fixed the vulnerability, just fill out the draft security advisory and then publish it.':
-      '安全公告草稿创建后，可与协作者私下讨论并创建临时专用复刻来协作修复。如果已修复该漏洞，填写安全公告草稿后直接发布即可。',
+      '安全公告草稿创建后，可与协作者私下讨论并创建临时私有复刻来协作修复。如果已修复该漏洞，填写安全公告草稿后直接发布即可。',
 
     // 字段
     'Advisory Details': '公告详细信息',

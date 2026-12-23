@@ -228,16 +228,16 @@ describe.each([
       '/octo-org/hello-world/security/advisories/GHSA-abcd-1234-wxyz'
     )
     expect(document.getElementById('delete')?.textContent).toBe(locale.key === 'cn' ? '删除' : '刪除')
-    expect(document.getElementById('confirm')?.textContent).toBe(locale.key === 'cn' ? '我要删除此临时专用复刻' : '我要刪除此臨時私人分叉')
+    expect(document.getElementById('confirm')?.textContent).toBe(locale.key === 'cn' ? '我要删除此临时私有复刻' : '我要刪除此臨時私人分叉')
     expect(document.getElementById('success')?.textContent).toBe(locale.key === 'cn' ? '临时复刻已删除！' : '臨時分叉已刪除！')
     expect(document.getElementById('created')?.textContent).toBe(
       locale.key === 'cn'
-        ? 'octocat 创建了临时专用复刻 octo-org/hello-world-ghsa-abcd'
+        ? 'octocat 创建了临时私有复刻 octo-org/hello-world-ghsa-abcd'
         : 'octocat 建立了臨時私人分叉 octo-org/hello-world-ghsa-abcd'
     )
     expect(document.getElementById('deleted')?.textContent).toBe(
       locale.key === 'cn'
-        ? 'octocat 删除了临时专用复刻 octo-org/hello-world-ghsa-abcd'
+        ? 'octocat 删除了临时私有复刻 octo-org/hello-world-ghsa-abcd'
         : 'octocat 刪除了臨時私人分叉 octo-org/hello-world-ghsa-abcd'
     )
     t.stop()

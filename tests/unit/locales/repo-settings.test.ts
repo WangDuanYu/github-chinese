@@ -182,7 +182,7 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
       hits: [
         [
           'You can upload a social image, but it will not be visible publicly while octo-org/hello-world is private.',
-          '你可以上传社交图片，但 octo-org/hello-world 为专用存储库，图片不会公开显示。'
+          '你可以上传社交图片，但 octo-org/hello-world 为私有存储库，图片不会公开显示。'
         ]
       ],
       misses: ['You can upload a social image, but it will not be visible publicly.']
@@ -198,7 +198,7 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
   dangerZone: [
     {
       hits: [
-        ['Make octo-org/hello-world private', '将 octo-org/hello-world 设为专用'],
+        ['Make octo-org/hello-world private', '将 octo-org/hello-world 设为私有'],
         ['Make hello-world public', '将 hello-world 设为公共'],
         ['Make hello-world internal', '将 hello-world 设为内部']
       ],
@@ -914,27 +914,27 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
       hits: [
         [
           "Workflows in other repositories that are owned by the user 'setube' can access the actions and reusable workflows in this repository. Access is allowed only from private repositories.",
-          '用户 setube 拥有的其他存储库中的工作流可以访问此存储库中的操作和可复用工作流。仅允许从专用存储库访问。'
+          '用户 setube 拥有的其他存储库中的工作流可以访问此存储库中的操作和可复用工作流。仅允许从私有存储库访问。'
         ],
         [
           'Workflows in other repositories that are owned by the user octo-user can access the actions and reusable workflows in this repository. Access is allowed only from private repositories.',
-          '用户 octo-user 拥有的其他存储库中的工作流可以访问此存储库中的操作和可复用工作流。仅允许从专用存储库访问。'
+          '用户 octo-user 拥有的其他存储库中的工作流可以访问此存储库中的操作和可复用工作流。仅允许从私有存储库访问。'
         ]
       ],
       misses: [
         'Workflows in other repositories that are owned by the user can access the actions and reusable workflows in this repository. Access is allowed only from private repositories.'
       ]
     },
-    // 访问：组织 / 企业内其他存储库可访问（专用存储库的访问设置）
+    // 访问：组织 / 企业内其他存储库可访问（私有存储库的访问设置）
     {
       hits: [
         [
           "Workflows in other repositories that are part of the 'setube-organization' organization can access the actions and reusable workflows in this repository. Access is allowed only from private repositories.",
-          'setube-organization 组织中其他存储库的工作流可以访问此存储库中的操作和可重用工作流。仅允许从专用存储库访问。'
+          'setube-organization 组织中其他存储库的工作流可以访问此存储库中的操作和可重用工作流。仅允许从私有存储库访问。'
         ],
         [
           'Workflows in other repositories that are part of the octo-ent enterprise can access the actions and reusable workflows in this repository. Access is allowed only from private repositories.',
-          'octo-ent 企业中其他存储库的工作流可以访问此存储库中的操作和可重用工作流。仅允许从专用存储库访问。'
+          'octo-ent 企业中其他存储库的工作流可以访问此存储库中的操作和可重用工作流。仅允许从私有存储库访问。'
         ]
       ],
       misses: [
@@ -1270,7 +1270,7 @@ const REGEXP_CASES: Readonly<Record<PartName, readonly RegExpCase[]>> = {
       hits: [
         [
           'Code Security features are free for public repositories and billed for per 37-day active committer for private and internal repositories.',
-          '代码安全功能对公共存储库免费，专用和内部存储库则按 37 天内的活跃提交者计费。'
+          '代码安全功能对公共存储库免费，私有和内部存储库则按 37 天内的活跃提交者计费。'
         ]
       ],
       misses: ['Code Security features are free.']
@@ -1570,7 +1570,7 @@ describe('repo-settings 静态词条', () => {
     ['Disable Secret Protection', '禁用机密保护'],
     ['Advanced Security will be disabled.', '高级安全将被禁用。'],
     ['Redeliver payload?', '重新传递有效负载？'],
-    ['Make this repository private', '将此存储库设为专用'],
+    ['Make this repository private', '将此存储库设为私有'],
     ['Pending Invitations', '待定邀请'],
     ['Provider patterns', '提供程序模式'],
     ['Provider hooks', '提供程序钩子'],

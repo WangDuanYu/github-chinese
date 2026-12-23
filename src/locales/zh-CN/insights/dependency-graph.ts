@@ -104,7 +104,7 @@ export default {
     "We haven't found any dependents for this repository yet.": '尚未发现此存储库的被依赖项。',
     'We’ll keep looking!': '我们会继续查找！',
     "We'll keep looking!": '我们会继续查找！',
-    'GitHub does not currently determine the dependents of private repositories': 'GitHub 目前不会确定专用存储库的被依赖项',
+    'GitHub does not currently determine the dependents of private repositories': 'GitHub 目前不会确定私有存储库的被依赖项',
 
     // Dependabot 更新（/network/updates）
     'Enable Dependabot': '启用 Dependabot',

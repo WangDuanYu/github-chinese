@@ -35,13 +35,13 @@ export default {
       '定义分支保护规则以禁止强制推送、防止删除分支，并可选择要求合并前通过状态检查。初次使用分支保护规则？',
     'Learn more about protected branches': '了解受保护分支',
     "Your protected branch rules won't be enforced on this private repository until you move to a GitHub Team or Enterprise organization account.":
-      '在迁移到 GitHub 团队版或企业版组织帐户之前，受保护分支规则不会在此专用存储库上强制实施。',
+      '在迁移到 GitHub 团队版或企业版组织帐户之前，受保护分支规则不会在此私有存储库上强制实施。',
     'Your protected branch rules won’t be enforced on this private repository until you move to a GitHub Team or Enterprise organization account.':
-      '在迁移到 GitHub 团队版或企业版组织帐户之前，受保护分支规则不会在此专用存储库上强制实施。',
+      '在迁移到 GitHub 团队版或企业版组织帐户之前，受保护分支规则不会在此私有存储库上强制实施。',
     "Rules on your private repos can't be enforced until you upgrade to GitHub Team or Enterprise.":
-      '升级到 GitHub 团队版或企业版之前，专用存储库上的规则不会强制实施。',
+      '升级到 GitHub 团队版或企业版之前，私有存储库上的规则不会强制实施。',
     'Rules on your private repos can’t be enforced until you upgrade to GitHub Team or Enterprise.':
-      '升级到 GitHub 团队版或企业版之前，专用存储库上的规则不会强制实施。',
+      '升级到 GitHub 团队版或企业版之前，私有存储库上的规则不会强制实施。',
     'Not enforced': '未强制实施',
     'Delete this branch protection rule?': '删除此分支保护规则？',
     'I understand, delete this rule.': '我已了解，删除此规则。',
@@ -58,8 +58,8 @@ export default {
     "Your organization's GitHub Free plan": '你的组织的 GitHub 免费版计划',
     'Your organization’s GitHub Free plan': '你的组织的 GitHub 免费版计划',
     'can only enforce rules on its public repositories, like this one.': '只能对公共存储库（例如此存储库）强制实施规则。',
-    "Your rules won't be enforced on this private repository until you": '你的规则不会在此专用存储库上强制实施，除非你',
-    'Your rules won’t be enforced on this private repository until you': '你的规则不会在此专用存储库上强制实施，除非你',
+    "Your rules won't be enforced on this private repository until you": '你的规则不会在此私有存储库上强制实施，除非你',
+    'Your rules won’t be enforced on this private repository until you': '你的规则不会在此私有存储库上强制实施，除非你',
     'move to a GitHub Team or Enterprise organization account': '迁移到 GitHub 团队版或企业版组织帐户',
     'upgrade this organization to GitHub Team or Enterprise': '将此组织升级到 GitHub 团队版或企业版',
     'Branch name pattern': '分支名称模式',
@@ -276,14 +276,14 @@ export default {
       /^To start, we recommend protecting your\{\}branch by setting the ["“]branch name pattern["”] to ["“]([^"“”]+)["”] and selecting ["“]Require a pull request before merging\.["”]$/,
       '首先，建议保护 {} 分支，将“分支名称模式”设为“$1”，并选择“合并前必须提交拉取请求”。'
     ],
-    // 专用存储库分支保护未生效横幅：Your protected branch rules for your <strong>main</strong> branch won't be enforced …
+    // 私有存储库分支保护未生效横幅：Your protected branch rules for your <strong>main</strong> branch won't be enforced …
     [
       "Your protected branch rules for your {} branch won't be enforced on this private repository until you upgrade your organization account to a GitHub Team or Enterprise account.",
-      '在将组织帐户升级到 GitHub 团队版或企业版帐户之前，{} 分支的受保护分支规则不会在此专用存储库上强制实施。'
+      '在将组织帐户升级到 GitHub 团队版或企业版帐户之前，{} 分支的受保护分支规则不会在此私有存储库上强制实施。'
     ],
     [
       'Your protected branch rules for your {} branch won’t be enforced on this private repository until you upgrade your organization account to a GitHub Team or Enterprise account.',
-      '在将组织帐户升级到 GitHub 团队版或企业版帐户之前，{} 分支的受保护分支规则不会在此专用存储库上强制实施。'
+      '在将组织帐户升级到 GitHub 团队版或企业版帐户之前，{} 分支的受保护分支规则不会在此私有存储库上强制实施。'
     ]
   ]
 } satisfies PageDictionary

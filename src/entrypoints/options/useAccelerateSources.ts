@@ -14,6 +14,7 @@ import {
   listCategories,
   listSources,
   moveCategory,
+  moveSource,
   removeCategory,
   removeSource,
   removeSources,
@@ -69,6 +70,7 @@ export interface UseAccelerateSources {
   removeCategory(id: string): Promise<boolean>
   /** 把分类移到第 index 位（从 0 起）：先按新顺序显示，写入后即时生效 */
   moveCategory(id: string, index: number): Promise<boolean>
+  moveSource(categoryId: string, id: string, index: number): Promise<boolean>
   addSource(categoryId: string, name: string, template: string): Promise<boolean>
   removeSource(id: string): Promise<boolean>
   /** 删除多个加速源，一次写入 */
@@ -95,11 +97,17 @@ export function useAccelerateSources(): UseAccelerateSources {
   let testRun = 0
   /** 排序后、写入完成前显示的分类顺序：拖放后不先跳回原位；最近一次排序写完后清除 */
   const pendingOrder = shallowRef<readonly string[]>()
+  const pendingSources = shallowRef<readonly string[]>()
   let moveRun = 0
+  let sourceMoveRun = 0
   const label: LabelText = key => t(key)
 
   /** 显示用的设置：排序未写完时按排好的顺序 */
-  const shown = computed(() => (pendingOrder.value ? { ...settings.value, categoryOrder: pendingOrder.value } : settings.value))
+  const shown = computed(() => ({
+    ...settings.value,
+    categoryOrder: pendingOrder.value ?? settings.value.categoryOrder,
+    sourceOrder: pendingSources.value ?? settings.value.sourceOrder
+  }))
 
   const categories = computed<readonly CategoryView[]>(() =>
     listCategories(shown.value).map(category => ({
@@ -181,6 +189,16 @@ export function useAccelerateSources(): UseAccelerateSources {
     return saved
   }
 
+  async function onMoveSource(categoryId: string, id: string, index: number): Promise<boolean> {
+    const patch = moveSource(shown.value, categoryId, id, index)
+    if (!patch.sourceOrder) return true
+    const run = ++sourceMoveRun
+    pendingSources.value = patch.sourceOrder
+    const saved = await save(current => moveSource(current, categoryId, id, index))
+    if (run === sourceMoveRun) pendingSources.value = undefined
+    return saved
+  }
+
   async function onAddSource(categoryId: string, name: string, template: string): Promise<boolean> {
     const time = Date.now()
     return (await edit(current => addSource(current, categoryId, name, template, time))) !== undefined
@@ -226,6 +244,7 @@ export function useAccelerateSources(): UseAccelerateSources {
     setAutoHide,
     removeCategory: onRemoveCategory,
     moveCategory: onMoveCategory,
+    moveSource: onMoveSource,
     addSource: onAddSource,
     removeSource: onRemoveSource,
     removeSources: onRemoveSources,

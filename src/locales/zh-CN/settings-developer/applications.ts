@@ -144,7 +144,7 @@ export default {
     'Read and write access': '读取和写入访问权限',
     'Full access': '完全访问权限',
     'Public and': '公共和',
-    private: '专用',
+    private: '私有',
     '(read)': '（只读）',
     'Deploy keys': '部署密钥',
     'Webhooks and services': 'Web 钩子和服务',

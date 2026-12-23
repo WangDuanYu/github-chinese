@@ -15,9 +15,9 @@ export default {
 
     // GitHub 团队版权益
     'Get your GitHub Teams account, free for teachers': '获取你的 GitHub 团队版帐户，教师免费',
-    'Unlimited private repositories': '无限专用存储库',
+    'Unlimited private repositories': '无限私有存储库',
     'Manage class projects with unlimited private repos and advanced collaboration tools.':
-      '使用无限专用存储库和高级协作工具管理课堂项目。',
+      '使用无限私有存储库和高级协作工具管理课堂项目。',
     'Team organization and permissions': '团队组织和权限',
     'Simplify classroom management with structured team roles and permission settings.': '通过结构化的团队角色和权限设置简化课堂管理。',
     'Enhanced classroom security': '增强的课堂安全',
@@ -30,7 +30,7 @@ export default {
     'with professional developer tools': '借助专业开发人员工具',
     'Foster collaboration with GitHub Teams': '用 GitHub 团队版促进协作',
     'Give your students a head start with GitHub Teams for education—offered at no cost. They’ll collaborate on projects in private repositories, handle access with advanced tools, and master industry-standard workflows. This mirrors the professional development environment, nurturing essential skills for their future tech careers.':
-      '让你的学生用面向教育的 GitHub 团队版赢在起跑线——免费提供。他们将在专用存储库中协作完成项目，使用高级工具管理访问权限，并掌握行业标准工作流。这与专业开发环境如出一辙，培养他们未来技术职业所需的关键技能。',
+      '让你的学生用面向教育的 GitHub 团队版赢在起跑线——免费提供。他们将在私有存储库中协作完成项目，使用高级工具管理访问权限，并掌握行业标准工作流。这与专业开发环境如出一辙，培养他们未来技术职业所需的关键技能。',
     'Learn more about GitHub Team': '了解 GitHub 团队版',
     'Harness the AI power of GitHub Copilot Pro': '发挥 GitHub Copilot 专业版的 AI 力量',
     'Enhance your curriculum with AI-powered code suggestions and assignment generation, simplifying lesson planning and encouraging student engagement. It’s free for verified educators.':

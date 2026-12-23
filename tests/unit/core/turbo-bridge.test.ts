@@ -1680,6 +1680,7 @@ describe('与控制器一起：排除路径', () => {
         updateInterval: 'daily',
         categories: [],
         categoryOrder: [],
+        sourceOrder: [],
         removedCategories: [],
         customSources: [],
         removedSources: [],

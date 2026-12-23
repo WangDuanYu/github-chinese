@@ -54,7 +54,7 @@ const policies = {
     [/^([\d,]+) existing repositories$/, '$1 个现有存储库'],
     [/^This will replace (.+) as the default configuration for newly created public repositories\.$/, '这将取代 $1，作为新建公共存储库的默认配置。'],
     [/^These settings will apply to\s*(\d+) existing repositories and all new repositories going forward\.$/, '这些设置将应用于$1 个现有存储库以及之后新增的所有存储库。'],
-    [/^These settings will apply to\s*(\d+) existing repositories and all new private and internal repositories going forward\.$/, '这些设置将应用于$1 个现有存储库以及之后新增的所有专用和内部存储库。'],
+    [/^These settings will apply to\s*(\d+) existing repositories and all new private and internal repositories going forward\.$/, '这些设置将应用于$1 个现有存储库以及之后新增的所有私有和内部存储库。'],
     // 目标存储库计数：0 repositories matching（数量、名词、matching 是相邻文本节点，整体匹配）
     [/^([\d,]+) repositor(?:y|ies) matching$/, '$1 个匹配的存储库'],
     [/^([\d,]+) repositor(?:y|ies)$/, '$1 个存储库']
@@ -66,8 +66,8 @@ const policies = {
     [/^\{#\}additional\{\}licenses? required$/, '{#} 个{}许可证待补充'],
     ['These settings will apply to{} existing repositories and all new repositories going forward.', '这些设置将应用于{} 个现有存储库以及之后新增的所有存储库。'],
     ['These settings will apply to {} existing repositories and all new repositories going forward.', '这些设置将应用于 {} 个现有存储库以及之后新增的所有存储库。'],
-    ['These settings will apply to{} existing repositories and all new private and internal repositories going forward.', '这些设置将应用于{} 个现有存储库以及之后新增的所有专用和内部存储库。'],
-    ['These settings will apply to {} existing repositories and all new private and internal repositories going forward.', '这些设置将应用于 {} 个现有存储库以及之后新增的所有专用和内部存储库。']
+    ['These settings will apply to{} existing repositories and all new private and internal repositories going forward.', '这些设置将应用于{} 个现有存储库以及之后新增的所有私有和内部存储库。'],
+    ['These settings will apply to {} existing repositories and all new private and internal repositories going forward.', '这些设置将应用于 {} 个现有存储库以及之后新增的所有私有和内部存储库。']
   ]
 } satisfies PageDictionary
 

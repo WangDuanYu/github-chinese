@@ -100,7 +100,7 @@ export default {
     'Get unlimited usage with Copilot Pro': '通过 Copilot 专业版不限量使用',
     'Unlimited messages and interactions': '不限量的消息和交互',
     'Access to the latest models': '使用最新模型',
-    'Customize conversations to your private codebase and extensions': '根据你的专用代码库和扩展定制对话',
+    'Customize conversations to your private codebase and extensions': '根据你的私有代码库和扩展定制对话',
     'Copilot policies': 'Copilot 策略',
     'After that $10/month': '之后 $10/月',
     'Trained on billions of lines of code,': '经过数十亿行代码训练的',
@@ -316,7 +316,7 @@ export default {
     'Enter a query to start searching.': '输入查询以开始搜索。',
     'Error fetching repositories': '获取存储库时出错',
     'Public repository:': '公共存储库：',
-    'Private repository:': '专用存储库：',
+    'Private repository:': '私有存储库：',
     'Internal repository:': '内部存储库：',
     'Use of Copilot coding agent is subject to the': '使用 Copilot 编码智能体须遵守',
     'Use of Copilot cloud agent is subject to the': '使用 Copilot 云端智能体须遵守',
@@ -393,6 +393,19 @@ export default {
     'Remove section': '删除此部分',
 
     // 云端 Copilot（/settings/copilot/coding_agent）
+    'Address Copilot code review feedback': '处理 Copilot 代码审查反馈',
+    'Address code scanning alerts': '处理代码扫描警报',
+    'Sync your Copilot customizations': '同步 Copilot 自定义设置',
+    'Sync customizations to cloud sessions': '将自定义设置同步到云端会话',
+    'Use the skills, custom agents and custom instructions in your local': '使用本地',
+    'folder in Copilot cloud sessions and Codespaces.': '文件夹中的技能、自定义智能体和自定义指令，适用于 Copilot 云端会话和代码空间。',
+    'Use the skills, custom agents and custom instructions in your local .copilot folder in Copilot cloud sessions and Codespaces.':
+      '在 Copilot 云端会话和代码空间中使用本地 .copilot 文件夹里的技能、自定义智能体和自定义指令。',
+    'Learn how to personalize cloud sessions with dotfiles.': '了解如何使用 dotfiles 个性化云端会话。',
+    'Select up to 500 repositories.': '最多选择 500 个存储库。',
+    '1 additional organization': '1 个其他组织',
+    '1 organization': '1 个组织',
+    '1 repository selected': '已选择 1 个存储库',
     'From researching a repository to reviewing and merging a pull request, Copilot works in a secure, isolated cloud environment. Delegate work to an agent, freeing you to focus on the creative, complex, and high-impact work that matters most.':
       '从研究存储库到审查并合并拉取请求，Copilot 都在安全、隔离的云环境中工作。将工作委派给智能体，让你专注于最重要的创造性、复杂且影响深远的工作。',
     'Choose which repositories Copilot in the cloud should be enabled in. Cloud will only be an environment option where it is enabled for the repository and in the Copilot license policies.':

@@ -5,7 +5,7 @@ import plans from './new/plans'
 /** 创建提示里的存储库可见性 */
 const VISIBILITY: Readonly<Record<string, string>> = {
   public: '公共',
-  private: '专用',
+  private: '私有',
   internal: '内部'
 }
 
@@ -89,7 +89,7 @@ const base = {
       '互联网上的任何人都可以查看此存储库。你可以选择谁能提交。',
     'You choose who can see and commit to this repository.': '你可以选择谁能查看此存储库并向其提交。',
     'Enterprise members can see this repository. You choose who can commit.': '企业成员可以查看此存储库。你可以选择谁能提交。',
-    'You may not create private repositories by organization policy.': '根据组织策略，你不能创建专用存储库。',
+    'You may not create private repositories by organization policy.': '根据组织策略，你不能创建私有存储库。',
     'Members of that org can not create public repositories.': '该组织的成员不能创建公共存储库。',
     'Start with a template': '从模板开始',
     'Templates pre-configure your repository with files.': '模板会用文件预先配置你的存储库。',
@@ -164,9 +164,9 @@ const base = {
     'Change the default name in': '更改默认名称请前往',
     'Change the default name in your settings.': '可在你的设置中更改默认名称。',
     'You are creating a public repository in your personal account.': '你正在个人帐户中创建公共存储库。',
-    'You are creating a private repository in your personal account.': '你正在个人帐户中创建专用存储库。',
+    'You are creating a private repository in your personal account.': '你正在个人帐户中创建私有存储库。',
     'You are creating a public repository in the': '你正在创建的公共存储库将位于',
-    'You are creating a private repository in the': '你正在创建的专用存储库将位于',
+    'You are creating a private repository in the': '你正在创建的私有存储库将位于',
     'You are creating an internal repository in the': '你正在创建的内部存储库将位于',
     'Create repository': '创建存储库',
     // 三点写法 Creating repository... / Creating fork... 由 codespaces 收录
@@ -323,7 +323,7 @@ const base = {
     'New owner': '新所有者',
     'Select one of my organizations': '选择我的组织',
     'Specify an organization or username': '指定组织或用户名',
-    'and accepts the transfer, they will lose access to private repository features:': '并接受转让，将无法再使用以下专用存储库功能：',
+    'and accepts the transfer, they will lose access to private repository features:': '并接受转让，将无法再使用以下私有存储库功能：',
     'Pulse, Contributors, Community, Traffic, Commits, Code Frequency, Network,': '统计、贡献者、社区、流量、提交、代码频率、网络',
     'Multiple assignees': '多个受理人',
     'Multiple reviewers': '多个审查者',
@@ -410,7 +410,7 @@ const base = {
     'You are creating a': '你正在创建的',
     'You are creating an': '你正在创建的',
     public: '公共',
-    private: '专用',
+    private: '私有',
     internal: '内部',
     'repository in your personal account.': '存储库将位于你的个人帐户。',
     'repository in the': '存储库将位于',
@@ -472,14 +472,14 @@ const base = {
     'Everything included in Team, plus…': '包含团队版的全部功能，另加…',
     'Featured add-ons': '精选附加组件',
     'Exclusive add-on': '专属附加组件',
-    'Unlimited public/private repositories': '不限数量的公共/专用存储库',
+    'Unlimited public/private repositories': '不限数量的公共/私有存储库',
     'Dependabot security and version updates': 'Dependabot 安全更新和版本更新',
     'Keep projects secure by automatically opening pull requests to update vulnerable dependencies and keep them up to date.':
       '自动创建拉取请求，更新存在漏洞的依赖项并使其保持最新，确保项目安全。',
     'Use execution minutes with GitHub Actions to automate your software development workflows. Write tasks and combine them to build, test, and deploy any code project on GitHub.':
       '使用 GitHub 操作的执行分钟数自动化软件开发工作流。编写任务并加以组合，即可构建、测试和部署 GitHub 上的任何代码项目。',
     'Host your own software packages or use them as dependencies in other projects. Both private and public hosting available.':
-      '托管你自己的软件包，或在其他项目中将其用作依赖项。支持专用和公共托管。',
+      '托管你自己的软件包，或在其他项目中将其用作依赖项。支持私有和公共托管。',
     'Issues & Projects': '议题和项目',
     'Give your developers flexible features for project management that adapts to any team, project, and workflow — all alongside your code.':
       '为开发人员提供灵活的项目管理功能，适应任何团队、项目和工作流，且与代码紧密结合。',

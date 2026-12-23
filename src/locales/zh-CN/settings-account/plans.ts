@@ -61,6 +61,7 @@ function subscriptionDate(date: string): string {
  */
 export default {
   static: {
+    'Compare plans for 谦君': '比较 谦君 的计划',
     'Start using Copilot Free': '开始使用 Copilot 免费版',
     'To continue your Copilot journey, get started with Copilot Free.': '开始使用 Copilot 免费版，继续你的 Copilot 之旅。',
     'Agent mode to debug issues, refactor code, and work through tasks in real time': '使用智能体模式实时调试问题、重构代码和处理任务',
@@ -104,7 +105,7 @@ export default {
     'per month': '每月',
     'per user/month': '每用户/月',
     'The basics for all developers': '面向所有开发人员的基础功能',
-    'Unlimited public/private repos': '不限数量的公共/专用存储库',
+    'Unlimited public/private repos': '不限数量的公共/私有存储库',
     'Unlimited collaborators': '不限数量的协作者',
     // Actions minutes → 操作分钟数（与计费页「包含 $1 操作分钟数」一致）；core-hours of … 带“的”，避免“小时代码”连读
     '2,000 Actions minutes/month': '每月 2,000 操作分钟数',
@@ -158,7 +159,7 @@ export default {
 
     // 计划比较、升级与降级
     'All the basics': '全部基础功能',
-    'Advanced tools for private repos': '专用存储库的高级工具',
+    'Advanced tools for private repos': '私有存储库的高级工具',
     'Advanced tools for teams': '面向团队的高级工具',
     // 计划卡片说明（下方 regexp 的「<应用> support」规则会把结尾的 support 单独译掉，整句收录）
     'Advanced collaboration & support': '高级协作与支持',
@@ -190,7 +191,7 @@ export default {
     'Host open source projects in public GitHub repositories, accessible via web or command line. Public repositories are accessible to anyone at GitHub.com.':
       '在公共 GitHub 存储库中托管开源项目，可通过网页或命令行访问。GitHub.com 上的任何人都可以访问公共存储库。',
     'Host code in private GitHub repositories, accessible via appliance, web, and command line. Private repositories are only accessible to you and people you share them with.':
-      '在专用 GitHub 存储库中托管代码，可通过设备、网页和命令行访问。专用存储库只有你和你共享的人可以访问。',
+      '在私有 GitHub 存储库中托管代码，可通过设备、网页和命令行访问。私有存储库只有你和你共享的人可以访问。',
     'Spin up fully configured dev environments in the cloud with the power of your favorite editor. A "core hour" denotes compute usage. On a 2-core machine, you would get 60 hours free. On a 4-core machine, you would get 30 hours free, etc. Free hours are assigned to personal accounts, rather than free organizations.':
       '借助你喜欢的编辑器在云端启动完全配置好的开发环境。“核心小时”表示计算使用量。2 核机器可免费使用 60 小时。4 核机器可免费使用 30 小时，依此类推。免费时长分配给个人帐户，而不是免费组织。',
     'Spin up fully configured dev environments in the cloud with the power of your favorite editor. A “core hour” denotes compute usage. On a 2-core machine, you would get 60 hours free. On a 4-core machine, you would get 30 hours free, etc. Free hours are assigned to personal accounts, rather than free organizations.':
@@ -199,7 +200,7 @@ export default {
       '使用 GitHub 操作的执行分钟数自动化软件开发工作流。编写任务并加以组合，即可构建、测试和部署 GitHub 上的任何代码项目。公共存储库免费使用分钟数。',
     'Learn more about billing': '了解计费',
     'Host your own software packages or use them as dependencies in other projects. Both private and public hosting available. Packages are free for public repositories.':
-      '托管你自己的软件包或在其他项目中将其用作依赖项。支持专用和公共托管。公共存储库免费使用软件包。',
+      '托管你自己的软件包或在其他项目中将其用作依赖项。支持私有和公共托管。公共存储库免费使用软件包。',
     'Review new code, see visual code changes, and confidently merge code changes with automated status checks.':
       '审查新代码、查看可视化的代码更改，并借助自动状态检查放心合并代码更改。',
     "Allow contributors to easily notify you of changes they've pushed to a repository – with access limited to the contributors you specify. Easily merge changes you accept.":
@@ -226,7 +227,7 @@ export default {
     'Invite any GitHub member, or all GitHub members, to work with you on code in a public repository you control – including making changes and opening issues.':
       '邀请任意或所有 GitHub 成员，与你一起处理你控制的公共存储库中的代码，包括进行更改和创建议题。',
     'Invite any GitHub member, or all GitHub members, to work with you on code in a private repository you control – including making changes and opening issues.':
-      '邀请任意或所有 GitHub 成员，与你一起处理你控制的专用存储库中的代码，包括进行更改和创建议题。',
+      '邀请任意或所有 GitHub 成员，与你一起处理你控制的私有存储库中的代码，包括进行更改和创建议题。',
     'Track bugs, enhancements, and other requests, prioritize work, and communicate with stakeholders as changes are proposed and merged.':
       '跟踪缺陷、改进和其他请求，确定工作优先级，并在提出和合并更改时与相关人员沟通。',
     'Visualize and manage issues and pull requests across tables, boards, and roadmaps with custom fields and views that you can arrange to suit your workflow.':
@@ -520,7 +521,7 @@ export default {
     'Gathering available school information…': '正在收集可用的学校信息…',
     // 「180 monthly Codespaces hours」带“的”，避免“小时代码”连读（同计划卡片的 core-hours of …）
     'Get Copilot for free, 180 monthly Codespaces hours for cloud coding, unlimited private repositories with GitHub Pro or Team, and dozens of premium tools in the Student Developer Pack.':
-      '免费使用 Copilot，每月 180 小时的代码空间云端编程时长，通过 GitHub 专业版或团队版使用无限专用存储库，以及学生开发人员包中的数十种高级工具。',
+      '免费使用 Copilot，每月 180 小时的代码空间云端编程时长，通过 GitHub 专业版或团队版使用无限私有存储库，以及学生开发人员包中的数十种高级工具。',
     // “Please complete your [GitHub billing information] with your full name …”
     'Please complete your': '请在',
     'with your full name exactly as it appears in your academic affiliation document. You do not have to add a payment method. You may need to log out and log back in to GitHub before reapplying. If you have only a single legal name, enter it in both the first and last name fields.':
@@ -603,7 +604,7 @@ export default {
     // 计划比较表：功能名
     Unlimited: '无限制',
     Collaboration: '协作',
-    'Private repositories': '专用存储库',
+    'Private repositories': '私有存储库',
     'Code reviews': '代码审查',
     'Protected branches': '受保护分支',
     'Repository rules': '存储库规则',
@@ -614,7 +615,7 @@ export default {
     'Environment protection rules': '环境保护规则',
     'Environment deployment branches and secrets': '环境部署分支和机密',
     'Collaborators for public repositories': '公共存储库的协作者',
-    'Collaborators for private repositories': '专用存储库的协作者',
+    'Collaborators for private repositories': '私有存储库的协作者',
     Milestones: '里程碑',
     'Organization and team management': '组织和团队管理',
     'Pages and wikis': '页面和 Wiki',

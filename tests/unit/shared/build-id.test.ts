@@ -94,6 +94,17 @@ describe('构建标识（wxt.config.ts）', () => {
   })
 })
 
+describe('清单版本', () => {
+  it('保留显示版本的写法，浏览器更新版本的各段去掉前导零', async () => {
+    const { default: config } = await loadConfig()
+    const manifest = (await (config.manifest as UserManifestFn)(ENV)) as UserManifest
+    const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }
+    expect(manifest.version_name).toBe(version)
+    expect(manifest.version).toBe(version.split('.').map(Number).join('.'))
+    expect(manifest.version).toMatch(/^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){0,3}$/)
+  })
+})
+
 describe('清单权限', () => {
   it('Firefox 保留桌面和 Android 128 兼容性，同时声明不收集数据', async () => {
     const { default: config } = await loadConfig()

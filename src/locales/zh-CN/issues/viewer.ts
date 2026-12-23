@@ -189,7 +189,7 @@ export default {
     'Unpin issue': '取消置顶议题',
     'Could not pin issue': '无法置顶议题',
     'Could not unpin issue': '无法取消置顶议题',
-    // 置顶 / 取消置顶的说明（公共存储库、专用存储库各一句）与结果提示
+    // 置顶 / 取消置顶的说明（公共存储库、私有存储库各一句）与结果提示
     'Up to 3 issues can be pinned and they will appear publicly at the top of the issues page': '最多可置顶 3 个议题并公开显示在议题页顶部',
     'Up to 3 issues can be pinned and they will appear at the top of the issues page': '最多可置顶 3 个议题并显示在议题页顶部',
     'Up to 3 issues can be pinned to the top of the issues page': '最多可在议题页置顶 3 个议题',

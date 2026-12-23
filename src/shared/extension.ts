@@ -15,10 +15,20 @@ export function isFirefoxBuild(): boolean {
   return String(import.meta.env.FIREFOX) === 'true'
 }
 
-/** 扩展版本号；读取失败返回空串 */
+/** 扩展的浏览器版本号（供更新比较）；读取失败返回空串 */
 export function getExtensionVersion(): string {
   try {
     return browser.runtime.getManifest().version
+  } catch {
+    return ''
+  }
+}
+
+/** 扩展显示版本号（没有 version_name 时用 version）；读取失败返回空串 */
+export function getExtensionDisplayVersion(): string {
+  try {
+    const manifest = browser.runtime.getManifest()
+    return manifest.version_name ?? manifest.version
   } catch {
     return ''
   }

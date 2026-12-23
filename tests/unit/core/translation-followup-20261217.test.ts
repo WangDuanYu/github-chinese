@@ -10,7 +10,7 @@ const uiCases = [
   [
     '/octocat/example/settings/pages',
     'Private pages are hosted on a dedicated subdomain.',
-    '专用页面托管在专属子域名上。',
+    '私有页面托管在专属子域名上。',
     '私人頁面託管於專用的子網域。'
   ],
   [
@@ -26,7 +26,7 @@ const uiCases = [
     '如有需要，请确保使用新的子域名配置站点。',
     '如有需要，請務必使用新的子網域設定網站。'
   ],
-  ['/octocat/example/settings/pages', 'I understand, make this Page private', '我了解，将此页面设为专用', '我瞭解，將此頁面設為私人'],
+  ['/octocat/example/settings/pages', 'I understand, make this Page private', '我了解，将此页面设为私有', '我瞭解，將此頁面設為私人'],
   ['/octocat/example/settings/security_analysis', 'Unpublished', '未发布', '未發佈'],
   [
     '/octocat/example/settings/security_analysis',

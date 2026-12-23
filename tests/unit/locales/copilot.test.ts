@@ -780,7 +780,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['Cloud sessions are disabled']
   },
   {
-    hits: [['Private repository selection is restricted to octo-org.', '专用存储库只能从 octo-org 中选择。']],
+    hits: [['Private repository selection is restricted to octo-org.', '私有存储库只能从 octo-org 中选择。']],
     misses: ['Private repository selection is restricted.']
   },
   {
@@ -1367,7 +1367,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   { hits: [['New Space 2', '新建空间 2']], misses: ['New Space one', 'My New Space 2'] },
   {
     hits: [
-      ['Private resources owned by octo-org will not be duplicated to the new space.', '归属于 octo-org 的专用资源不会复制到新空间。']
+      ['Private resources owned by octo-org will not be duplicated to the new space.', '归属于 octo-org 的私有资源不会复制到新空间。']
     ],
     misses: ['Private resources will not be duplicated.']
   },
@@ -1681,7 +1681,7 @@ describe('copilot 正则词条', () => {
     ).toBe('GPT-4o 模型目前不支持来自进行中对话的外部上下文。开始新对话以使用此模型。')
     expect(
       translate(normalizeText(['Private resources owned by ', 'octo-org', ' will not be duplicated to the new space.'].join('')))
-    ).toBe('归属于 octo-org 的专用资源不会复制到新空间。')
+    ).toBe('归属于 octo-org 的私有资源不会复制到新空间。')
     expect(
       translate(
         normalizeText(
@@ -1708,7 +1708,7 @@ describe('copilot 正则词条', () => {
 
   it('被元素隔开的片段单独命中', () => {
     expect(translate('Private resources owned by')).toBe('归属于')
-    expect(translate('will not be duplicated to the new space.')).toBe('的专用资源不会复制到新空间。')
+    expect(translate('will not be duplicated to the new space.')).toBe('的私有资源不会复制到新空间。')
     expect(translate("Allow and don't ask again for")).toBe('允许且不再询问')
     expect(translate('for this session')).toBe('在本会话中')
     expect(translate("You've reached your")).toBe('你已达到')

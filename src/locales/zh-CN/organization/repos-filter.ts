@@ -75,7 +75,7 @@ export const FILTER_VALUE: Readonly<Record<string, string>> = {
   Me: '我',
   'Funding file': '赞助文件',
   Public: '公共',
-  Private: '专用',
+  Private: '私有',
   Internal: '内部',
   Sponsorable: '可赞助',
   Name: '名称',

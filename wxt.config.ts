@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { defineConfig } from 'wxt'
+import packageJson from './package.json'
 import { packTablesPlugin } from './scripts/pack-tables'
 import { stripVueStaticContentPlugin, VUE_COMPILER_OPTIONS } from './scripts/strip-vue-static-content'
 
@@ -107,6 +108,9 @@ export default defineConfig({
   // 各浏览器统一使用 MV3（WXT 对 Firefox、Safari 默认 MV2）
   manifestVersion: 3,
   manifest: ({ browser }) => ({
+    // 浏览器版本段不能带前导零；保留 package.json 的写法用于显示，显式规范化以免含前导零的版本被 WXT 截断。
+    version: packageJson.version.split(/[+-]/, 1)[0]!.split('.').map(Number).join('.'),
+    version_name: packageJson.version,
     // 名称、描述随浏览器界面语言（public/_locales），没有对应语言时用英文
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',

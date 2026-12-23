@@ -327,9 +327,9 @@ describe.each([
     expect($('#custom').textContent).toBe('GitHub default')
   })
   it.each([
-    ['private_internal', '专用和内部', '私人和內部'],
+    ['private_internal', '私有和内部', '私人和內部'],
     ['public_internal', '公共和内部', '公開和內部'],
-    ['public_private', '公共和专用', '公開和私人'],
+    ['public_private', '公共和私有', '公開和私人'],
     ['all', '全部', '全部'],
     ['none', '无', '無']
   ])('审核 visibility 值 %s 按事件与值匹配翻译', async (source, cn, tw) => {

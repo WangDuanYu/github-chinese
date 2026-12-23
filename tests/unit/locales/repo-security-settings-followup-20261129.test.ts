@@ -94,7 +94,7 @@ describe.each([
     bundle: zhCN,
     index: 1 as const,
     matches: '匹配',
-    autoDismiss: '此规则会自动消除专用软件包误报的警报以及所有版本都被标记为恶意的公共软件包的警报。',
+    autoDismiss: '此规则会自动消除私有软件包误报的警报以及所有版本都被标记为恶意的公共软件包的警报。',
     count: '1 个受信任的报告者（已选择 0 个）',
     changed: '1,234 个受信任的报告者（已选择 2 个）',
     remove: '将 octo-user 从受信任的报告者中移除',

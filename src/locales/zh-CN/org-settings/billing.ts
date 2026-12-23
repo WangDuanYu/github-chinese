@@ -432,9 +432,9 @@ export default {
     'Disable Advanced Security': '禁用高级安全',
     'Disable Advanced Security for this organization': '为此组织禁用高级安全',
     'This will disable Advanced Security, including Secret Protection and Code Security for private and internal repositories.':
-      '这将为专用和内部存储库禁用高级安全，包括机密保护和代码安全。',
+      '这将为私有和内部存储库禁用高级安全，包括机密保护和代码安全。',
     'Public repositories will remain protected for free': '公共存储库仍免费受保护',
-    'Advanced Security features will be disabled on all private and internal repositories': '所有专用和内部存储库都将禁用高级安全功能',
+    'Advanced Security features will be disabled on all private and internal repositories': '所有私有和内部存储库都将禁用高级安全功能',
     'Any default security configurations that enable Advanced Security will be removed': '启用高级安全的默认安全配置将被删除',
     'To re-enable Advanced Security in the future, you can configure it under your organization security settings.':
       '以后如需重新启用高级安全，可在组织安全设置中配置。',
@@ -452,7 +452,7 @@ export default {
     'Licenses used': '已用许可证',
     'About Advanced Security consumed licenses': '关于高级安全已用许可证',
     'Active committers who contributed to at least one private organization-owned or user-owned repository.':
-      '至少为一个组织或用户拥有的专用存储库做过贡献的活跃提交者。',
+      '至少为一个组织或用户拥有的私有存储库做过贡献的活跃提交者。',
     'Estimated monthly payment': '预计每月付款',
     'Estimated yearly payment': '预计每年付款',
     'Payment breakdown': '付款明细',
@@ -657,7 +657,7 @@ export default {
     [/^Start your free (\d+) day trial$/, '开始 $1 天免费试用'],
     [
       /^You can convert to a paid plan at any time\. If you don[’']t purchase by the end of (\d+) days, your trial will expire and all private repositories will lose access to Secret Protection and Code Security features\.$/,
-      '你可以随时转为付费计划。如果 $1 天内未购买，试用将过期，所有专用存储库都将无法使用机密保护和代码安全功能。'
+      '你可以随时转为付费计划。如果 $1 天内未购买，试用将过期，所有私有存储库都将无法使用机密保护和代码安全功能。'
     ],
     // 卡片底部的试用期限：Trial ends on October 31, 2026.
     [

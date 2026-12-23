@@ -6,13 +6,13 @@ import { joinName } from './list'
 const SCOPE: Readonly<Record<string, string>> = { repository: '存储库', organization: '组织', profile: '个人资料' }
 
 /**
- * 视图分区与可见性：专用 / 共享。界面标为“可见性”，按可见性译“专用”；
- * 单独出现的 Private（分区标题、可见性按钮文字）由通用词典译为“专用”，组合文字须与之一致
+ * 视图分区与可见性：私有 / 共享。界面标为“可见性”，按可见性译“私有”；
+ * 单独出现的 Private（分区标题、可见性按钮文字）由通用词典译为“私有”，组合文字须与之一致
  */
 const SECTION: Readonly<Record<string, string>> = {
-  Private: '专用',
+  Private: '私有',
   Shared: '共享',
-  private: '专用',
+  private: '私有',
   shared: '共享'
 }
 
@@ -99,7 +99,7 @@ function viewName(prefix: string, name: string, suffix: string): string {
 }
 
 /**
- * 已保存的视图：视图索引页（专用/共享分区、排序、置顶）、视图详情与编辑、新建 / 复制 / 删除对话框、
+ * 已保存的视图：视图索引页（私有/共享分区、排序、置顶）、视图详情与编辑、新建 / 复制 / 删除对话框、
  * 图标与颜色选择、视图选项菜单，/issues 仪表板的侧栏与头部选项，以及看板布局的通用文字。
  */
 export default {
@@ -109,17 +109,17 @@ export default {
     'Saved views menu': '已保存视图菜单',
     'Loading saved views': '正在加载已保存的视图',
     'No views yet': '暂无视图',
-    'No private views yet': '暂无专用视图',
+    'No private views yet': '暂无私有视图',
     'No shared views yet': '暂无共享视图',
     'No saved views': '没有已保存的视图',
-    'Create a private view': '创建专用视图',
+    'Create a private view': '创建私有视图',
     'Create a shared view': '创建共享视图',
     'to track your work.': '来跟踪你的工作。',
     'for everyone who can view this profile.': '供所有能查看此个人资料的人使用。',
     'Pin view': '置顶视图',
     'Unpin view': '取消置顶视图',
     'Pinned view': '已置顶的视图',
-    'Private view': '专用视图',
+    'Private view': '私有视图',
     'Build powerful views to keep track of work': '构建强大的视图来跟踪工作',
     'Create your own views to quickly find and access your work.': '创建自己的视图，快速查找和访问你的工作。',
     'We couldn’t load your views. Please try again.': '无法加载你的视图。请重试。',
@@ -142,7 +142,7 @@ export default {
     'Title can not be empty': '标题不能为空',
     'Query can not be empty': '查询不能为空',
     'Add a title for your saved view': '为已保存的视图添加标题',
-    'Only you can see this private view.': '只有你能看到此专用视图。',
+    'Only you can see this private view.': '只有你能看到此私有视图。',
     'Only you': '仅你自己',
     'Update view with current query': '用当前查询更新视图',
     'Saved view menu': '已保存视图菜单',

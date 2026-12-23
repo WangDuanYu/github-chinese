@@ -12,6 +12,10 @@ const ENTITY_TYPES: Readonly<Record<string, string>> = { enterprise: '企业', o
  */
 export default {
   static: {
+    'Try GitHub Copilot Business risk-free': '免费试用 GitHub Copilot 商业版',
+    'You can activate Copilot Business free for the duration of your trial by verifying your identity with a payment method, which will not be charged automatically at the end of the trial.':
+      '你可以通过付款方式验证身份，在试用期内免费启用 Copilot 商业版。试用期结束后不会自动扣费。',
+    'Verify your identity': '验证你的身份',
     // 代码审查：审查力度、Copilot 批准、机密保护 AI 扫描
     'Copilot picks the effort for each pull request': 'Copilot 为每个拉取请求选择审查力度',
     'Copilot approvals are enabled for every repository in this organization.': '此组织的所有存储库均启用 Copilot 批准。',

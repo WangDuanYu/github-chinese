@@ -674,6 +674,23 @@ export default {
     'Could not save your dismissal.': '无法保存关闭操作。'
   },
   scoped: {
+    'Add personal agents to .copilot/agents in your configured dotfiles repository, or select a repository with custom agents.':
+      '将个人智能体添加到你配置的点文件存储库中的 .copilot/agents，或选择包含自定义智能体的存储库。',
+    // 环境选择器与个人自定义页（/copilot/customize）。
+    'No remote environments configured.': '尚未配置远程环境。',
+    'Create a custom environment': '创建自定义环境',
+    'reate a custom environment': '创建自定义环境',
+    'MCP Servers': 'MCP 服务器',
+    'Your personal MCP servers are available for Copilot in the cloud. Verified MCP servers, currently in preview, are available even when Copilot runs locally.':
+      '你的个人 MCP 服务器可供云端 Copilot 使用。目前处于预览阶段的已验证 MCP 服务器在 Copilot 本地运行时也可使用。',
+    'No MCP servers found.': '未找到 MCP 服务器。',
+    'Skills and custom agents come from your dotfiles repository.': '技能和自定义智能体来自你的点文件存储库。',
+    'Open dotfiles settings': '打开点文件设置',
+    'Resources for specialized tasks.': '用于特定任务的资源。',
+    'No skills found.': '未找到技能。',
+    'Custom Agents': '自定义智能体',
+    'Specialized Copilot agents for your workflows.': '专为你的工作流设计的 Copilot 智能体。',
+    'No custom agents found.': '未找到自定义智能体。',
     'Expand Automations': '展开自动化',
     'Open Copilot navigation': '打开 Copilot 导航',
     'Copilot is unavailable for this repository because of organization-specific policies. Admins can update allowed repositories in Organization settings > Copilot > Cloud or in Enterprise Copilot settings.':
@@ -749,7 +766,7 @@ export default {
         `存储库仅限于${owner === 'your personal account' ? '你的个人帐户' : ` ${owner}`}。更改聊天范围以在其他所有者的存储库中工作。`
     ]),
     composerRule([/^Cloud sessions are disabled for ([\w.-]+)$/, '$1 已禁用云端会话']),
-    [/^Private repository selection is restricted to ([\w.-]+)\.$/, '专用存储库只能从 $1 中选择。'],
+    [/^Private repository selection is restricted to ([\w.-]+)\.$/, '私有存储库只能从 $1 中选择。'],
     composerRule([/^Repository: (.+)$/, (_, value: string) => `存储库：${pickerValue(value)}`]),
     composerRule([/^Branch: (.+)$/, (_, value: string) => `分支：${pickerValue(value)}`]),
     composerRule([/^Remove ([\w.-]+\/[\w.-]+)$/, '删除 $1']),
@@ -890,6 +907,10 @@ export default {
   // 仅存档为“文字、{' '} 空格、<strong>Completed</strong>、文字”，有打开的拉取请求时空格在第一段文字末尾。
   // 标签页名由 <strong> 突出，原文无引号，整句翻译后中文之间不留空格
   inline: [
+    [
+      'Add personal agents to {} in your configured dotfiles repository, or select a repository with custom agents.',
+      '将个人智能体添加到你配置的点文件存储库中的 {}，或选择包含自定义智能体的存储库。'
+    ],
     [
       'You have not created any sessions yet. Click {} to learn more about --remote or {} to start a free trial of Copilot cloud agent.',
       '你尚未创建任何会话。点击{}了解 --remote，或点击{}开始免费试用 Copilot 云端智能体。'

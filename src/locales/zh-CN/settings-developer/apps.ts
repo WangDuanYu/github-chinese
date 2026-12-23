@@ -20,7 +20,7 @@ export function translateSuspendTime(text: string): string {
 /**
  * 开发人员设置：GitHub 应用（/settings/apps、/settings/apps/new、/settings/apps/…）与
  * OAuth 应用（/settings/developers、/settings/applications/new、/settings/applications/…）。
- * 包括注册表单、常规设置（客户端密钥、私钥、显示信息、IP 允许列表）、安装、高级（转让、删除、公共/专用）、
+ * 包括注册表单、常规设置（客户端密钥、私钥、显示信息、IP 允许列表）、安装、高级（转让、删除、公共/私有）、
  * 可选功能、Copilot 配置。权限与可订阅事件见 permissions.ts。
  * 用户规定（2026-11-20）：应用设置页的 Web 钩子 deliveries 作“请求”（Recent deliveries → 最近请求，Redeliver → 重新请求），
  * 应用的 logo / avatar 作“图标”（上传图标、裁剪新图标、删除此图标）。存储库、组织 Web 钩子页仍作“交付 / 重新传递”。
@@ -41,6 +41,7 @@ export default {
     'Register new GitHub App': '注册新的 GitHub 应用',
     'GitHub App name': 'GitHub 应用名称',
     'The name of your GitHub App.': '你的 GitHub 应用的名称。',
+    'Name cannot be longer than 34 characters': '名称不能超过 34 个字符',
     'Markdown supported': '支持 Markdown',
     'This is displayed to users of your GitHub App': '向你的 GitHub 应用的用户显示',
     'Homepage URL': '主页 URL',
@@ -103,7 +104,7 @@ export default {
     'in order to install your GitHub App.': '才能安装你的 GitHub 应用。',
     'Got it. Your GitHub App has been updated.': '已更新你的 GitHub 应用。',
     'The GitHub App is now public. Anyone is free to install it.': '此 GitHub 应用现已设为公共。任何人都可以安装。',
-    'The GitHub App is now private. It can only be installed on this account.': '此 GitHub 应用现已设为专用。只能安装在此帐户上。',
+    'The GitHub App is now private. It can only be installed on this account.': '此 GitHub 应用现已设为私有。只能安装在此帐户上。',
 
     // GitHub 应用设置：侧边栏、常规
     'Permissions & events': '权限和事件',
@@ -177,7 +178,7 @@ export default {
     'Current users will be prompted to accept these changes and enable the new permissions on their installation.':
       '系统会提示现有用户接受这些更改并在其安装中启用新权限。',
 
-    // 高级：转让、删除、公共/专用
+    // 高级：转让、删除、公共/私有
     'Transfer ownership of this GitHub App': '转让此 GitHub 应用的所有权',
     'Type the name of the GitHub App to confirm': '输入 GitHub 应用的名称以确认',
     'New owner’s GitHub username or organization name': '新所有者的 GitHub 用户名或组织名称',
@@ -239,12 +240,12 @@ export default {
     'I understand the consequences, delete this GitHub App': '我已了解后果，删除此 GitHub 应用',
     'Make this GitHub App public': '将此 GitHub 应用设为公共',
     'Allow this GitHub App to be installed on other accounts.': '允许在其他帐户上安装此 GitHub 应用。',
-    'Make this GitHub App private': '将此 GitHub 应用设为专用',
-    'Private GitHub Apps cannot be installed on other accounts.': '专用 GitHub 应用无法安装在其他帐户上。',
+    'Make this GitHub App private': '将此 GitHub 应用设为私有',
+    'Private GitHub Apps cannot be installed on other accounts.': '私有 GitHub 应用无法安装在其他帐户上。',
     'This integration cannot be made private since it is already installed on other accounts.':
-      '此集成因已安装在其他帐户上而无法设为专用。',
-    'Make this application private': '将此应用设为专用',
-    'Private applications cannot be installed on other accounts.': '专用应用无法安装在其他帐户上。',
+      '此集成因已安装在其他帐户上而无法设为私有。',
+    'Make this application private': '将此应用设为私有',
+    'Private applications cannot be installed on other accounts.': '私有应用无法安装在其他帐户上。',
 
     // 可选功能
     'User-to-server token expiration': '用户到服务器令牌过期',
@@ -418,7 +419,7 @@ export default {
     'Uploading...': '上传中...',
     'Uploading…': '上传中…',
     all: '所有',
-    'Make private': '设为专用',
+    'Make private': '设为私有',
     'This cannot be undone. Please be certain.': '此操作无法撤销。请谨慎操作。',
     'Opt-out': '退出',
     'Opt-in': '加入',
@@ -442,7 +443,7 @@ export default {
     ],
     [
       /^This GitHub [Aa]pp will only be installable on the (\S+) account\. Are you sure you want to make (.+) private\?$/,
-      '此 GitHub 应用将只能安装在 $1 帐户上。确定要将 $2 设为专用吗？'
+      '此 GitHub 应用将只能安装在 $1 帐户上。确定要将 $2 设为私有吗？'
     ],
     [/^(\d+) accounts?$/, '$1 个帐户'],
     [/^(\d+) users?$/, '$1 个用户'],

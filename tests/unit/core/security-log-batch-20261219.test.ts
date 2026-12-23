@@ -39,7 +39,7 @@ describe.each([
     ['Added a parent issue to an issue', '已向议题添加父议题', '已向議題新增父議題'],
     ['Removed a sub-issue from an issue', '已从议题中移除子议题', '已從議題中移除子議題'],
     ['Added a sub-issue to an issue', '已向议题添加子议题', '已向議題新增子議題'],
-    ['Changed GitHub Pages visibility to private', '已将 GitHub 页面可见性更改为专用', '已將 GitHub Pages 可見性變更為私人'],
+    ['Changed GitHub Pages visibility to private', '已将 GitHub 页面可见性更改为私有', '已將 GitHub Pages 可見性變更為私人'],
     ['Updated secret', '已更新机密', '已更新機密'],
     ['Created a variable', '已创建变量', '已建立變數'],
     ['Two factor recovery codes viewed', '已查看双因素恢复代码', '已查看雙因素復原代碼'],

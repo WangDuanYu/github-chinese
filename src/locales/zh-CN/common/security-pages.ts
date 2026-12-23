@@ -351,7 +351,7 @@ export default {
     'Are GitHub’s supply chain features paid or free?': 'GitHub 的供应链功能是付费的还是免费的？',
     'Most of GitHub’s supply chain features are available for free to all users.': 'GitHub 的大多数供应链功能对所有用户免费开放。',
     'A select few advanced features are available to private repos only in GitHub Code Security.':
-      '少数高级功能仅在 GitHub 代码安全中面向专用存储库提供。',
+      '少数高级功能仅在 GitHub 代码安全中面向私有存储库提供。',
     'See pricing.': '查看价格。',
 
     // /security/plans：计划卡片（价格数字与货币代码 USD 照原文；For teams …、per active committer/month 见上）

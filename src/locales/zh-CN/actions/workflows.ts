@@ -317,10 +317,10 @@ export default {
     'Get in touch with our customer support team to continue.': '联系客户支持团队以继续。',
     'Please contact your admin to continue.': '请联系管理员以继续。',
     'GitHub Actions is not available for private repositories on legacy per-repository billing plans.':
-      '旧版按存储库计费计划下的专用存储库无法使用 GitHub 操作。',
+      '旧版按存储库计费计划下的私有存储库无法使用 GitHub 操作。',
     'Please visit your billing settings to upgrade your account.': '请前往计费设置升级帐户。',
     'GitHub Actions is not available for private repositories on legacy per-repository billing plans. Please visit your billing settings to upgrade your account.':
-      '旧版按存储库计费计划下的专用存储库无法使用 GitHub 操作。请前往计费设置升级帐户。',
+      '旧版按存储库计费计划下的私有存储库无法使用 GitHub 操作。请前往计费设置升级帐户。',
     // The billing plan for <span>所有者</span> does not include access to GitHub Actions. …
     'The billing plan for': '帐户',
     'does not include access to GitHub Actions. Please contact the organization owner or billing manager for questions about the current billing plan':

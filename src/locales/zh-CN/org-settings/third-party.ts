@@ -86,7 +86,7 @@ export default {
 
     // 个人访问令牌：精细
     'By default, fine-grained personal access tokens cannot access content owned by your organization via the Public API or Git. This includes both public and private resources such as repositories.':
-      '默认情况下，精细个人访问令牌无法通过公共 API 或 Git 访问组织拥有的内容。这包括存储库等公共和专用资源。',
+      '默认情况下，精细个人访问令牌无法通过公共 API 或 Git 访问组织拥有的内容。这包括存储库等公共和私有资源。',
     'Allow access via fine-grained personal access tokens': '允许通过精细个人访问令牌访问',
     "API and Git access will be allowed using approved organization member's fine-grained personal access tokens":
       '允许使用组织成员已获批准的精细个人访问令牌进行 API 和 Git 访问',
@@ -115,7 +115,7 @@ export default {
     // 个人访问令牌：经典
     'Restrict personal access tokens (classic) from accessing your organizations': '限制个人访问令牌（经典）访问你的组织',
     'By default, personal access tokens (classic) can access content owned by your organization via the GitHub API or Git over HTTPS. This includes both public and private resources such as repositories.':
-      '默认情况下，个人访问令牌（经典）可以通过 GitHub API 或基于 HTTPS 的 Git 访问组织拥有的内容。这包括存储库等公共和专用资源。',
+      '默认情况下，个人访问令牌（经典）可以通过 GitHub API 或基于 HTTPS 的 Git 访问组织拥有的内容。这包括存储库等公共和私有资源。',
     'Allow access via personal access tokens (classic)': '允许通过个人访问令牌（经典）访问',
     "API and Git access will be allowed using an organization member's personal access token (classic)":
       '允许使用组织成员的个人访问令牌（经典）进行 API 和 Git 访问',
@@ -157,7 +157,7 @@ export default {
   },
   scoped: {
     'By default, fine-grained personal access tokens cannot access content owned by your enterprise via the Public API or Git. This includes both public and private resources such as repositories.':
-      '默认情况下，精细个人访问令牌无法通过公共 API 或 Git 访问企业拥有的内容，包括存储库等公共和专用资源。',
+      '默认情况下，精细个人访问令牌无法通过公共 API 或 Git 访问企业拥有的内容，包括存储库等公共和私有资源。',
 
     // 已安装的 GitHub 应用（与个人设置共用）
     'Pending GitHub Apps installation requests': '待处理的 GitHub 应用安装请求',

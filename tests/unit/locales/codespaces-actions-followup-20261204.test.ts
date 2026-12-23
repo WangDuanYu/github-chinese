@@ -18,7 +18,7 @@ const LOCALES = [
   {
     name: '简体',
     bundle: zhCN,
-    access: (user: string) => `用户 ${user} 拥有的其他存储库中的工作流可以访问此存储库中的操作和可复用工作流。仅允许从专用存储库访问。`,
+    access: (user: string) => `用户 ${user} 拥有的其他存储库中的工作流可以访问此存储库中的操作和可复用工作流。仅允许从私有存储库访问。`,
     accessSaved: '已保存存储库操作访问设置。',
     retentionSaved: '已保存缓存保留期限。',
     sizeSaved: '已保存缓存大小。',

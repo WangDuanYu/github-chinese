@@ -45,7 +45,7 @@ export default {
     "Enterprise owners often use personal access tokens to configure user provisioning (SCIM) and other long-lived automations. If your enterprise owners have automation set up that hasn't been moved to a GitHub App yet, you may want to exempt them from this policy.":
       '企业所有者常用个人访问令牌配置用户预配（SCIM）和其他长期运行的自动化任务。如果企业所有者的自动化任务尚未迁移到 GitHub 应用，可考虑让他们免受此策略限制。',
     'By default, personal access tokens (classic) can access content owned by your enterprise via the GitHub API or Git over HTTPS. This includes both public and private resources such as repositories.':
-      '默认情况下，个人访问令牌（经典）可以通过 GitHub API 或基于 HTTPS 的 Git 访问企业拥有的内容，包括存储库等公共和专用资源。',
+      '默认情况下，个人访问令牌（经典）可以通过 GitHub API 或基于 HTTPS 的 Git 访问企业拥有的内容，包括存储库等公共和私有资源。',
     'Allow organizations to configure personal access tokens (classic) access requirements': '允许组织配置个人访问令牌（经典）的访问要求',
     'Set a maximum lifetime for personal access tokens (classic)': '设置个人访问令牌（经典）的最长有效期',
     'Give your organizations the ability to sponsor projects on GitHub. If you disable sponsorships for an organization their current sponsorships will be canceled and they will not be able to create new sponsorships.':

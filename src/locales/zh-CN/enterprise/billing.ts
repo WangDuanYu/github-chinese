@@ -49,7 +49,7 @@ export default {
     each: '每个',
     'Disable Advanced Security for this enterprise': '为此企业禁用高级安全',
     'Organizations and repositories will be blocked from enabling Advanced Security features in private and internal repositories':
-      '组织和存储库将无法为专用及内部存储库启用高级安全功能',
+      '组织和存储库将无法为私有及内部存储库启用高级安全功能',
     'To allow enablement in the future, you must update the policy under Advanced Security policies.':
       '如需日后允许启用，请在“高级安全策略”下更新策略。',
     'Advanced Security has been disabled and is not available for enablement in this enterprise. Your billing will continue through the end of the current billing cycle.':

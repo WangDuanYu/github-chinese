@@ -65,7 +65,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
       ['$29.50/active committer.', '每位活跃提交者 $29.50。'],
       [
         'Free for public repositories and billed per 35-day active committer for private and internal repositories.',
-        '公共存储库免费，专用和内部存储库按过去 35 天内的活跃提交者人数计费。'
+        '公共存储库免费，私有和内部存储库按过去 35 天内的活跃提交者人数计费。'
       ],
       ['with Pattern configurations under Additional Settings.', '，请使用“其他设置”下的“模式配置”。'],
       ['Enable GitHub Secret Protection features for this configuration.', '为此配置启用 GitHub 机密保护功能。'],
@@ -688,7 +688,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [
       [
         'You can convert to a paid plan at any time. If you don’t purchase by the end of 30 days, your trial will expire and all private repositories will lose access to Secret Protection and Code Security features.',
-        '你可以随时转为付费计划。如果 30 天内未购买，试用将过期，所有专用存储库都将无法使用机密保护和代码安全功能。'
+        '你可以随时转为付费计划。如果 30 天内未购买，试用将过期，所有私有存储库都将无法使用机密保护和代码安全功能。'
       ]
     ],
     misses: ['You can convert to a paid plan at any time.']
@@ -1276,7 +1276,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [
       [
         "You're about to enable dependency graph on all private repositories in octo-org.",
-        '你即将为 octo-org 中的所有专用存储库启用依赖项关系图。'
+        '你即将为 octo-org 中的所有私有存储库启用依赖项关系图。'
       ]
     ],
     misses: ["You're about to enable dependency graph on all your private repositories."]
@@ -1285,7 +1285,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [
       [
         "You're about to disable dependency graph on all private repositories in octo-org. This will also disable Dependabot alerts and Dependabot security updates on those repositories.",
-        '你即将为 octo-org 中的所有专用存储库禁用依赖项关系图。这也会禁用这些存储库的 Dependabot 警报和 Dependabot 安全更新。'
+        '你即将为 octo-org 中的所有私有存储库禁用依赖项关系图。这也会禁用这些存储库的 Dependabot 警报和 Dependabot 安全更新。'
       ]
     ],
     misses: ["You're about to disable dependency graph on all private repositories in octo-org."]
@@ -1516,7 +1516,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [
       [
         'This GitHub App will only be installable on the octo-org account. Are you sure you want to make Octo App private?',
-        '此 GitHub 应用将只能安装在 octo-org 帐户上。确定要将 Octo App 设为专用吗？'
+        '此 GitHub 应用将只能安装在 octo-org 帐户上。确定要将 Octo App 设为私有吗？'
       ]
     ],
     misses: ['This GitHub App will only be installable on this account.']
@@ -1980,7 +1980,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
       ],
       [
         '19622574512-org-config-1 updated to default configuration for new private and internal repositories in 19622574512 organization',
-        '19622574512-org-config-1 已更新为新建专用和内部存储库的默认配置，适用于 19622574512 组织'
+        '19622574512-org-config-1 已更新为新建私有和内部存储库的默认配置，适用于 19622574512 组织'
       ],
       [
         '19622574512-org-config-1 updated to default configuration for all new repositories in 19622574512 organization',
@@ -2793,10 +2793,10 @@ describe('org-settings 页面渲染', () => {
   })
 
   it('审核日志条目展开后的原始字段表照原文', () => {
-    // private 在组织设置页面类型下译作“专用”，字段表里不译
+    // private 在组织设置页面类型下译作“私有”，字段表里不译
     run('<table class="entry-details-table"><tbody><tr><th>visibility</th><td> private </td></tr></tbody></table><p>private</p>')
     expect(document.querySelector('td')!.textContent?.trim()).toBe('private')
-    expect(document.querySelector('p')!.textContent).toBe('专用')
+    expect(document.querySelector('p')!.textContent).toBe('私有')
   })
 })
 

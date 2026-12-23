@@ -69,7 +69,7 @@ function policyOwner(name: string): string {
  * 只用于令牌列表：每个令牌后的作用域代码按用户要求显示为中文说明；新建、编辑表单里的代码仍保留英文
  */
 const SCOPE_NAMES: Readonly<Record<string, string>> = {
-  repo: '完全控制专用存储库',
+  repo: '完全控制私有存储库',
   'repo:status': '访问提交状态',
   repo_deployment: '访问部署状态',
   public_repo: '访问公共存储库',
@@ -282,7 +282,7 @@ export default {
     'Update token': '更新令牌',
 
     // 经典令牌作用域说明（也用于 OAuth 应用授权详情）
-    'Full control of private repositories': '完全控制专用存储库',
+    'Full control of private repositories': '完全控制私有存储库',
     'Access commit status': '访问提交状态',
     'Access deployment status': '访问部署状态',
     'Access public repositories': '访问公共存储库',

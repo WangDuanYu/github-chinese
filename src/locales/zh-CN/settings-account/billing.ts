@@ -299,6 +299,8 @@ export default {
     'Show Usage': '显示使用情况',
     'Show Usage Breakdown': '显示使用情况明细',
     'Hide Usage Breakdown': '隐藏使用情况明细',
+    'Show usage breakdown': '显示使用情况明细',
+    'Hide usage breakdown': '隐藏使用情况明细',
     'Usage breakdown table (scrollable)': '使用情况明细表（可滚动）',
     'Chart view': '图表视图',
     'consumed usage -': '已消耗使用量 -',

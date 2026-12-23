@@ -168,7 +168,7 @@ describe('common/pages 代表性静态词条', () => {
     ['Username shortcode (cannot be edited later)', '用户名短代码（之后无法编辑）'],
     ['Talk to our sales team', '联系我们的销售团队'],
     ['All fields marked with an asterisk (*) are required.', '标有星号 (*) 的字段为必填项。'],
-    // 方案名、产品名按用户要求译成中文；可见性 private → 专用
+    // 方案名、产品名按用户要求译成中文；可见性 private → 私有
     ['Choose an Enterprise plan', '选择企业版计划'],
     ['Not a GitHub Enterprise customer yet?', '还不是 GitHub 企业版客户？'],
     ['Included with Enterprise Cloud and Enterprise Server', '包含在企业云和企业服务器中'],
@@ -177,9 +177,9 @@ describe('common/pages 代表性静态词条', () => {
     ['Enterprise:', '企业版：'],
     ['Advanced Security:', '高级安全：'],
     ['Upgrade your account from GitHub Free to GitHub Pro', '将你的帐户从 GitHub 免费版升级到 GitHub 专业版'],
-    ['Pages in private repos', '专用存储库中的页面'],
+    ['Pages in private repos', '私有存储库中的页面'],
     ['3,000 minutes for GitHub Actions', '3,000 分钟 GitHub 操作时长'],
-    ['Code owners in private repos', '专用存储库中的代码所有者'],
+    ['Code owners in private repos', '私有存储库中的代码所有者'],
     ['Back to billing settings', '返回计费设置'],
     // profile → 个人资料（同组织个人资料）
     ['This will be your enterprise profile URL.', '这将是你的企业个人资料 URL。'],

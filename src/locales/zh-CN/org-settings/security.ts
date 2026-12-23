@@ -26,10 +26,10 @@ export const DEPENDABOT_RULES_SCOPED: Readonly<Record<string, string>> = {
   // 查询取值 package 是高亮槽位；说明链接也把原句拆成三段。
   'Matches malware:': '匹配 malware:',
   'This rule auto-dismisses alerts for': '此规则会自动消除',
-  'false positives from private packages': '专用软件包误报的警报',
+  'false positives from private packages': '私有软件包误报的警报',
   'as well as public packages where all versions are flagged as malicious.': '以及所有版本都被标记为恶意的公共软件包的警报。',
   'This rule auto-dismisses alerts for false positives from private packages as well as public packages where all versions are flagged as malicious.':
-    '此规则会自动消除专用软件包误报的警报，以及所有版本都被标记为恶意的公共软件包的警报。',
+    '此规则会自动消除私有软件包误报的警报，以及所有版本都被标记为恶意的公共软件包的警报。',
   'Dismiss low-impact alerts for development-scoped dependencies': '消除开发范围依赖项的低影响警报',
   'In a developer (non-production or runtime) environment, these alerts are unlikely to be exploitable or have limited effect like slow builds or long-running tests.':
     '在开发环境（非生产、非运行时）中，这些警报不太可能被利用，影响也有限，例如构建变慢或测试耗时较长。',
@@ -327,11 +327,11 @@ export default {
       '安全与分析功能可帮助你的存储库保持安全和最新。启用这些功能即表示你授权我们对组织的存储库执行只读分析。',
     'Security and analysis features help keep your repositories secure and updated. By enabling these features, you’re granting us permission to perform read-only analysis on your organization’s repositories.':
       '安全与分析功能可帮助你的存储库保持安全和最新。启用这些功能即表示你授权我们对组织的存储库执行只读分析。',
-    'Grant Dependabot access to private repositories': '授予 Dependabot 访问专用存储库的权限',
+    'Grant Dependabot access to private repositories': '授予 Dependabot 访问私有存储库的权限',
     'In order to update dependencies in your organization, Dependabot accesses dependencies in all public repositories and the selected private repositories. The contents of these repositories will be accessible to all users in your organization through Dependabot updates. Be sure that you want to share these repositories with everyone in your organization or consider using private registries instead.':
-      '为了更新组织中的依赖项，Dependabot 会访问所有公共存储库和所选专用存储库中的依赖项。组织中的所有用户都可以通过 Dependabot 更新访问这些存储库的内容。请确认你要与组织中的所有人共享这些存储库，或考虑改用专用注册表。',
-    'Add private repositories': '添加专用存储库',
-    'Add a private repository': '添加专用存储库',
+      '为了更新组织中的依赖项，Dependabot 会访问所有公共存储库和所选私有存储库中的依赖项。组织中的所有用户都可以通过 Dependabot 更新访问这些存储库的内容。请确认你要与组织中的所有人共享这些存储库，或考虑改用私有注册表。',
+    'Add private repositories': '添加私有存储库',
+    'Add a private repository': '添加私有存储库',
     'Choose which repositories Dependabot can access.': '选择 Dependabot 可以访问的存储库。',
     'repositories Dependabot can access.': '存储库可供 Dependabot 访问。',
     'Public repositories only': '仅公共存储库',
@@ -401,9 +401,9 @@ export default {
     license: '个许可证',
     'GHAS repository actions': 'GitHub 高级安全存储库操作',
     "To update dependencies, Dependabot accesses all public and selected private repositories. The contents of these repositories become visible to all users in your organization through Dependabot updates. Consider using private registries if you don't want to share these repositories with everyone in your organization.":
-      '为更新依赖项，Dependabot 会访问所有公共存储库及选定的专用存储库。通过 Dependabot 更新，组织中的所有用户都可以看到这些存储库的内容。如果不想与组织中的所有人共享这些存储库，请考虑使用专用注册表。',
+      '为更新依赖项，Dependabot 会访问所有公共存储库及选定的私有存储库。通过 Dependabot 更新，组织中的所有用户都可以看到这些存储库的内容。如果不想与组织中的所有人共享这些存储库，请考虑使用私有注册表。',
     'By default, personal access tokens (classic) can access content owned by your enterprise via the GitHub API or Git over HTTPS. This includes both public and private resources such as repositories.':
-      '默认情况下，个人访问令牌（经典）可通过 GitHub API 或基于 HTTPS 的 Git 访问企业拥有的内容，包括存储库等公共和专用资源。',
+      '默认情况下，个人访问令牌（经典）可通过 GitHub API 或基于 HTTPS 的 Git 访问企业拥有的内容，包括存储库等公共和私有资源。',
     "If you centrally manage your users' identities and applications with an identity provider (IdP), you can":
       '如果通过身份提供商 (IdP) 集中管理用户身份和应用程序，你可以',
     'configure SAML single sign-on': '配置 SAML 单一登录',
@@ -445,7 +445,7 @@ export default {
     'There are no custom patterns for this organization': '此组织没有自定义模式',
     'Secret Protection repositories': '使用机密保护的存储库',
     'GitHub Advanced Security features are billed per active committer in private and internal repositories. Active committers are users that have had one of their commits pushed to a repository':
-      'GitHub 高级安全功能按专用和内部存储库中的活跃提交者计费。活跃提交者是指至少有一个提交被推送到存储库的用户，统计时间为',
+      'GitHub 高级安全功能按私有和内部存储库中的活跃提交者计费。活跃提交者是指至少有一个提交被推送到存储库的用户，统计时间为',
     'in the last 90 days.': '最近 90 天。',
     'Learn more about billing for GitHub Advanced Security': '详细了解 GitHub 高级安全的计费方式',
     'In Use': '使用中',
@@ -492,7 +492,7 @@ export default {
     'Learn more about reachability.': '详细了解可达性。',
 
     'Private and internal repositories with this configuration applied are subject to Secret Protection and Code Security license usage.':
-      '应用此配置的专用和内部存储库会计入机密保护和代码安全的许可证用量。',
+      '应用此配置的私有和内部存储库会计入机密保护和代码安全的许可证用量。',
     'Learn more about Advanced Security billing.': '详细了解高级安全计费。',
 
     Applied: '已应用',
@@ -505,7 +505,7 @@ export default {
     'These settings will apply to': '这些设置将应用于',
     existing: '现有的',
     'and all new repositories going forward.': '以及之后新增的所有存储库。',
-    'and all new private and internal repositories going forward.': '以及之后新增的所有专用和内部存储库。',
+    'and all new private and internal repositories going forward.': '以及之后新增的所有私有和内部存储库。',
     'existing repositories': '个现有存储库',
     'Additional estimated licenses': '额外预估许可证数量',
     'additional GitHub Advanced Security': '额外的 GitHub 高级安全',
@@ -516,18 +516,18 @@ export default {
     'This blocks repository owners from changing features that are explicitly enabled or disabled.':
       '这会阻止存储库所有者更改明确启用或禁用的功能。',
     'Based on active committers to private repositories within the last 90 days.':
-      '根据过去 90 天内对专用存储库有提交活动的提交者数量估算。',
+      '根据过去 90 天内对私有存储库有提交活动的提交者数量估算。',
     licenses: '个许可证',
     available: '可用',
     'GitHub Advanced Security is not purchased in your enterprise.': '你的企业尚未购买 GitHub 高级安全。',
-    'Private repositories will only have free features enabled.': '专用存储库只会启用免费功能。',
+    'Private repositories will only have free features enabled.': '私有存储库只会启用免费功能。',
     'After this change, Code Quality will be enabled on': '此更改后，代码质量将在以下存储库中启用',
     'and disabled on': '并在以下存储库中禁用',
     'Domain has already been claimed': '此域名已被认领',
     requested: '已请求',
     'Counting repositories…': '正在统计存储库…',
     'Counting repositories...': '正在统计存储库...',
-    'Default for new private and internal repositories.': '新专用和内部存储库的默认配置。',
+    'Default for new private and internal repositories.': '新私有和内部存储库的默认配置。',
     'Default for new public repositories.': '新公共存储库的默认配置。',
     'This setting requires two-factor authentication on': '此设置要求在以下帐户上启用双因素身份验证',
     'your account': '你的帐户',
@@ -537,7 +537,7 @@ export default {
     'Two-factor authentication must be enabled on your personal account to modify it for the organization.':
       '必须先在个人帐户上启用双因素身份验证，才能修改组织的此设置。',
     'This organization does not have': '此组织没有',
-    '. Private repositories will only have free features enabled.': '。专用存储库只会启用免费功能。',
+    '. Private repositories will only have free features enabled.': '。私有存储库只会启用免费功能。',
     'No repositories will be enabled yet. When you enable repositories, Code Quality will incur additional costs based on:':
       '目前尚未启用任何存储库。启用存储库时，代码质量将根据以下各项产生额外费用：',
     'AI credits usage*': 'AI 额度用量*',
@@ -615,7 +615,7 @@ export default {
     'Create configuration': '创建配置',
     'Enforce for repository owners': '对存储库所有者强制实施',
     'This configuration enables GitHub Advanced Security features. Applying it to private repositories will only enable free security features.':
-      '此配置会启用 GitHub 高级安全功能。应用于专用存储库时只会启用免费安全功能。',
+      '此配置会启用 GitHub 高级安全功能。应用于私有存储库时只会启用免费安全功能。',
     // 安全配置列表：默认配置、允许修改、各配置的摘要
     'Default for new repositories': '新存储库的默认值',
     'Allow repository owners to modify features': '允许存储库所有者修改功能',
@@ -644,7 +644,7 @@ export default {
     Enforce: '强制实施',
     "Don't enforce": '不强制实施',
     'Don’t enforce': '不强制实施',
-    'Private and internal': '专用和内部',
+    'Private and internal': '私有和内部',
     'Not set': '未设置',
     'Security updates': '安全更新',
     'Dependabot on Actions runners': '操作运行器上的 Dependabot',
@@ -694,8 +694,8 @@ export default {
     'Automatically enable for new public repositories': '为新的公共存储库自动启用',
     'Disable private vulnerability reporting': '禁用专用漏洞报告',
     'Enable by default for new public repositories': '为新的公共存储库默认启用',
-    'Automatically enable for new private repositories': '为新的专用存储库自动启用',
-    'Enable by default for new private repositories': '为新的专用存储库默认启用',
+    'Automatically enable for new private repositories': '为新的私有存储库自动启用',
+    'Enable by default for new private repositories': '为新的私有存储库默认启用',
     'Dependabot alerts': 'Dependabot 警报',
     'Automatically enable for new repositories': '为新存储库自动启用',
     'Enable by default for new repositories': '为新存储库默认启用',
@@ -841,7 +841,7 @@ export default {
 
     [
       /^Free for public repositories and billed per (\d[\d,]*)-day active committer for private and internal repositories\.$/,
-      '公共存储库免费，专用和内部存储库按过去 $1 天内的活跃提交者人数计费。'
+      '公共存储库免费，私有和内部存储库按过去 $1 天内的活跃提交者人数计费。'
     ],
     [/^with Pattern configurations under (?:Additional [Ss]ettings|其他设置|其他設定)\.$/, '，请使用“其他设置”下的“模式配置”。'],
     [/^Enable GitHub (?:Secret Protection|机密保护|機密保護) features for this ?configuration\.$/, '为此配置启用 GitHub 机密保护功能。'],
@@ -900,7 +900,7 @@ export default {
     ],
     [
       /^These settings will apply to\s*(\d+) existing repositories and all new private and internal repositories going forward\.$/,
-      '这些设置将应用于$1 个现有存储库以及之后新增的所有专用和内部存储库。'
+      '这些设置将应用于$1 个现有存储库以及之后新增的所有私有和内部存储库。'
     ],
     [/^•\s*([\d,]+) available$/, '• $1 个可用'],
     [/^([\d,]+) existing repositories$/, '$1 个现有存储库'],
@@ -953,13 +953,13 @@ export default {
     ],
     [
       new RegExp(`^You[’']re about to enable dependency graph on all private repositories in ${ORG}\\.$`),
-      '你即将为 $1 中的所有专用存储库启用依赖项关系图。'
+      '你即将为 $1 中的所有私有存储库启用依赖项关系图。'
     ],
     [
       new RegExp(
         `^You[’']re about to disable dependency graph on all private repositories in ${ORG}\\. This will also disable Dependabot alerts and Dependabot security updates on those repositories\\.$`
       ),
-      '你即将为 $1 中的所有专用存储库禁用依赖项关系图。这也会禁用这些存储库的 Dependabot 警报和 Dependabot 安全更新。'
+      '你即将为 $1 中的所有私有存储库禁用依赖项关系图。这也会禁用这些存储库的 Dependabot 警报和 Dependabot 安全更新。'
     ],
     [
       new RegExp(
@@ -1044,11 +1044,11 @@ export default {
     ],
     [
       'These settings will apply to{} existing repositories and all new private and internal repositories going forward.',
-      '这些设置将应用于{} 个现有存储库以及之后新增的所有专用和内部存储库。'
+      '这些设置将应用于{} 个现有存储库以及之后新增的所有私有和内部存储库。'
     ],
     [
       'These settings will apply to {} existing repositories and all new private and internal repositories going forward.',
-      '这些设置将应用于 {} 个现有存储库以及之后新增的所有专用和内部存储库。'
+      '这些设置将应用于 {} 个现有存储库以及之后新增的所有私有和内部存储库。'
     ],
     ['These settings will apply to {} and all new repositories going forward.', '这些设置将应用于{}以及之后新增的所有存储库。'],
     [
@@ -1057,7 +1057,7 @@ export default {
     ],
     [
       'This organization does not have GitHub Advanced Security, please {}. Private repositories will only have free features enabled.',
-      '此组织没有 GitHub 高级安全，请{}。专用存储库只会启用免费功能。'
+      '此组织没有 GitHub 高级安全，请{}。私有存储库只会启用免费功能。'
     ],
     ['This setting requires two-factor authentication on {}.', '此设置要求在{}上启用双因素身份验证。'],
     ['{} This setting requires two-factor authentication on {}.', '{} 此设置要求在{}上启用双因素身份验证。'],
@@ -1082,13 +1082,13 @@ export default {
     // 未购买高级安全的组织：「This organization does not have <a>GitHub Advanced Security</a>, please <a>contact sales</a>. …」
     [
       'This organization does not have {}, please {}. Private repositories will only have free features enabled.',
-      '此组织没有 {}，请{}。专用存储库只会启用免费功能。'
+      '此组织没有 {}，请{}。私有存储库只会启用免费功能。'
     ],
     ['The {} label is used by default. Learn how to {}.', '默认使用 {} 标签。了解如何{}。'],
     ['Identify code security findings using AI. All features {}. {}.', '使用 AI 识别代码安全发现。所有功能都会{}。{}。'],
     [
       'This organization does not have GitHub Advanced Security, which is free for public repositories and billed per active committer for private and internal repositories. To apply configurations with GitHub Advanced Security features to private repositories, {}',
-      '此组织没有 GitHub 高级安全，该功能对公共存储库免费，对专用和内部存储库按活跃提交者计费。要将包含 GitHub 高级安全功能的配置应用到专用存储库，请{}'
+      '此组织没有 GitHub 高级安全，该功能对公共存储库免费，对私有和内部存储库按活跃提交者计费。要将包含 GitHub 高级安全功能的配置应用到私有存储库，请{}'
     ],
     [
       'Ensure your codebases are reliable, maintainable, and efficient by proactively scanning for best practices, reducing bugs, improving readability, and enabling easier testing, collaboration, and scalability. Enabling this feature will incur charges in {}',

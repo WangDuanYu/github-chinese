@@ -183,7 +183,7 @@ const JOINED_CASES: readonly (readonly [string, Pair])[] = [
   [
     'Most of GitHub’s supply chain features are available for free to all users. A select few advanced features are available to private repos only in GitHub Code Security. See pricing.',
     [
-      'GitHub 的大多数供应链功能对所有用户免费开放。少数高级功能仅在 GitHub 代码安全中面向专用存储库提供。查看价格。',
+      'GitHub 的大多数供应链功能对所有用户免费开放。少数高级功能仅在 GitHub 代码安全中面向私有存储库提供。查看价格。',
       'GitHub 大部分的供應鏈功能都免費提供給所有使用者。少數進階功能僅在 GitHub 程式碼安全性中提供給私人儲存庫。查看定價。'
     ]
   ],

@@ -124,7 +124,7 @@ export default {
     'Send secrets to workflows from fork pull requests.': '向来自复刻拉取请求的工作流发送机密。',
     'This tells Actions to send repository secrets to workflows from pull requests originating from repository forks.':
       '这会让 GitHub 操作向来自存储库复刻的拉取请求所触发的工作流发送存储库机密。',
-    // 专用存储库的复刻拉取请求工作流（带句号的写法由 org-settings 收录）
+    // 私有存储库的复刻拉取请求工作流（带句号的写法由 org-settings 收录）
     'Fork pull request workflows': '复刻拉取请求工作流',
     'Require approval for fork pull request workflows': '复刻拉取请求工作流需要批准',
 
@@ -142,7 +142,7 @@ export default {
     'Default workflow permissions settings saved.': '已保存默认工作流权限设置。',
     'Save workflow permissions settings': '保存工作流权限设置',
 
-    // 访问（专用存储库中的操作与可复用工作流共享）
+    // 访问（私有存储库中的操作与可复用工作流共享）
     'Not accessible': '不可访问',
     'Workflows in other repositories cannot access this repository.': '其他存储库中的工作流无法访问此存储库。',
     'Controls how this repository can be used by GitHub Actions workflows in other repositories.':
@@ -313,12 +313,12 @@ export default {
     [/^Accessible from repositories in the ['‘’"“”]?([\w.-]+)['‘’"“”]? enterprise$/, '可从 $1 企业中的存储库访问'],
     [
       /^Workflows in other repositories that are owned by the user ['‘’"“”]?([\w.-]+)['‘’"“”]? can access the actions and reusable workflows in this repository\. Access is allowed only from private repositories\.$/,
-      '用户 $1 拥有的其他存储库中的工作流可以访问此存储库中的操作和可复用工作流。仅允许从专用存储库访问。'
+      '用户 $1 拥有的其他存储库中的工作流可以访问此存储库中的操作和可复用工作流。仅允许从私有存储库访问。'
     ],
     [
       /^Workflows in other repositories that are part of the ['‘’"“”]?([\w.-]+)['‘’"“”]? (organization|enterprise) can access the actions and reusable workflows in this repository\. Access is allowed only from private repositories\.$/,
       (_, owner: string, kind: string) =>
-        `${owner} ${kind === 'organization' ? '组织' : '企业'}中其他存储库的工作流可以访问此存储库中的操作和可重用工作流。仅允许从专用存储库访问。`
+        `${owner} ${kind === 'organization' ? '组织' : '企业'}中其他存储库的工作流可以访问此存储库中的操作和可重用工作流。仅允许从私有存储库访问。`
     ],
     // 策略：pull_request_target 限制公告（事件名在 <code> 中时由 static 匹配后半句）
     [

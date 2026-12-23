@@ -46,7 +46,7 @@ export default {
     'Writing contributing guidelines': '编写贡献指南',
     'Choosing a license': '选择许可证',
 
-    // 专用存储库的洞察功能
+    // 私有存储库的洞察功能
     'Upgrade to GitHub Pro or make this repository public to enable this feature.':
       '升级到 GitHub 专业版或将此存储库设为公共以启用此功能。',
     'Contact an administrator to upgrade to GitHub Team or make this repository public to enable this feature.':

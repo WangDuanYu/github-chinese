@@ -122,7 +122,7 @@ export default {
     'Cannot export a ruleset while restoring. Save or cancel and try again.': '恢复期间无法导出规则集。请保存或取消后重试。',
     'Push rulesets apply to these repositories and their forks.': '推送规则集适用于这些存储库及其复刻。',
     'Push rulesets only apply to non-fork private or internal repositories and forks of those repositories.':
-      '推送规则集仅适用于非复刻的专用或内部存储库，以及这些存储库的复刻。',
+      '推送规则集仅适用于非复刻的私有或内部存储库，以及这些存储库的复刻。',
     // 列表分隔片段（旧版列表中「• targeting」单独成节点）
     '• targeting': '• 针对',
     ', targeting': '，针对',
@@ -136,21 +136,21 @@ export default {
 
     // 升级提示
     "Your rulesets won't be enforced on this private repository until you upgrade this organization account to GitHub Team.":
-      '在将此组织帐户升级到 GitHub 团队版之前，规则集不会在此专用存储库上强制实施。',
+      '在将此组织帐户升级到 GitHub 团队版之前，规则集不会在此私有存储库上强制实施。',
     'Your rulesets won’t be enforced on this private repository until you upgrade this organization account to GitHub Team.':
-      '在将此组织帐户升级到 GitHub 团队版之前，规则集不会在此专用存储库上强制实施。',
+      '在将此组织帐户升级到 GitHub 团队版之前，规则集不会在此私有存储库上强制实施。',
     "Your rulesets won't be enforced on this private repository until you move to GitHub Team organization account.":
-      '在迁移到 GitHub 团队版组织帐户之前，规则集不会在此专用存储库上强制实施。',
+      '在迁移到 GitHub 团队版组织帐户之前，规则集不会在此私有存储库上强制实施。',
     "Your rulesets won't be enforced on this private repository until you move to a GitHub Team or Enterprise organization account.":
-      '在迁移到 GitHub 团队版或企业版组织帐户之前，规则集不会在此专用存储库上强制实施。',
+      '在迁移到 GitHub 团队版或企业版组织帐户之前，规则集不会在此私有存储库上强制实施。',
     'Your rulesets won’t be enforced on this private repository until you move to a GitHub Team or Enterprise organization account.':
-      '在迁移到 GitHub 团队版或企业版组织帐户之前，规则集不会在此专用存储库上强制实施。',
+      '在迁移到 GitHub 团队版或企业版组织帐户之前，规则集不会在此私有存储库上强制实施。',
     "Your rulesets won't be enforced on this private repository until your organization account admins upgrade this organization account to GitHub Team.":
-      '在组织帐户管理员将此组织帐户升级到 GitHub 团队版之前，规则集不会在此专用存储库上强制实施。',
+      '在组织帐户管理员将此组织帐户升级到 GitHub 团队版之前，规则集不会在此私有存储库上强制实施。',
     "Organization rulesets won't be enforced until you upgrade this organization account to GitHub Team.":
       '在将此组织帐户升级到 GitHub 团队版之前，组织规则集不会强制实施。',
     // 升级链接与前文分属不同节点
-    "Your rulesets won't be enforced on this private repository until you": '规则集不会在此专用存储库上强制实施，除非你',
+    "Your rulesets won't be enforced on this private repository until you": '规则集不会在此私有存储库上强制实施，除非你',
     'upgrade this organization account to GitHub Team.': '将此组织帐户升级到 GitHub 团队版。',
     'move to GitHub Team organization account.': '迁移到 GitHub 团队版组织帐户。',
     'until you upgrade this organization account to GitHub Enterprise.': '，除非将此组织帐户升级到 GitHub 企业版。',

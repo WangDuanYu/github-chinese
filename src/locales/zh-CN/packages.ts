@@ -190,10 +190,10 @@ export default {
     // 软件包设置：危险区域
     'Change package visibility': '更改软件包可见性',
     'This package is currently public.': '此软件包当前为公共软件包。',
-    'This package is currently private.': '此软件包当前为专用软件包。',
+    'This package is currently private.': '此软件包当前为私有软件包。',
     'This package is currently internal.': '此软件包当前为内部软件包。',
     'Make this package visible to anyone.': '让任何人都能看到此软件包。',
-    'Make this package visible privately, to organization members that have access.': '将此软件包设为专用，仅对有访问权限的组织成员可见。',
+    'Make this package visible privately, to organization members that have access.': '将此软件包设为私有，仅对有访问权限的组织成员可见。',
     'I understand the consequences, change package visibility': '我了解后果，更改软件包可见性',
     'I understand the consequences, change package visibility.': '我了解后果，更改软件包可见性。',
     'Delete this package': '删除此软件包',

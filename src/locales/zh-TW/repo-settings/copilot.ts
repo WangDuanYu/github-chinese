@@ -284,6 +284,7 @@ export default {
     'Repository Dreaming requires a Copilot Pro, Pro+ or Max plan.': '儲存庫夢境需要 Copilot 專業版、專業增強版或 Max 方案。'
   },
   scoped: {
+    'Learn more about review effort level pricing.': '瞭解審查強度定價。',
     'Copilot review for default branch': '預設分支的 Copilot 審查',
     'Rule to add': '要新增的規則',
     "Copilot isn't enabled for this repository's organization, but these settings still apply to people who have access to Copilot code review.":

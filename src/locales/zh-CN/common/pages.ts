@@ -390,14 +390,14 @@ export default {
     'Enterprise with managed users': '使用托管用户的企业',
     'Recommended for internal work': '推荐用于内部工作',
     'For private and internal work only, with member accounts provisioned from your identity provider.':
-      '仅用于专用和内部工作，成员帐户由你的标识提供者预配。',
+      '仅用于私有和内部工作，成员帐户由你的标识提供者预配。',
     'For private, internal work only, with member accounts provisioned from your identity provider.':
-      '仅用于专用、内部工作，成员帐户由你的标识提供者预配。',
+      '仅用于私有、内部工作，成员帐户由你的标识提供者预配。',
     'Get started with managed users': '开始使用托管用户',
     'Enterprise with personal accounts': '使用个人帐户的企业',
-    'Recommended for public and private work': '推荐用于公共和专用工作',
+    'Recommended for public and private work': '推荐用于公共和私有工作',
     'For public, open source and private work, that allows members to access your repositories with their personal GitHub accounts.':
-      '用于公共、开源和专用工作，允许成员使用其个人 GitHub 帐户访问你的存储库。',
+      '用于公共、开源和私有工作，允许成员使用其个人 GitHub 帐户访问你的存储库。',
     'Get started with personal accounts': '开始使用个人帐户',
     'Learn more about Enterprise Managed Users': '了解企业托管用户',
     'To bring your organization along or allow members to use their personal GitHub accounts, we recommend':
@@ -565,12 +565,12 @@ export default {
     // GitHub Pro 权益：“Includes everything in <Free>, plus:”
     'Includes everything in': '包含',
     'plus:': '的全部内容，另有：',
-    'Code owners in private repos': '专用存储库中的代码所有者',
-    'Pages in private repos': '专用存储库中的页面',
-    'Protected branches in private repos': '专用存储库中的受保护分支',
-    'Repository insights in private repos': '专用存储库中的存储库洞察',
-    'Required reviewers in private repos': '专用存储库中的必需审查者',
-    'Wikis in private repos': '专用存储库中的 Wiki',
+    'Code owners in private repos': '私有存储库中的代码所有者',
+    'Pages in private repos': '私有存储库中的页面',
+    'Protected branches in private repos': '私有存储库中的受保护分支',
+    'Repository insights in private repos': '私有存储库中的存储库洞察',
+    'Required reviewers in private repos': '私有存储库中的必需审查者',
+    'Wikis in private repos': '私有存储库中的 Wiki',
     '2GB of GitHub Packages storage': '2GB GitHub 软件包存储空间',
     '3,000 minutes for GitHub Actions': '3,000 分钟 GitHub 操作时长',
     // 营销电子邮件订阅：“If you change your mind, you can <unsubscribe 链接> at any time.”

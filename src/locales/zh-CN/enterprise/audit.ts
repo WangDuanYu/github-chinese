@@ -153,7 +153,7 @@ export default {
         'Enabled dependency graph for': '已启用依赖关系图 存储库为',
         'Enabled secret scanning push protection for': '已启用机密扫描推送保护 存储库为',
         'Enabled secret scanning for': '已启用机密扫描 存储库为',
-        'Changed GitHub Pages visibility to private': '已将 GitHub Pages 可见性改为专用 存储库为',
+        'Changed GitHub Pages visibility to private': '已将 GitHub Pages 可见性改为私有 存储库为',
         'Changed GitHub Pages visibility to public': '已将 GitHub Pages 可见性改为公共 存储库为',
         'Updated AI Scan policy to allowed for': '已将 AI 扫描策略设为允许 企业为',
         'Updated Advanced Security access policy to allow access for': '已将高级安全策略设为允许访问 适用对象为',
@@ -165,8 +165,8 @@ export default {
         'The setting for "Members can no longer delete issues" has been cleared for the': '已清除“成员不能删除议题”设置 企业为',
         'Members can no longer delete issues in any organizations in the': '成员不能在任何组织中删除议题 企业为',
         'Members can now delete issues in all the organizations in the': '成员现在可以在所有组织中删除议题 企业为',
-        'The "Allow forking of private repositories" setting has been cleared on the': '已清除“允许复刻专用存储库”设置 企业为',
-        'Enabled forking of private repositories in all organizations in the': '已允许所有组织复刻专用存储库 企业为',
+        'The "Allow forking of private repositories" setting has been cleared on the': '已清除“允许复刻私有存储库”设置 企业为',
+        'Enabled forking of private repositories in all organizations in the': '已允许所有组织复刻私有存储库 企业为',
         'Set value of custom property': '已设置自定义属性值',
         'Removed value of custom property': '已移除自定义属性值',
         'Updated Advanced Security access policy to': '已将高级安全访问策略更新为',
@@ -201,13 +201,13 @@ export default {
         'Updated Codespaces Enterprise Account policy to be enabled for all organizations': '已将代码空间企业账户策略设为对所有组织启用',
         'Updated Codespaces Enterprise Account policy to be disabled for all organizations': '已将代码空间企业账户策略设为对所有组织禁用',
         'the creation of public, private, and internal repositories by organization members in the':
-          '组织成员创建公共、专用和内部存储库 所属企业为',
+          '组织成员创建公共、私有和内部存储库 所属企业为',
         'the creation of only private and internal repositories by organization members in the':
-          '组织成员创建仅专用和内部存储库 所属企业为',
+          '组织成员创建仅私有和内部存储库 所属企业为',
         'the creation of only public and internal repositories by organization members in the': '组织成员创建仅公共和内部存储库 所属企业为',
-        'the creation of only public and private repositories by organization members in the': '组织成员创建仅公共和专用存储库 所属企业为',
+        'the creation of only public and private repositories by organization members in the': '组织成员创建仅公共和私有存储库 所属企业为',
         'the creation of only public repositories by organization members in the': '组织成员创建仅公共存储库 所属企业为',
-        'the creation of only private repositories by organization members in the': '组织成员创建仅专用存储库 所属企业为',
+        'the creation of only private repositories by organization members in the': '组织成员创建仅私有存储库 所属企业为',
         'the creation of only internal repositories by organization members in the': '组织成员创建仅内部存储库 所属企业为',
         'Updated Advanced Security access policy to allow access for all child entities for': '已允许所有下级实体使用高级安全功能的企业为',
         'Updated Advanced Security access policy to allow access for selected child entities for':
@@ -305,9 +305,9 @@ export default {
         organization: '组织',
         public_and_internal: '公共和内部',
         unverified: '未验证',
-        private_internal: '专用和内部',
+        private_internal: '私有和内部',
         public_internal: '公共和内部',
-        public_private: '公共和专用',
+        public_private: '公共和私有',
         maintain: '维护',
         moderate: '调解',
         triage: '分类',
@@ -409,7 +409,7 @@ export default {
     ['Enabled dependency graph for {}', '已启用依赖关系图 存储库为 {}'],
     ['Enabled secret scanning push protection for {}', '已启用机密扫描推送保护 存储库为 {}'],
     ['Enabled secret scanning for {}', '已启用机密扫描 存储库为 {}'],
-    ['Changed GitHub Pages visibility to private {}', '已将 GitHub Pages 可见性改为专用 存储库为 {}'],
+    ['Changed GitHub Pages visibility to private {}', '已将 GitHub Pages 可见性改为私有 存储库为 {}'],
     ['Changed GitHub Pages visibility to public {}', '已将 GitHub Pages 可见性改为公共 存储库为 {}'],
     ['Updated AI Scan policy to allowed for {}', '已将 AI 扫描策略设为允许 企业为 {}'],
     ['Updated Advanced Security access policy to allow access for {}', '已将高级安全策略设为允许访问 适用对象为 {}'],
@@ -431,16 +431,16 @@ export default {
     ['Members can now delete issues in all the organizations in the {} enterprise.', '成员现在可以在所有组织中删除议题 企业为 {}。'],
     [
       'The "Allow forking of private repositories" setting has been cleared on the {} enterprise.',
-      '已清除“允许复刻专用存储库”设置 企业为 {}。'
+      '已清除“允许复刻私有存储库”设置 企业为 {}。'
     ],
-    ['Enabled forking of private repositories in all organizations in the {} enterprise.', '已允许所有组织复刻专用存储库 企业为 {}。'],
+    ['Enabled forking of private repositories in all organizations in the {} enterprise.', '已允许所有组织复刻私有存储库 企业为 {}。'],
     [
       '{} the creation of public, private, and internal repositories by organization members in the {} enterprise.',
-      '{}组织成员创建公共、专用和内部存储库 所属企业为 {}。'
+      '{}组织成员创建公共、私有和内部存储库 所属企业为 {}。'
     ],
     [
       '{} the creation of only private and internal repositories by organization members in the {} enterprise.',
-      '{}组织成员创建仅专用和内部存储库 所属企业为 {}。'
+      '{}组织成员创建仅私有和内部存储库 所属企业为 {}。'
     ],
     [
       '{} the creation of only public and internal repositories by organization members in the {} enterprise.',
@@ -448,7 +448,7 @@ export default {
     ],
     [
       '{} the creation of only public and private repositories by organization members in the {} enterprise.',
-      '{}组织成员创建仅公共和专用存储库 所属企业为 {}。'
+      '{}组织成员创建仅公共和私有存储库 所属企业为 {}。'
     ],
     [
       '{} the creation of only public repositories by organization members in the {} enterprise.',
@@ -456,7 +456,7 @@ export default {
     ],
     [
       '{} the creation of only private repositories by organization members in the {} enterprise.',
-      '{}组织成员创建仅专用存储库 所属企业为 {}。'
+      '{}组织成员创建仅私有存储库 所属企业为 {}。'
     ],
     [
       '{} the creation of only internal repositories by organization members in the {} enterprise.',

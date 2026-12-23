@@ -75,6 +75,7 @@ export const DEFAULT_SETTINGS: Settings = {
   updateInterval: 'daily',
   categories: [],
   categoryOrder: [],
+  sourceOrder: [],
   removedCategories: [],
   customSources: [],
   removedSources: [],

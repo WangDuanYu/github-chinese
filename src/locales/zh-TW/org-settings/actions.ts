@@ -78,7 +78,7 @@ export default {
       '允許在自架執行器上進行即時偵錯。儲存庫須個別選擇啟用。',
     'Allow live debugging on self-hosted runners': '允許在自架執行器上進行即時偵錯',
     'Do not allow live debugging on self-hosted runners': '不允許在自架執行器上進行即時偵錯',
-    // 保留期、复刻拉取请求工作流（专用和内部存储库）
+    // 保留期、复刻拉取请求工作流（私有和内部存储库）
     'Choose the default repository settings for checks, workflow runs, statuses, artifacts, and logs.':
       '選擇檢查、工作流程執行、狀態、成品和記錄的預設儲存庫設定。',
     'Duration must be 400 or less': '期限不得超過 400',

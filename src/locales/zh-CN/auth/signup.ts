@@ -20,7 +20,7 @@ export default {
     'Explore GitHub’s core features for individuals and organizations.': '探索 GitHub 面向个人和组织的核心功能。',
     'Access to GitHub Copilot': '使用 GitHub Copilot',
     'Increase your productivity and accelerate software development.': '提高生产力，加快软件开发。',
-    'Collaborate securely on public and private projects.': '在公共和专用项目上安全协作。',
+    'Collaborate securely on public and private projects.': '在公共和私有项目上安全协作。',
     'Boost code quality with built-in review tools.': '使用内置审查工具提升代码质量。',
     'Save time with CI/CD integrations and GitHub Actions.': '借助 CI/CD 集成和 GitHub 操作节省时间。',
     'Connect with developers worldwide for instant feedback and insights.': '与全球开发人员交流，即时获取反馈和洞察。',

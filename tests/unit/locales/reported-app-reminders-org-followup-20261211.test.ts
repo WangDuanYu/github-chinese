@@ -58,7 +58,7 @@ const CASES = [
       privacyNote: '请勿填写法定姓名、电子邮件地址等个人信息。此备注仅组织管理员可见。',
       draftCount: '草稿拉取请求计入此限制。',
       auditPublic: '已更新为以下组织新建公共存储库的默认配置',
-      auditPrivate: '已更新为以下组织新建专用和内部存储库的默认配置',
+      auditPrivate: '已更新为以下组织新建私有和内部存储库的默认配置',
       domainApproved: '域名已获批准',
       domainPending: '域名等待验证',
       mannequins: '未找到匹配的占位帐户'

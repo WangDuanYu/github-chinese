@@ -232,7 +232,7 @@ describe.each([
     expect(title.textContent).toBe(`${expected} ${name}`)
     expect(document.getElementById('name')?.textContent).toBe(name)
     expect(document.getElementById('body')?.textContent).toBe(`Delete ${name}`)
-    expect(document.getElementById('confirm')?.textContent).toBe(locale.key === 'cn' ? '我要删除此临时专用复刻' : '我要刪除此臨時私人分叉')
+    expect(document.getElementById('confirm')?.textContent).toBe(locale.key === 'cn' ? '我要删除此临时私有复刻' : '我要刪除此臨時私人分叉')
     expect(document.querySelector('form')?.getAttribute('action')).toBe(
       '/octo-org/hello-world/security/advisories/GHSA-abcd-1234-wxyz/delete_workspace'
     )

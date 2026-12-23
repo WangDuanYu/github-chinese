@@ -1,5 +1,12 @@
 import type { PageDictionary } from '../../../core/types'
-import { FILTER_BAR_INLINE, FILTER_BAR_RULES, FILTER_BAR_SCOPED, LABEL_SUGGESTION_IGNORE } from '../issues/filter'
+import {
+  FILTER_BAR_INLINE,
+  FILTER_BAR_RULES,
+  FILTER_BAR_SCOPED,
+  FILTER_DYNAMIC_SUGGESTION_IGNORE,
+  ISSUE_TYPE_SUGGESTION_IGNORE,
+  LABEL_SUGGESTION_IGNORE
+} from '../issues/filter'
 
 /**
  * 筛选框（与议题列表同一组件）的 scoped 词条中不收的：No、Pending 在拉取请求页沿用通用词典的“否”“待处理”；
@@ -108,6 +115,10 @@ export default {
     ['li[role="option"] [class*="displayName__"], [role="listbox"] [data-component="ActionList.Item.Label"]', { AND: '且', OR: '或' }]
   ],
   static: {
+    '有 review involves': '有审查涉及',
+    'review involves': '审查涉及',
+    'review-involves': '审查涉及',
+    'Exclude review-involves': '排除审查涉及',
     'You approved this pull request': '你已批准此拉取请求',
     // 列表头部
     'Search pull requests': '搜索拉取请求',
@@ -210,11 +221,12 @@ export default {
     'Pull Requests mentioning you': '提及你的拉取请求',
     'Pull Requests requesting your review': '请求你审查的拉取请求',
     // 经典 /pulls 的存储库可见性筛选项（Public repositories only 由 org-settings 词典收录）
-    'Private repositories only': '仅专用存储库'
+    'Private repositories only': '仅私有存储库'
   },
   scoped: {
     // 筛选框（与议题列表同一组件）；Parent issue、Blocked by 在议题页由 issues/metadata.ts 收录
     ...FILTER_BAR,
+    Type: '类型',
     'Parent issue': '父议题',
     'Blocked by': '被阻止',
 
@@ -427,5 +439,5 @@ export default {
     ...FILTER_BAR_INLINE
   ],
   // 筛选框 label: 取值建议里的标签名（与议题列表同一组件）
-  ignore: [LABEL_SUGGESTION_IGNORE]
+  ignore: [LABEL_SUGGESTION_IGNORE, ISSUE_TYPE_SUGGESTION_IGNORE, FILTER_DYNAMIC_SUGGESTION_IGNORE]
 } satisfies PageDictionary

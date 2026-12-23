@@ -107,6 +107,14 @@ describe.skipIf(!Popup || !Options)('新版本提示', () => {
       expect(wrapper.find('[data-test="update"]').exists()).toBe(false)
     })
 
+    it('显示版本含后缀时仍按规范化的浏览器版本检查更新', async () => {
+      vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ version: '1.2.0', version_name: '1.2.00-preview' } as never)
+      mockLatest()
+      const wrapper = await render(page)
+      expect(wrapper.get('[data-test="version"]').text()).toBe('v1.2.00-preview')
+      expect(wrapper.get('[data-test="update"]').attributes('href')).toBe(TAG_URL)
+    })
+
     it('商店安装（manifest 带 update_url）：不请求、不显示', async () => {
       vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({
         version: '1.2.0',

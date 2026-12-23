@@ -15,7 +15,7 @@ export default {
     // GitHub 专业版权益（数字见 regexp；「Unlimited repositories」短而通用，见 scoped）
     'Free GitHub Pro account for verified learners': '已验证学习者免费获得 GitHub 专业版帐户',
     'Private repos with advanced collaboration tools to keep all your projects in one place.':
-      '专用存储库配备高级协作工具，让你的所有项目集中于一处。',
+      '私有存储库配备高级协作工具，让你的所有项目集中于一处。',
     'Build anywhere': '随处构建',
     'More room for ideas': '更多创意空间',
 

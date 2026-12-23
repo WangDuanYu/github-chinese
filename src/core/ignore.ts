@@ -75,6 +75,35 @@ export const CODE_CONTAINER_SELECTORS: readonly string[] = [
   '.js-file-line-container'
 ]
 
+/** 共用筛选建议的名称节点；不包含说明、计数与查询值。 */
+export const FILTER_SUGGESTION_NAME = ':is([class*="displayName__"], [data-component="ActionList.Item.Label"])'
+
+/** 无值、有值是界面操作；其余标签建议只查默认名称表，原文和简繁体无障碍名称均可识别。 */
+export const LABEL_SUGGESTION_NAME_SELECTOR =
+  'li[role="option"]:is([aria-label$=", Label"], [aria-label$="，标签"], [aria-label$="，標籤"])' +
+  ':not([aria-label="No Label, Label"], [aria-label="Has Label, Label"], [aria-label="无标签，标签"], [aria-label="有标签，标签"], [aria-label="無標籤，標籤"], [aria-label="有標籤，標籤"]) ' +
+  FILTER_SUGGESTION_NAME
+
+export const ISSUE_TYPE_SUGGESTION_NAME_SELECTOR =
+  'li[role="option"]:is([aria-label$=", Type"], [aria-label$="，类型"], [aria-label$="，類型"])' +
+  ':not([aria-label="No Type, Type"], [aria-label="Has Type, Type"], [aria-label="无类型，类型"], [aria-label="有类型，类型"], [aria-label="無類型，類型"], [aria-label="有類型，類型"]) ' +
+  FILTER_SUGGESTION_NAME
+
+/** 筛选建议复用为作者等动态取值时保持原文；由议题与拉取请求词典按页面启用。 */
+export const FILTER_DYNAMIC_SUGGESTION_IGNORE = [
+  'Author',
+  'Assignee',
+  'User',
+  'Organization',
+  'Repository',
+  'Team',
+  'Milestone',
+  'Project',
+  'Branch'
+]
+  .map(kind => `li[role="option"][aria-label$=", ${kind}"]:not([aria-label^="No "], [aria-label^="Has "]) ${FILTER_SUGGESTION_NAME}`)
+  .join(', ')
+
 /**
  * 标签区域：议题标签的名称、说明所在的元素（都在全局忽略列表里，自定义标签名、说明是用户内容）。
  * 区域根（最外层的忽略区域）命中这些选择器、自身不是退出标记时，根里只有一段文字（可套在逐层只有一个元素的包装里，

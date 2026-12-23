@@ -160,7 +160,7 @@ export default {
         'not-eligible': '不符合条件',
         'Feature is not eligible to be enabled': '不符合启用此功能的条件',
         public: '公共',
-        private: '专用',
+        private: '私有',
         internal: '内部',
         'last-updated': '上次更新',
         repos: '存储库',

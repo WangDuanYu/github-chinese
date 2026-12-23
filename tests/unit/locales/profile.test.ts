@@ -185,7 +185,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   },
   { hits: [['19 repositories not shown', '另有 19 个存储库未显示']], misses: ['Some repositories not shown'] },
   {
-    hits: [['2 contributions in private repositories', '专用存储库中的 2 次贡献']],
+    hits: [['2 contributions in private repositories', '私有存储库中的 2 次贡献']],
     misses: ['Many contributions in private repositories']
   },
   { hits: [['that received 10 comments', '收到 10 条评论']], misses: ['that received comments'] },
@@ -494,7 +494,7 @@ describe('profile 静态词条', () => {
     ['Learn how we count contributions', '了解我们如何统计贡献'],
     ['Show more activity', '显示更多活动'],
     ['Opened their first pull request on GitHub in', '在 GitHub 上首次创建拉取请求于'],
-    ['Opened their first pull request on GitHub in a private repository', '在 GitHub 上首次创建拉取请求于一个专用存储库'],
+    ['Opened their first pull request on GitHub in a private repository', '在 GitHub 上首次创建拉取请求于一个私有存储库'],
     ['Opened their first issue on GitHub in', '在 GitHub 上首次打开议题于'],
     ['Activity overview', '活动概述'],
     ['Contribution settings', '贡献设置'],
@@ -528,7 +528,7 @@ describe('profile 静态词条', () => {
     ['Highlights', '亮点'],
     ['Developer Program Member', '开发人员计划成员'],
     ['Label: Pro', '标签：专业版'],
-    ['This repository is private', '此存储库为专用存储库'],
+    ['This repository is private', '此存储库为私有存储库'],
     ['Find a repository…', '查找存储库…'],
     ['Public archive', '公共存档'],
     // 存储库条目活动曲线的提示
@@ -610,7 +610,7 @@ describe('profile 页面词条', () => {
     ['Type:', '类型：'],
     ['Published', '发布于'],
     ['public', '公共'],
-    ['private', '专用'],
+    ['private', '私有'],
     // 包标签页搜索无结果：Try <a>…</a> to find what you're looking for.（原文无逗号，译文不加）
     ['Try', '试试'],
     ["to find what you're looking for.", '来查找你需要的内容。'],

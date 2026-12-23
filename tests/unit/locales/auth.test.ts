@@ -240,7 +240,7 @@ describe('auth 静态词条', () => {
     ['Owned & operated by GitHub', '由 GitHub 拥有和运营'],
     ['Not owned or operated by GitHub', '非 GitHub 拥有或运营'],
     ['Learn more about OAuth', '了解 OAuth'],
-    ['read and write all public and private repository data', '读写所有公共和专用存储库数据'],
+    ['read and write all public and private repository data', '读写所有公共和私有存储库数据'],
     // 非可见性义的 private / public data → 私密数据 / 公开数据（与 org-settings、settings-developer 一致）
     [
       'Until access is granted by an owner, the application cannot access the organization’s private data or modify its public data.',
@@ -328,7 +328,7 @@ describe('auth 页面词条', () => {
     ['Created', '创建于'],
     ['GitHub users', '个 GitHub 用户'],
     ['Public and', '公共和'],
-    ['private', '专用'],
+    ['private', '私有'],
     ['account', '帐户'],
     ['Request', '请求'],
     ['Not', '非'],

@@ -70,6 +70,16 @@ describe.each([
   })
 
   it.each([
+    ['13.00 minutes', '13.00 分钟', '13.00 分鐘'],
+    ['1.12 hours', '1.12 小时', '1.12 小時'],
+    ['369.10 gigabyte-hours', '369.10 GB·小时', '369.10 GB·小時'],
+    ['0.88 gigabyte-months', '0.88 GB·月', '0.88 GB·月'],
+    ['1 minute', '1 分钟', '1 分鐘'],
+    ['1 hour', '1 小时', '1 小時'],
+    ['1 gigabyte-hour', '1 GB·小时', '1 GB·小時'],
+    ['1 gigabyte-month', '1 GB·月', '1 GB·月'],
+    ['1 ai-unit', '1 AI 单位', '1 AI 單位'],
+    ['1,234.500 gigabyte-hours', '1,234.500 GB·小时', '1,234.500 GB·小時'],
     ['158.33 credits', '158.33 额度', '158.33 點數'],
     ['0 credits', '0 额度', '0 點數'],
     ['1 credit', '1 额度', '1 點數'],
@@ -93,6 +103,10 @@ describe.each([
 
   it.each([
     '-1 credits',
+    '1.2.3 hours',
+    '1,23 minutes',
+    '13.00 gigabyte-minutes',
+    'unknown gigabyte-months',
     '1.2.3 credits',
     '1,23 credits',
     'some credits',

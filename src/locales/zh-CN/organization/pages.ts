@@ -180,9 +180,9 @@ export default {
     "This organization doesn't have any repositories that match.": '此组织没有匹配的存储库。',
     'Edit pinned repositories': '编辑置顶存储库',
     'Select up to six public, internal, or private repositories you’d like to show only to members of the organization.':
-      '最多选择六个仅向组织成员展示的公共、内部或专用存储库。',
+      '最多选择六个仅向组织成员展示的公共、内部或私有存储库。',
     "Select up to six public, internal, or private repositories you'd like to show only to members of the organization.":
-      '最多选择六个仅向组织成员展示的公共、内部或专用存储库。',
+      '最多选择六个仅向组织成员展示的公共、内部或私有存储库。',
     'No repositories or gists found.': '未找到存储库或代码片段。',
 
     // 概述：成员视角
@@ -501,7 +501,7 @@ export default {
       /^(\d+) days? left to try out Enterprise and GitHub Advanced Security features\.$/,
       '企业版和 GitHub 高级安全功能的试用期还剩 $1 天。'
     ],
-    [/^Auto-deploy a private website with GitHub ?Pages\.$/, '使用 GitHub 页面自动部署专用网站。'],
+    [/^Auto-deploy a private website with GitHub ?Pages\.$/, '使用 GitHub 页面自动部署私有网站。'],
     // 人员：角色数、更改角色确认；新建团队：父团队搜索结果（读屏）
     [/^(\d+) roles?$/, '$1 个角色'],
     [/^Change the role of (\d[\d,]*) members?\?$/, '要更改 $1 个成员的角色吗？'],
@@ -649,7 +649,7 @@ export default {
     ['h1, h2, h3, nav, [role="heading"]', { 'Getting started': '入门指南' }],
 
     // 成员详情页侧栏：成员身份（Membership <strong>private</strong>，与下拉选项 Public / Private 同译）、双因素安全状态
-    ['.manage-member-meta-item', { public: '公共', private: '专用', enabled: '已启用', disabled: '已禁用' }],
+    ['.manage-member-meta-item', { public: '公共', private: '私有', enabled: '已启用', disabled: '已禁用' }],
     // 成员详情页：所有者说明句末的 owner 链接
     ['a[href$="/people?query=role%3Aowner"]', { owner: '所有者' }]
   ]

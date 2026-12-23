@@ -119,7 +119,7 @@ export default {
       '首次在存储库中搜索时，该存储库需要先建立索引。',
     'This process may take a few minutes.': '此过程可能需要几分钟。',
     'The index currently includes more than 70 million popular public repositories, plus all private repositories that users search for.':
-      '索引目前包含超过 7000 万个热门公共存储库，以及用户搜索过的全部专用存储库。',
+      '索引目前包含超过 7000 万个热门公共存储库，以及用户搜索过的全部私有存储库。',
     "Beyond that, we also don't include all files in the search index:": '此外，搜索索引并不包含所有文件：',
     'Beyond that, we also don’t include all files in the search index:': '此外，搜索索引并不包含所有文件：',
     'Vendored and generated code is excluded': '排除内置的第三方代码和生成的代码',

@@ -19,7 +19,9 @@ import {
   type AppAuthRecord,
   type AuthFetch
 } from '../../../src/core/groups/app-auth'
-import { groupsTokenItem, readGroupsToken } from '../../../src/core/groups/config'
+import { githubLoginItem, groupsTokenItem, readGroupsToken } from '../../../src/core/groups/config'
+import { applyUiPreferences } from '../../../src/components/ui-preferences'
+import { translateMessage } from '../../../src/i18n'
 import { seedChineseUi, settle } from '../ui/helpers'
 import { importSfc } from '../ui/sfc'
 
@@ -93,14 +95,25 @@ describe('解析设备码与轮询应答', () => {
   })
 
   it('新建 App 链接：预填名称、Contents 读写、仅自己可用，不开 Webhook', () => {
-    const url = new URL(newAppUrl('octo'))
+    const description = translateMessage('zh-CN', 'groupsAppDescription')
+    const name = translateMessage('zh-CN', 'groupsAppName', { login: 'octo' })
+    const url = new URL(newAppUrl(name, description))
     expect(url.origin + url.pathname).toBe('https://github.com/settings/apps/new')
-    expect(url.searchParams.get('name')).toBe('gh-groups-octo')
+    expect(url.searchParams.get('name')).toBe('存储库分组-octo')
+    expect(url.searchParams.get('description')).toBe(description)
     expect(url.searchParams.get('contents')).toBe('write')
     expect(url.searchParams.get('metadata')).toBe('read')
     expect(url.searchParams.get('public')).toBe('false')
     expect(url.searchParams.has('webhook_active')).toBe(false)
-    expect(new URL(newAppUrl(null)).searchParams.get('name')).toBe('gh-groups-config')
+    expect(new URL(newAppUrl(translateMessage('zh-CN', 'groupsAppDefaultName'), description)).searchParams.get('name')).toBe(
+      '存储库分组配置'
+    )
+  })
+
+  it.each(['zh-CN', 'zh-TW', 'en'] as const)('%s：最长用户名的预填应用名称不超过 GitHub 的 34 字符限制', language => {
+    const name = translateMessage(language, 'groupsAppName', { login: 'a'.repeat(39) })
+    const url = new URL(newAppUrl(name, translateMessage(language, 'groupsAppDescription')))
+    expect(url.searchParams.get('name')).toHaveLength(34)
   })
 
   it('存储值校验与刷新判断', () => {
@@ -269,6 +282,30 @@ describe('设置页「使用自己的 GitHub App」', () => {
   beforeEach(async () => {
     fakeBrowser.reset()
     await seedChineseUi()
+  })
+
+  it.each(['', 'octo'])('用户名为“%s”时，预填名称和说明随界面语言实时切换，保留 groups.json 文件名', async login => {
+    await githubLoginItem.setValue(login)
+    const wrapper = mount(GroupsAppLogin)
+    await settle()
+    for (const [uiLanguage, name, defaultName, description] of [
+      ['zh-CN', '存储库分组-octo', '存储库分组配置', '存储库分组：通过设备码登录，读取存储库列表，并将 groups.json 写入你的配置仓库。'],
+      ['zh-TW', '存放庫分組-octo', '存放庫分組設定', '存放庫分組：透過裝置碼登入，讀取存放庫清單，並將 groups.json 寫入你的設定存放庫。'],
+      [
+        'en',
+        'gh-groups-octo',
+        'gh-groups-config',
+        'Repository groups: sign in with device flow, read repository lists and write groups.json in your config repository.'
+      ]
+    ] as const) {
+      applyUiPreferences({ uiLanguage, theme: 'auto' })
+      await settle()
+      const url = new URL(wrapper.get('[data-test="groups-app-new"]').attributes('href')!)
+      expect(url.searchParams.get('name')).toBe(login ? name : defaultName)
+      expect(url.searchParams.get('description')).toBe(description)
+      expect(url.searchParams.get('contents')).toBe('write')
+      expect(url.searchParams.get('public')).toBe('false')
+    }
   })
 
   it('填 Client ID：写法不对时提示且不保存；正确时同步保存，登录用它；装到 0 处时提醒', async () => {

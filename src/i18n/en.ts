@@ -136,6 +136,9 @@ export default {
   failover: 'Failover',
   sources: 'Source',
   sourcesTitle: 'Sources',
+  sourceSort: 'Reorder',
+  sourceSortHandle: 'Reorder {source}',
+  sourceSortHint: 'Drag a handle to reorder, or focus it and press Alt + ↑ / ↓.',
   sourceName: 'Name',
   sourceTemplate: 'URL',
   latency: 'Latency',
@@ -372,6 +375,10 @@ export default {
   groupsAppOwnReposHint:
     'Private repositories show only where the app is installed; for an organization, make the app public and install it there, or use a fine-grained token.',
   groupsAppOwnTitle: 'Use your own GitHub App',
+  groupsAppName: 'gh-groups-{login}',
+  groupsAppDefaultName: 'gh-groups-config',
+  groupsAppDescription:
+    'Repository groups: sign in with device flow, read repository lists and write groups.json in your config repository.',
   groupsAppOwnStep1: 'Open the prefilled new app page (name and permissions filled in)',
   groupsAppOwnStep2: 'Tick "Enable Device Flow" on that page (GitHub cannot prefill it), then click Create GitHub App',
   groupsAppOwnStep3: 'After creating it, click Install App and install it on the account that owns the config repository',

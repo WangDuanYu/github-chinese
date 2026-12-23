@@ -81,7 +81,7 @@ export default {
     'Allowed packages will appear here': '允许的软件包将显示在此处',
     'Allow packages when you want to permit use of a package without adding its license to the policy':
       '可单独允许使用软件包而不将其许可证添加到策略中',
-    'Add private package': '添加专用软件包',
+    'Add private package': '添加私有软件包',
     'Matching packages with no detected license will be allowed': '允许使用匹配且未检测到许可证的软件包',
     'Only applies to packages with no detected license': '仅适用于未检测到许可证的软件包',
     'Select ecosystem': '选择生态系统',

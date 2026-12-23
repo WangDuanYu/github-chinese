@@ -39,6 +39,8 @@ export default {
       '將程式碼空間存取和安全性設定更新為停用所有儲存庫的存取權'
   },
   scoped: {
+    'Copilot cloud agent has been enabled for': '已啟用 Copilot 雲端代理程式 適用對象為',
+    'by setube.': '執行者 setube。',
     'Filter events by country with': '依國家或地區篩選事件使用',
     'filter by author': '依作者篩選',
     'filter by token ID': '依權杖 ID 篩選',
@@ -77,10 +79,7 @@ export default {
     ['.audit-log-details-cont > .actor-and-action + div .context', { 'Agent Secrets': '代理機密' }],
     // 僅在稽核記錄事件說明中翻譯片段，避免把一般介系詞套用到其他頁面。
     // 动作与组织名分属两个 context 元素，不能把链接中的同名用户当成动作。
-    [
-      '.audit-log-details-cont > .actor-and-action + div > .context:first-child:not(:has(a))',
-      { Prevented: '已禁止', Allowed: '已允許' }
-    ],
+    ['.audit-log-details-cont > .actor-and-action + div > .context:first-child:not(:has(a))', { Prevented: '已禁止', Allowed: '已允許' }],
     [
       '.audit-log-details-cont:has(> .actor-and-action .audit-type a[href*="action%3Aorg.set_actions_fork_pr_approvals_policy"]) > .actor-and-action + div > span.context:not(:has(a))',
       {
@@ -413,7 +412,10 @@ export default {
     ['Members can no longer view dependency insights in the {} organization.', '成員無法再檢視 {} 組織中的相依性深入解析。'],
     ['Members can no longer delete or transfer repositories in the {} organization.', '成員無法再刪除或轉移 {} 組織中的儲存庫。'],
     ['Disabled members from changing repository visibilities in the {} organization.', '已停用成員變更 {} 組織中的儲存庫可見度。'],
-    ['Repository admins can no longer install GitHub Apps for their repositories in {}', '儲存庫管理員無法再為其儲存庫安裝 GitHub 應用程式 適用於 {}'],
+    [
+      'Repository admins can no longer install GitHub Apps for their repositories in {}',
+      '儲存庫管理員無法再為其儲存庫安裝 GitHub 應用程式 適用於 {}'
+    ],
     ['App access requests are now disabled for everyone in {}', '現已禁止所有人申請應用程式存取請求 適用於 {}'],
     ['App access requests are now limited to members only in {}', '現在僅限成員提出應用程式存取請求 適用於 {}'],
     ['Members can no longer publish public GitHub Pages in the {} organization.', '成員無法再發佈 {} 組織中的公開 GitHub 頁面。'],
@@ -692,7 +694,10 @@ export default {
       '{} {} 組織的成員僅建立公開和內部儲存庫'
     ],
     ['{} members to invite outside collaborators to repositories in the {} organization', '{} {} 組織的成員邀請外部協作者加入儲存庫'],
-    ['Only users with at least triage access to repositories in the {} organization can create new discussions in those repositories.', '只有至少具有 {} 組織中儲存庫分類權限的使用者才能在這些儲存庫中建立新討論。'],
+    [
+      'Only users with at least triage access to repositories in the {} organization can create new discussions in those repositories.',
+      '只有至少具有 {} 組織中儲存庫分類權限的使用者才能在這些儲存庫中建立新討論。'
+    ],
     [
       'Changed the base repository permission setting from {} to {} for the {} organization.',
       '將基本儲存庫權限設定從 {} 變更為 {}，適用於 {} 組織。'

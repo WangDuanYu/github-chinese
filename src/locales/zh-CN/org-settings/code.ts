@@ -269,25 +269,25 @@ export default {
     'to enable your organization.': '以便为组织启用。',
     'Codespaces access': '代码空间访问权限',
     "Manage access to GitHub Codespaces for your organization's members on private and internal repositories. Codespaces are always available on public repositories.":
-      '管理组织成员在专用和内部存储库中使用 GitHub 代码空间的权限。公共存储库始终可以使用代码空间。',
+      '管理组织成员在私有和内部存储库中使用 GitHub 代码空间的权限。公共存储库始终可以使用代码空间。',
     'Manage access to GitHub Codespaces for your organization’s members on private and internal repositories. Codespaces are always available on public repositories.':
-      '管理组织成员在专用和内部存储库中使用 GitHub 代码空间的权限。公共存储库始终可以使用代码空间。',
+      '管理组织成员在私有和内部存储库中使用 GitHub 代码空间的权限。公共存储库始终可以使用代码空间。',
     // 「By enabling Codespaces, you agree to GitHub’s」<a>条款</a>「and approve of these terms …」：原文无逗号，译文不加
     'By enabling Codespaces, you agree to GitHub’s': '启用代码空间即表示你同意 GitHub 的',
     "By enabling Codespaces, you agree to GitHub's": '启用代码空间即表示你同意 GitHub 的',
     'additional products and features terms': '附加产品和功能条款',
     'and approve of these terms on behalf of your organization.': '并代表你的组织批准这些条款。',
     'Disable GitHub Codespaces for all organization owned private and internal repositories':
-      '为组织拥有的所有专用和内部存储库禁用 GitHub 代码空间',
+      '为组织拥有的所有私有和内部存储库禁用 GitHub 代码空间',
     'Enable for specific members or teams': '为特定成员或团队启用',
     'Enable GitHub Codespaces for specific organization members or teams on all organization owned private and internal repositories':
-      '为特定组织成员或团队在组织拥有的所有专用和内部存储库中启用 GitHub 代码空间',
+      '为特定组织成员或团队在组织拥有的所有私有和内部存储库中启用 GitHub 代码空间',
     'Enable for all members': '为所有成员启用',
     'Enable GitHub Codespaces for all organization members on all organization owned private and internal repositories':
-      '为所有组织成员在组织拥有的所有专用和内部存储库中启用 GitHub 代码空间',
+      '为所有组织成员在组织拥有的所有私有和内部存储库中启用 GitHub 代码空间',
     'Enable for all members and outside collaborators': '为所有成员和外部协作者启用',
     'Enable GitHub Codespaces for all organization members and outside collaborators on all organization owned private and internal repositories':
-      '为所有组织成员和外部协作者在组织拥有的所有专用和内部存储库中启用 GitHub 代码空间',
+      '为所有组织成员和外部协作者在组织拥有的所有私有和内部存储库中启用 GitHub 代码空间',
     'Codespace ownership': '代码空间所有权',
     'Control who owns codespaces created by your organization’s members on organization owned repositories. Codespace ownership dictates who is billed for usage, whose policies apply, and where audit logs are sent.':
       '控制组织成员在组织拥有的存储库中创建的代码空间归谁所有。所有权决定由谁支付使用费用、适用谁的策略，以及审核日志发送到哪里。',
@@ -360,7 +360,7 @@ export default {
     '-owned repository.': '所拥有存储库中的议题。',
     'Allow members to change project visibilities for this organization': '允许成员更改此组织的项目可见性',
     'If enabled, members with admin permissions on a project can make the project public or private. If disabled, only organization owners can make the project public or private. All projects are private by default.':
-      '启用后，拥有项目管理员权限的成员可以将项目设为公共或专用。禁用后，只有组织所有者可以更改项目的公共或专用状态。所有项目默认为专用。',
+      '启用后，拥有项目管理员权限的成员可以将项目设为公共或私有。禁用后，只有组织所有者可以更改项目的公共或私有状态。所有项目默认为私有。',
     'Recommended templates': '推荐模板',
     'Customize a selection of recommended project templates for this organization. These templates will be surfaced first when a member of the organization creates a new project.':
       '为此组织自定义一组推荐的项目模板。组织成员创建新项目时，这些模板将优先显示。',
@@ -535,7 +535,7 @@ export default {
       '成员只能发布所选可见性类型的软件包和容器。外部协作者始终无法发布软件包或容器。',
     'Members will be able to create public packages, visible to anyone.': '成员可以创建对所有人可见的公共软件包。',
     'Members will be able to create private packages, visible to organization members with permission.':
-      '成员可以创建专用软件包，仅对有权限的组织成员可见。',
+      '成员可以创建私有软件包，仅对有权限的组织成员可见。',
     'Members will be able to create internal packages, visible to all organization/enterprise members.':
       '成员可以创建内部软件包，对所有组织/企业成员可见。',
     'Default package settings': '默认软件包设置',

@@ -138,8 +138,8 @@ function parenName(name: string): string {
  */
 export default {
   static: {
-    'Commits pushed with a private email are now blocked': '现已阻止使用专用电子邮件地址推送提交',
-    'Commits pushed with a private email are no longer blocked': '不再阻止使用专用电子邮件地址推送提交',
+    'Commits pushed with a private email are now blocked': '现已阻止使用私密电子邮件地址推送提交',
+    'Commits pushed with a private email are no longer blocked': '不再阻止使用私密电子邮件地址推送提交',
     'Archived the repository': '归档了存储库',
     'Unarchived the repository': '取消归档了存储库',
     'Cleared status': '清除了状态',
@@ -267,7 +267,7 @@ export default {
     // 「… because the current plan for <strong>组织</strong> does not support reminders for private repositories.」
     // because 从句用“因…而…”，原文无逗号，译文不加
     'You will only receive notifications from public repositories in this organization because the current plan for': '你因组织',
-    'does not support reminders for private repositories.': '的当前计划不支持专用存储库的提醒而只会收到此组织公共存储库的通知。',
+    'does not support reminders for private repositories.': '的当前计划不支持私有存储库的提醒而只会收到此组织公共存储库的通知。',
     'Upgrade to Team': '升级到团队版',
     'Create reminder': '创建提醒',
     'Update reminder': '更新提醒',
@@ -344,7 +344,7 @@ export default {
         'Added a sub-issue to an issue': '已向议题添加子议题',
         'Removed a sub-issue from': '已从以下议题移除子议题',
         'Added a sub-issue to': '已向以下议题添加子议题',
-        'Changed GitHub Pages visibility to private': '已将 GitHub 页面可见性更改为专用',
+        'Changed GitHub Pages visibility to private': '已将 GitHub 页面可见性更改为私有',
         'Updated secret': '已更新机密',
         'Created a variable': '已创建变量',
         'Removed variable': '已删除变量',

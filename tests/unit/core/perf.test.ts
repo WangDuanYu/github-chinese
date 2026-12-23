@@ -9,8 +9,10 @@ import { defineFakeRelativeTime, settleTime, type FakeRelativeTime } from './tim
 
 /**
  * 首轮处理（start）上限：happy-dom 下2万个文本节点。
- * 单独运行约150 ms，并行负载下300 ms 以上，覆盖率插桩加满载时700 ms 左右；预算只防数量级退化。
- * CI 机器满载时偶发超过 1 秒（实测约 1.06 秒），放宽到 1.5 秒以免发行版构建被计时抖动卡住，仍只防数量级退化
+ * 计时包含观察器注册与未翻译收集，不含建 DOM、建匹配器、停止及还原；预算只防数量级退化。
+ * 2026-12-23 本机复测：测试词典在 happy-dom 约430～470 ms；同结构 Chromium 约150～195 ms。
+ * 正式简体词典在 Chromium 约240～300 ms（100行约25～38 ms），不能把测试环境预算当成浏览器延迟目标。
+ * CI 满载曾实测约1.06秒，保留1.5秒以容纳并行负载、覆盖率插桩和调度抖动
  */
 const BUDGET_MS = 1500
 const TARGET_TEXT_NODES = 20_000
@@ -144,7 +146,7 @@ describe('性能', () => {
     expect(countTextNodes(document.body)).toBeGreaterThanOrEqual(TARGET_TEXT_NODES)
     expect(document.querySelector('button')!.textContent).toBe('未解决')
     expect(document.querySelector('.text-small')!.firstChild!.textContent).toBe('3天前更新')
-    expect(Math.min(...timings)).toBeLessThan(BUDGET_MS)
+    expect(Math.min(...timings), `各轮首轮耗时（ms）：${timings.map(ms => ms.toFixed(1)).join(', ')}`).toBeLessThan(BUDGET_MS)
   })
 
   it('批量插入2万个文本节点后一次回调处理完', async () => {

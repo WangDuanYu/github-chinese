@@ -600,7 +600,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [
       [
         'octo-app updated to default configuration for new private and internal repositories in octo-org organization',
-        'octo-app 已更新为新建专用和内部存储库的默认配置，适用于 octo-org 组织'
+        'octo-app 已更新为新建私有和内部存储库的默认配置，适用于 octo-org 组织'
       ]
     ],
     misses: ['octo-app updated to default configuration for private repositories in octo-org organization']
@@ -874,7 +874,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['Token expiration is being changed for test.']
   },
 
-  // GitHub App：安装、转移、公共/专用、客户端密钥、可选功能、最近请求
+  // GitHub App：安装、转移、公共/私有、客户端密钥、可选功能、最近请求
   {
     hits: [['Only allow this GitHub App to be installed on the @octocat account.', '仅允许将此 GitHub 应用安装在 @octocat 帐户上。']],
     misses: ['Only allow this GitHub App to be installed on the octocat account.']
@@ -902,7 +902,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [
       [
         'This GitHub app will only be installable on the octocat account. Are you sure you want to make my-app private?',
-        '此 GitHub 应用将只能安装在 octocat 帐户上。确定要将 my-app 设为专用吗？'
+        '此 GitHub 应用将只能安装在 octocat 帐户上。确定要将 my-app 设为私有吗？'
       ]
     ],
     misses: ['This GitHub app will only be installable on the octocat account.']
@@ -1023,8 +1023,8 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   {
     hits: [
       ['— admin:enterprise, admin:gpg_key', '— 完全控制企业、完全控制用户公开 GPG 密钥'],
-      ['— repo, workflow, write:packages', '— 完全控制专用存储库、更新 GitHub 操作工作流、向 GitHub 软件包注册表上传软件包'],
-      ['— repo, new:scope', '— 完全控制专用存储库、new:scope']
+      ['— repo, workflow, write:packages', '— 完全控制私有存储库、更新 GitHub 操作工作流、向 GitHub 软件包注册表上传软件包'],
+      ['— repo, new:scope', '— 完全控制私有存储库、new:scope']
     ],
     misses: ['repo, workflow', '— Admin']
   },
@@ -1308,7 +1308,7 @@ describe('settings-developer 静态词条', () => {
     ['Generate a new client secret', '生成新的客户端密钥'],
     ['Generate new token', '生成新令牌'],
     ['Personal access tokens (classic)', '个人访问令牌（经典）'],
-    ['Full control of private repositories', '完全控制专用存储库'],
+    ['Full control of private repositories', '完全控制私有存储库'],
     ['Workflows, workflow runs and artifacts.', '工作流、工作流运行和产物。'],
     ['Choose the minimal permissions necessary for your needs.', '选择满足需求的最小权限。'],
     [
@@ -1344,7 +1344,7 @@ describe('settings-developer 静态词条', () => {
       'Temporarily restrict which external users can interact with your repositories (comment, open issues, or create pull requests) for a configurable period of time.',
       '在可配置的时间段内，临时限制哪些外部用户可以与你的存储库交互（评论、创建议题或创建拉取请求）。'
     ],
-    // 非可见性义的 private / public（数据）→ 私密 / 公开；代码库按可见性 → 专用
+    // 非可见性义的 private / public（数据）→ 私密 / 公开；代码库按可见性 → 私有
     [
       'Applications act on your behalf to access your data based on the permissions you grant them. Organizations control which applications are allowed to access their private data. Applications you authorize will always have access to public data in your organizations.',
       '应用会根据你授予的权限代表你访问数据。组织可以控制允许哪些应用访问其私密数据。你授权的应用始终可以访问你所在组织的公开数据。'
@@ -1354,7 +1354,7 @@ describe('settings-developer 静态词条', () => {
       'Granting access will give this application the ability to request access to private data in the',
       '授予访问权限后此应用将能够请求访问以下组织的私密数据'
     ],
-    ['Customize conversations to your private codebase and extensions', '根据你的专用代码库和扩展定制对话'],
+    ['Customize conversations to your private codebase and extensions', '根据你的私有代码库和扩展定制对话'],
     // read access → 读取访问权限
     ['Read access required to use other repository permissions.', '使用其他存储库权限需要读取访问权限。'],
     [
@@ -1387,7 +1387,7 @@ describe('settings-developer 静态词条', () => {
     ],
     [
       'This integration cannot be made private since it is already installed on other accounts.',
-      '此集成因已安装在其他帐户上而无法设为专用。'
+      '此集成因已安装在其他帐户上而无法设为私有。'
     ],
     [
       "You can enable Copilot coding agent for other users, but you won't be able to assign tasks to Copilot because the Copilot coding agent policy has been disabled by an administrator.",
@@ -1407,7 +1407,7 @@ describe('settings-developer 静态词条', () => {
     ],
     // 「… because the current plan for <strong>组织</strong> does not support …」：because 从句用“因…而…”
     ['You will only receive notifications from public repositories in this organization because the current plan for', '你因组织'],
-    ['does not support reminders for private repositories.', '的当前计划不支持专用存储库的提醒而只会收到此组织公共存储库的通知。'],
+    ['does not support reminders for private repositories.', '的当前计划不支持私有存储库的提醒而只会收到此组织公共存储库的通知。'],
     // 原文无逗号的长句：改用定语、连词接续，不加逗号
     [
       'This will clear your dismissal preferences and the SSO banner may appear again for organizations that require single sign-on authentication.',
@@ -1434,9 +1434,21 @@ describe('settings-developer 静态词条', () => {
     expect(matcher.translateRaw('  Generate new token \n', ['common', 'settings'])).toBe('  生成新令牌 \n')
   })
 
-  it('private 不译“私有”：可见性 → 专用，数据、信息 → 私密', () => {
-    const values = [...Object.values(dict.static ?? {}), ...Object.values(dict.scoped ?? {})]
-    expect(values.filter(value => value.includes('私有'))).toEqual([])
+  it('private 可见性译“私有”，数据、信息译“私密”，仅非可见性专词保留“专用”', () => {
+    const entries = [...Object.entries(dict.static ?? {}), ...Object.entries(dict.scoped ?? {})]
+    const withZhuanyong = entries
+      .filter(([, value]) => value.includes('专用'))
+      .map(([key]) => key)
+      .sort()
+    expect(withZhuanyong).toEqual([
+      'Disable all private vulnerability reporting',
+      'Disable private vulnerability reporting',
+      'Enable all private vulnerability reporting'
+    ])
+    expect(matcher.translate('Make private', ['settings'])).toBe('设为私有')
+    expect(matcher.translate('Commits pushed with a private email are now blocked', ['settings'])).toBe(
+      '现已阻止使用私密电子邮件地址推送提交'
+    )
   })
 })
 
@@ -1596,7 +1608,7 @@ describe('settings-developer 被链接拆开的句子（DOM）', () => {
       '<p id="reminder">You will only receive notifications from public repositories in this organization because the current plan for <strong>octo-org</strong> does not support reminders for private repositories.</p>'
     )
     expect(document.getElementById('reminder')?.textContent).toBe(
-      '你因组织 octo-org 的当前计划不支持专用存储库的提醒而只会收到此组织公共存储库的通知。'
+      '你因组织 octo-org 的当前计划不支持私有存储库的提醒而只会收到此组织公共存储库的通知。'
     )
     // 组织名是用户内容，只有它被报为未译
     expect(t.drainUntranslated().map(([text]) => text)).toEqual(['octo-org'])

@@ -91,7 +91,7 @@ export default {
     'Automatically detect common vulnerabilities and coding errors.': '自动检测常见漏洞和编码错误。',
     'Set up code scanning': '设置代码扫描',
     'Advanced Security is only available for Organizations': '高级安全仅适用于组织',
-    'Code scanning for private repositories is part of GitHub Advanced Security': '专用存储库的代码扫描属于 GitHub 高级安全',
+    'Code scanning for private repositories is part of GitHub Advanced Security': '私有存储库的代码扫描属于 GitHub 高级安全',
     'Code scanning configuration error': '代码扫描配置错误',
     'Code scanning: one or more analysis tools are reporting problems': '代码扫描：一个或多个分析工具报告了问题',
     // CodeQL is reporting errors. Check the <status page> for help.

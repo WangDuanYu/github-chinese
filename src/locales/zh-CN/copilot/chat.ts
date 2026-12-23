@@ -156,9 +156,9 @@ export default {
     'This shared chat is a snapshot, accessible to anyone with the link. It will not update with new messages.':
       '分享的聊天是快照，获得链接的任何人都可访问。它不会随新消息更新。',
     'This chat and future messages are visible to anyone with the link. If private repository content is included, repository access is required to view.':
-      '获得链接的任何人都能查看此聊天及后续消息。如包含专用存储库内容，需具备存储库访问权限才能查看。',
+      '获得链接的任何人都能查看此聊天及后续消息。如包含私有存储库内容，需具备存储库访问权限才能查看。',
     'When shared, this chat and future messages will be visible to anyone with the link. If private repository content is included, repository access is required to view.':
-      '分享后，获得链接的任何人都能查看此聊天及后续消息。如包含专用存储库内容，需具备存储库访问权限才能查看。',
+      '分享后，获得链接的任何人都能查看此聊天及后续消息。如包含私有存储库内容，需具备存储库访问权限才能查看。',
     'Share link': '分享链接',
     Unshare: '取消分享',
     'Unshare all': '全部取消分享',
@@ -194,9 +194,9 @@ export default {
     'This conversation is only visible to you': '此对话仅你可见',
     'This conversation has not yet been shared': '此对话尚未分享',
     'When shared, this conversation and future messages will be visible to anyone with the link. If private repository content is included, repository access is required to view.':
-      '分享后，获得链接的任何人都能查看此对话及后续消息。如包含专用存储库内容，需具备存储库访问权限才能查看。',
+      '分享后，获得链接的任何人都能查看此对话及后续消息。如包含私有存储库内容，需具备存储库访问权限才能查看。',
     'This conversation and future messages are visible to anyone with the link. If private repository content is included, repository access is required to view.':
-      '获得链接的任何人都能查看此对话及后续消息。如包含专用存储库内容，需具备存储库访问权限才能查看。',
+      '获得链接的任何人都能查看此对话及后续消息。如包含私有存储库内容，需具备存储库访问权限才能查看。',
     'This conversation may contain private content. Viewers must have access to all referenced content.':
       '此对话可能包含私密内容。查看者必须有权访问所有引用的内容。',
     'Only users with access to referenced private content can view this conversation.': '只有有权访问所引用私密内容的用户才能查看此对话。',

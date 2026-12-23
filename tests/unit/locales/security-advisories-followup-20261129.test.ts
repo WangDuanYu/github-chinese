@@ -78,12 +78,12 @@ const TEXT_CASES = [
   ['Collaborate on a patch', '协作修复', '協作修補程式'],
   [
     'Use the temporary private fork to collaborate on a patch for this advisory.',
-    '使用临时专用复刻协作修复此公告涉及的漏洞。',
+    '使用临时私有复刻协作修复此公告涉及的漏洞。',
     '使用臨時私人分叉協作修補此公告涉及的漏洞。'
   ],
   ['Clone and create a new branch', '克隆并新建分支', '複製並建立新分支'],
   ['Make your changes, then push', '进行更改后推送', '進行變更後推送'],
-  ['Delete temporary private fork', '删除临时专用复刻', '刪除臨時私人分叉'],
+  ['Delete temporary private fork', '删除临时私有复刻', '刪除臨時私人分叉'],
   ["Hang tight. We're creating the repository for you.", '请稍候。正在为你创建存储库。', '請稍候。正在為你建立儲存庫。'],
   ['Hang tight. We’re creating the repository for you.', '请稍候。正在为你创建存储库。', '請稍候。正在為你建立儲存庫。'],
   ['No changes', '无更改', '沒有變更'],
@@ -222,7 +222,7 @@ describe.each([
     const links = [...document.querySelectorAll('a')]
     const hrefs = links.map(link => link.getAttribute('href'))
     expect(document.getElementById('fork')?.textContent).toBe(
-      locale.index === 1 ? '使用 octo-org/hello-world 的临时专用复刻协作修复。' : '使用 octo-org/hello-world 的臨時私人分叉協作修補程式。'
+      locale.index === 1 ? '使用 octo-org/hello-world 的临时私有复刻协作修复。' : '使用 octo-org/hello-world 的臨時私人分叉協作修補程式。'
     )
     expect(document.getElementById('visible')?.textContent).toBe(
       locale.index === 1 ? '发布后，可在 octo-org/hello-world 查看此公告。' : '發布後，可在 octo-org/hello-world 檢視此公告。'
@@ -296,7 +296,7 @@ describe.each([
       locale.index === 1 ? '以审查中为由锁定了此公告并限制仅存储库管理员可编辑' : '以審查中為由鎖定了此公告並限制僅儲存庫管理員可編輯'
     )
     expect(document.getElementById('unlocked')?.textContent).toContain(locale.index === 1 ? '解锁了此公告' : '已解除鎖定此公告')
-    expect(document.getElementById('created')?.textContent).toContain(locale.index === 1 ? '创建了临时专用复刻' : '建立了臨時私人分叉')
+    expect(document.getElementById('created')?.textContent).toContain(locale.index === 1 ? '创建了临时私有复刻' : '建立了臨時私人分叉')
     expect(document.querySelector('#locked strong')).toBe(lockReason)
     expect(document.querySelector('#locked a')).toBe(timeLink)
     expect(timeLink.getAttribute('href')).toBe('#event-1492800')

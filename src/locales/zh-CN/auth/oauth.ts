@@ -18,13 +18,13 @@ export default {
     'Verify your GitHub identity': '验证你的 GitHub 身份',
     'View your email addresses': '查看你的电子邮件地址',
     'This application will be able to': '此应用将能够',
-    'read and write all public and private repository data': '读写所有公共和专用存储库数据',
+    'read and write all public and private repository data': '读写所有公共和私有存储库数据',
     '. This includes the following:': '，包括：',
     'Personal user data': '个人用户数据',
     'Email addresses (read-only)': '电子邮件地址（只读）',
     'This application will be able to read your private email addresses.': '此应用将能够读取你的私密电子邮件地址。',
     'This application will be able to read your organization and team membership and private Projects.':
-      '此应用将能够读取你的组织和团队成员身份以及专用项目。',
+      '此应用将能够读取你的组织和团队成员身份以及私有项目。',
 
     // 组织访问
     'This organization allows the application to access organization data as described in the permissions above.':
@@ -76,7 +76,7 @@ export default {
     Authorize: '授权',
     by: '来自',
     account: '帐户',
-    private: '专用',
+    private: '私有',
     Request: '请求',
     Grant: '授予',
     // 「<Not> owned or operated by GitHub」

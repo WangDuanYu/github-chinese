@@ -1,6 +1,15 @@
 import type { PageDictionary } from '../../../core/types'
 import { lookupTable } from '../../../core/table'
 
+/** 工具選擇器與移除按鈕共用的新增工具名稱。 */
+const TOOL_ADDITIONS: Readonly<Record<string, string>> = {
+  'Read issue artifacts': '讀取議題成品',
+  'Write issue artifacts': '寫入議題成品',
+  'Read PR artifacts': '讀取拉取請求成品',
+  'Write PR artifacts': '寫入拉取請求成品',
+  'Change branch': '變更分支'
+}
+
 /** Copilot 自動化清單、群組、詳細資料、新建表單與應用程式啟動頁。 */
 const automationDictionary = {
   static: {
@@ -57,6 +66,15 @@ const automationDictionary = {
       '建議設定每日、每週或每月用量上限，避免重複執行消耗無限量的 AI 額度。'
   },
   scoped: {
+    ...TOOL_ADDITIONS,
+    'Pick a repository, then click "Next" to review the details before creating the automation.':
+      '選取一個儲存庫，然後點選「下一步」，在建立自動化之前檢視詳細資訊。',
+    'Review this automation before creating it': '建立之前請檢查此自動化',
+    'Before creating this automation, check the triggers, prompt and tools. Once created, this automation will run in response to the specified triggers, and may be able to make changes in your repository using the specified tools.':
+      '建立此自動化之前，請檢查觸發條件、提示和工具。建立後，此自動化將回應指定的觸發條件執行，並且可能使用指定工具變更你的儲存庫。',
+    'Description:': '說明：',
+    'Copy to another repository': '複製到其他儲存庫',
+    "Couldn't suggest tools. Please try again.": '無法建議工具。請再試一次。',
     // 自動化清單、群組與詳細資料中的固定介面文字；自動化名稱、說明和群組名稱透過正規表示式保留原值。
     Suggestions: '建議',
     'Dismiss automation suggestions': '關閉自動化建議',
@@ -487,6 +505,8 @@ const automationDictionary = {
   ],
   contextual: [
     ['main [class*="Rows__"]', { 'Created by': '建立者' }],
+    // 匯入預覽使用 <p><strong>Description:</strong> ...</p>，使用者清單中的同名說明保留原文。
+    ['main p:has(> strong:first-child)', { 'Creates an issue summarizing merged PRs each week': '每週建立一個彙整已合併拉取請求的議題' }],
     // 只翻譯固定的建議卡片文字；同名的自動化及說明在使用者清單中保留原文。
     [
       'main [class*="Suggestions__"]',
@@ -539,6 +559,7 @@ const automationDictionary = {
 } satisfies PageDictionary
 
 const automationToolLabels: Readonly<Record<string, string>> = {
+  ...TOOL_ADDITIONS,
   'List issues': '列出議題',
   'Search issues': '搜尋議題',
   'Create issue': '建立議題',

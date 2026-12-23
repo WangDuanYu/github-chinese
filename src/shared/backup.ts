@@ -42,6 +42,7 @@ export interface BackupData {
 const ACCELERATE_SOURCE_KEYS = [
   'categories',
   'categoryOrder',
+  'sourceOrder',
   'removedCategories',
   'customSources',
   'removedSources',

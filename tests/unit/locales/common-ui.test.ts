@@ -1155,7 +1155,7 @@ describe('common-ui 静态词条', () => {
     ['Draft', '草稿'],
     ['Not planned', '未计划'],
     ['Public', '公共'],
-    ['Private', '专用'],
+    ['Private', '私有'],
     ['Internal', '内部'],
     ['Verified', '已验证'],
     ['Partially verified', '部分验证'],

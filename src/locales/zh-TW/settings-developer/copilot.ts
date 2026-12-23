@@ -401,6 +401,19 @@ export default {
     'Remove section': '移除區段',
 
     // 云端 Copilot（/settings/copilot/coding_agent）
+    'Address Copilot code review feedback': '處理 Copilot 程式碼審查意見',
+    'Address code scanning alerts': '處理程式碼掃描警示',
+    'Sync your Copilot customizations': '同步 Copilot 自訂設定',
+    'Sync customizations to cloud sessions': '將自訂設定同步至雲端工作階段',
+    'Use the skills, custom agents and custom instructions in your local': '使用本機',
+    'folder in Copilot cloud sessions and Codespaces.': '資料夾中的技能、自訂代理和自訂指示，適用於 Copilot 雲端工作階段和程式碼空間。',
+    'Use the skills, custom agents and custom instructions in your local .copilot folder in Copilot cloud sessions and Codespaces.':
+      '在 Copilot 雲端工作階段和程式碼空間中使用本機 .copilot 資料夾中的技能、自訂代理和自訂指示。',
+    'Learn how to personalize cloud sessions with dotfiles.': '瞭解如何使用 dotfiles 個人化雲端工作階段。',
+    'Select up to 500 repositories.': '最多選取 500 個儲存庫。',
+    '1 additional organization': '1 個其他組織',
+    '1 organization': '1 個組織',
+    '1 repository selected': '已選取 1 個儲存庫',
     'From researching a repository to reviewing and merging a pull request, Copilot works in a secure, isolated cloud environment. Delegate work to an agent, freeing you to focus on the creative, complex, and high-impact work that matters most.':
       '從研究儲存庫到審查並合併拉取請求，Copilot 都在安全、隔離的雲端環境中工作。將工作委派給代理，讓你專注於最重要的創意、複雜和高影響力工作。',
     'Choose which repositories Copilot in the cloud should be enabled in. Cloud will only be an environment option where it is enabled for the repository and in the Copilot license policies.':

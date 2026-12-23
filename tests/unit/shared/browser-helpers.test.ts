@@ -1,6 +1,6 @@
 import { fakeBrowser } from 'wxt/testing/fake-browser'
 import { BADGE_COLOR, syncBadge } from '../../../src/shared/badge'
-import { getExtensionVersion, isFirefoxBuild } from '../../../src/shared/extension'
+import { getExtensionDisplayVersion, getExtensionVersion, isFirefoxBuild } from '../../../src/shared/extension'
 import { MESSAGE_TIMEOUT_MS, sendToBackground, sendToTab } from '../../../src/shared/tab-messages'
 import { removeApi } from './fake-api'
 
@@ -52,6 +52,13 @@ describe('extension', () => {
   it('读取版本号', () => {
     vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ version: '1.2.3' } as never)
     expect(getExtensionVersion()).toBe('1.2.3')
+    expect(getExtensionDisplayVersion()).toBe('1.2.3')
+  })
+
+  it('优先显示保留前导零的 version_name，更新比较仍用规范化的 version', () => {
+    vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ version: '1.9.7', version_name: '1.9.07' } as never)
+    expect(getExtensionDisplayVersion()).toBe('1.9.07')
+    expect(getExtensionVersion()).toBe('1.9.7')
   })
 
   it('读取失败返回空串', () => {
@@ -59,6 +66,7 @@ describe('extension', () => {
       throw new Error('不可用')
     })
     expect(getExtensionVersion()).toBe('')
+    expect(getExtensionDisplayVersion()).toBe('')
   })
 
   it('Firefox 构建：按 import.meta.env.FIREFOX 判断（测试环境的值是字符串）', () => {

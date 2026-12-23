@@ -106,7 +106,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   // 可见性与默认分支
   {
     hits: [
-      ['You are creating a private repository in the acme organization.', '你正在 acme 组织中创建专用存储库。'],
+      ['You are creating a private repository in the acme organization.', '你正在 acme 组织中创建私有存储库。'],
       ['You are creating an internal repository in the big-co organization.', '你正在 big-co 组织中创建内部存储库。']
     ],
     misses: ['You are creating a private repository in the acme team.', 'You are creating a secret repository in the acme organization.']
@@ -404,7 +404,7 @@ describe('new 正则词条', () => {
   it('React 拆分的相邻文本节点拼接后命中', () => {
     const join = (parts: readonly string[]): string => normalizeText(parts.join(''))
     expect(translate(join(['You are creating a ', 'private', ' repository in your personal account.']))).toBe(
-      '你正在个人帐户中创建专用存储库。'
+      '你正在个人帐户中创建私有存储库。'
     )
     expect(translate(join(['The repository ', 'hello', ' already exists on this account.']))).toBe('此帐户中已存在存储库 hello。')
     expect(translate(join(['Updating branches and ', '12', ' commit authors…']))).toBe('正在更新分支和 12 个提交作者…')
@@ -563,7 +563,7 @@ describe('new 静态词条', () => {
     expect(translateFull('Owner')).toBe('所有者')
     expect(translateFull('Description')).toBe('描述')
     expect(translateFull('Public')).toBe('公共')
-    expect(translateFull('Private')).toBe('专用')
+    expect(translateFull('Private')).toBe('私有')
     expect(translateFull('None')).toBe('无')
     expect(translateFull('(required)')).toBe('（必填）')
     expect(translateFull('Recommended')).toBe('推荐')
@@ -594,7 +594,7 @@ describe('new 静态词条', () => {
   })
 
   it('组织名被 <strong> 拆开时句首片段可与“组织。”拼接', () => {
-    expect(translate('You are creating a private repository in the')).toBe('你正在创建的专用存储库将位于')
+    expect(translate('You are creating a private repository in the')).toBe('你正在创建的私有存储库将位于')
     expect(translate('You are creating a fork in the')).toBe('你正在创建的复刻将位于')
   })
 })
@@ -613,7 +613,7 @@ describe('new 页面专用词条', () => {
     ['The basics for individuals', '面向个人'],
     ['and organizations', '和组织的基础功能'],
     ['Starting at', '起价'],
-    ['Unlimited public/private repositories', '不限数量的公共/专用存储库'],
+    ['Unlimited public/private repositories', '不限数量的公共/私有存储库'],
     ['Everything included in Free, plus...', '包含免费版的全部功能，另加...'],
     ['Everything included in Team, plus…', '包含团队版的全部功能，另加…'],
     [
@@ -918,7 +918,7 @@ describe('new 计划比较表（new/plans.ts）', () => {
     ['Available', '可用'],
     ['Unlimited', '无限制'],
     ['Public repositories', '公共存储库'],
-    ['Private repositories', '专用存储库'],
+    ['Private repositories', '私有存储库'],
     ['Milestones', '里程碑'],
     ['GitHub Apps', 'GitHub 应用'],
     ['Dependency review action', '依赖项审查操作'],

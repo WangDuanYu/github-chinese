@@ -4,7 +4,7 @@ import { createToastSource } from '../../components/toast'
 import { useSettings } from '../../components/useSettings'
 import type { MessageKey } from '../../i18n'
 import { enterpriseOrigins, enterpriseSiteOf, grantedOrigins, hasGitHubMarkers, isEnterpriseUrl } from '../../shared/enterprise'
-import { getExtensionVersion } from '../../shared/extension'
+import { getExtensionDisplayVersion } from '../../shared/extension'
 import { GITHUB_ORIGINS, parseGitHubUrl, parseWebUrl } from '../../shared/github'
 import { isContentStatus, type ContentStatus } from '../../shared/messages'
 import {
@@ -130,7 +130,7 @@ async function requestStatus(tabId: number): Promise<ContentStatus | undefined> 
 /** 弹出页逻辑。须在组件 setup 或 effectScope 内调用 */
 export function usePopup(): UsePopup {
   const { settings, ready: settingsReady, update } = useSettings()
-  const version = getExtensionVersion()
+  const version = getExtensionDisplayVersion()
   const checked = ref(false)
   const authorized = ref(true)
   /** 待授权的企业版站点（当前页像 GitHub 页面，站点未授权）：授权时申请它的权限，否则申请 GitHub 的 */

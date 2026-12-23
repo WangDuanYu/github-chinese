@@ -36,7 +36,7 @@ export default {
     // Codecov 上架项的计划说明（第三方内容，按用户要求收录；计划名 Umbrella 见 listing 的 PLAN_NAMES）
     'Unlimited public repositories': '无限公共存储库',
     "Use Codecov's standard plan with all features and unlimited private repositories":
-      '使用包含全部功能和无限专用存储库的 Codecov 标准计划',
+      '使用包含全部功能和无限私有存储库的 Codecov 标准计划',
     // 应用页 /apps/<name>
     'Read more about this app on the Marketplace': '在市场中了解此应用',
     'Manage your installation settings.': '管理安装设置。',

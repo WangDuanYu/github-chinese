@@ -133,7 +133,7 @@ export default mergeDictionaries(customPatterns, {
       '若允许，存储库管理员可以启用或禁用 Dependabot 警报。若不允许，则无法更改此设置。',
     'Grant Dependabot access to repositories': '授予 Dependabot 存储库访问权限',
     'To update dependencies, Dependabot accesses all public and selected internal or private repositories. The contents of these repositories become visible to all users in your organization. If needed, use private registries for more restricted access.':
-      '为更新依赖项，Dependabot 会访问所有公共存储库和选定的内部或专用存储库。组织中的所有用户都能看到这些存储库的内容。如需更严格地限制访问，请使用专用注册表。',
+      '为更新依赖项，Dependabot 会访问所有公共存储库和选定的内部或私有存储库。组织中的所有用户都能看到这些存储库的内容。如需更严格地限制访问，请使用私有注册表。',
     'Default access:': '默认访问权限：',
     'Public + Internal': '公共和内部',
     'Dependabot Default Repository Access': 'Dependabot 默认存储库访问权限',

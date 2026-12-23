@@ -217,7 +217,7 @@ describe.skipIf(!App)('设置页：加速', () => {
     expect(section(wrapper).findAll('.source-form')).toHaveLength(1)
     expect(panel.find('.source-form').exists()).toBe(true)
     const children = [...panel.element.children].map(child => child.classList[0])
-    expect(children).toEqual(['category-head', 'list-frame', 'source-form'])
+    expect(children).toEqual(['category-head', 'source-sort-hint', 'list-frame', 'source-form'])
     expect(panel.get('.list-frame > .ui-back-to-top [data-test="back-to-top"]').attributes('aria-label')).toBe('返回顶部')
   })
 
@@ -243,7 +243,12 @@ describe.skipIf(!App)('设置页：加速', () => {
     expect(optionsOf(wrapper, 'replace-category').map(item => item.text())).toEqual(['不替换', ...CATEGORY_NAMES])
     expect(selectedLabel(wrapper, 'replace-category')).toBe('不替换')
     expect(scope.get('label[for="release-accelerate-position"]').text()).toBe('发行版加速选项位置')
-    expect(optionsOf(wrapper, 'release-accelerate-position').map(item => item.text())).toEqual(['日期后面', '资产名称下面', '资产名称后面', '资产名称上面'])
+    expect(optionsOf(wrapper, 'release-accelerate-position').map(item => item.text())).toEqual([
+      '日期后面',
+      '资产名称下面',
+      '资产名称后面',
+      '资产名称上面'
+    ])
     expect(selectedLabel(wrapper, 'release-accelerate-position')).toBe('资产名称下面')
     expect(categoryNames(wrapper)).toEqual(CATEGORY_NAMES)
     expect(counts(wrapper)).toEqual(['4', '1', '1', '3', '0'])
@@ -261,11 +266,10 @@ describe.skipIf(!App)('设置页：加速', () => {
       category(wrapper, 'gh-proxy')
         .findAll('th')
         .map(item => item.text())
-    ).toEqual(['', '加速源', '延迟', 'Ping', '操作'])
+    ).toEqual(['排序', '', '加速源', '延迟', 'Ping', '操作'])
     expect(
       row(category(wrapper, 'ghfast'), 'ghfast.top')
-        .findAll('td')
-        .slice(2, 4)
+        .findAll('td.metric')
         .map(item => item.text())
     ).toEqual(['—', '—'])
     expect(button(scope, '恢复内置').element.disabled).toBe(true)
@@ -628,6 +632,94 @@ describe.skipIf(!App)('设置页：加速', () => {
     expect((await getSettings()).categoryOrder).toEqual(['gh-proxy', 'other', 'ghfast', 'wget-la', 'custom'])
   })
 
+  it('源排序：键盘连续移动后保存，保持焦点和多选状态，重新打开仍保持顺序', async () => {
+    const wrapper = await render()
+    const list = category(wrapper, 'gh-proxy')
+    const first = list.get<HTMLElement>('[data-test="source-handle"]')
+    await list.get('tbody input[type="checkbox"]').setValue(true)
+    first.element.focus()
+    first.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true, cancelable: true }))
+    await nextTick()
+    expect(list.findAll('.source-name').map(row => row.text())).toEqual([GH_PROXY[1], GH_PROXY[0], GH_PROXY[2], GH_PROXY[3]])
+    first.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true, cancelable: true }))
+    await settle()
+    expect((await getSettings()).sourceOrder).toEqual(['gh-proxy-cdn', 'gh-proxy-edgeone', 'gh-proxy-hk', 'gh-proxy-com'])
+    expect(document.activeElement).toBe(first.element)
+    expect(list.get<HTMLInputElement>('[data-source-id="gh-proxy-hk"] input').element.checked).toBe(true)
+    wrapper.unmount()
+    const reloaded = await render()
+    expect(
+      category(reloaded, 'gh-proxy')
+        .findAll('.source-name')
+        .map(row => row.text())
+    ).toEqual([GH_PROXY[1], GH_PROXY[2], GH_PROXY[0], GH_PROXY[3]])
+  })
+
+  it.each(['mouse', 'touch'])('源排序：%s 手柄拖动，Escape 和移出列表取消，松开时保存', async pointerType => {
+    const wrapper = await render()
+    const list = category(wrapper, 'gh-proxy')
+    const rows = list.findAll('tbody tr')
+    const box = (top: number, height: number) => ({
+      x: 0,
+      y: top,
+      top,
+      bottom: top + height,
+      left: 0,
+      right: 600,
+      width: 600,
+      height,
+      toJSON() {}
+    })
+    vi.spyOn(list.get('.list-frame').element, 'getBoundingClientRect').mockReturnValue(box(0, 300))
+    rows.forEach((row, index) => vi.spyOn(row.element, 'getBoundingClientRect').mockReturnValue(box(40 + index * 50, 50)))
+    const handle = rows[0]!.get('[data-test="source-handle"]').element
+    const pointer = (type: string, target: EventTarget, y: number) =>
+      target.dispatchEvent(
+        new PointerEvent(type, {
+          clientX: 20,
+          clientY: y,
+          pointerId: 1,
+          pointerType,
+          isPrimary: true,
+          bubbles: true,
+          cancelable: true
+        })
+      )
+    pointer('pointerdown', handle, 65)
+    pointer('pointermove', window, 205)
+    await nextTick()
+    expect(list.find('.drop-before').exists()).toBe(true)
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    pointer('pointerup', window, 205)
+    await settle()
+    expect((await getSettings()).sourceOrder).toEqual([])
+    pointer('pointerdown', handle, 65)
+    pointer('pointermove', window, 305)
+    pointer('pointerup', window, 305)
+    await settle()
+    expect((await getSettings()).sourceOrder).toEqual([])
+    pointer('pointerdown', handle, 65)
+    pointer('pointermove', window, 205)
+    pointer('pointerup', window, 205)
+    await settle()
+    expect(list.findAll('.source-name').map(row => row.text())).toEqual([GH_PROXY[1], GH_PROXY[2], GH_PROXY[0], GH_PROXY[3]])
+    expect((await getSettings()).sourceOrder).toEqual(['gh-proxy-cdn', 'gh-proxy-edgeone', 'gh-proxy-hk', 'gh-proxy-com'])
+  })
+
+  it('源排序保存失败：恢复原来的顺序并提示', async () => {
+    const wrapper = await render()
+    vi.spyOn(fakeBrowser.storage.sync, 'set').mockRejectedValue(new Error('配额'))
+    await category(wrapper, 'gh-proxy').get('[data-test="source-handle"]').trigger('keydown', { key: 'ArrowDown', altKey: true })
+    await settle()
+    expect(toastTexts(wrapper)).toEqual(['保存失败'])
+    expect(
+      category(wrapper, 'gh-proxy')
+        .findAll('.source-name')
+        .map(row => row.text())
+    ).toEqual(GH_PROXY)
+    expect((await getSettings()).sourceOrder).toEqual([])
+  })
+
   it('分类排序保存失败：提示，恢复原来的顺序', async () => {
     const wrapper = await render()
     vi.spyOn(fakeBrowser.storage.sync, 'set').mockRejectedValue(new Error('配额'))
@@ -646,7 +738,7 @@ describe.skipIf(!App)('设置页：加速', () => {
     })
     const wrapper = await render()
     await selectCategory(wrapper, 'wget.la')
-    const deleteWget = row(category(wrapper, 'wget.la'), 'wget.la').get('button')
+    const deleteWget = row(category(wrapper, 'wget.la'), 'wget.la').get('.source-action button')
     expect(deleteWget.attributes('aria-label')).toBe('删除 wget.la')
     await deleteWget.trigger('click')
     await settle()
@@ -654,7 +746,7 @@ describe.skipIf(!App)('设置页：加速', () => {
     expect(counts(wrapper)[2]).toBe('0')
     expect((await getSettings()).removedSources).toEqual(['wget-la'])
     await selectCategory(wrapper, '自定义')
-    await row(category(wrapper, '自定义'), 'Mirror').get('button').trigger('click')
+    await row(category(wrapper, '自定义'), 'Mirror').get('.source-action button').trigger('click')
     await settle()
     expect((await getSettings()).customSources).toEqual([])
     await button(section(wrapper), '恢复内置').trigger('click')
@@ -668,13 +760,13 @@ describe.skipIf(!App)('设置页：加速', () => {
     for (const expected of ['edgeone.gh-proxy.org', 'gh-proxy.com', 'hk.gh-proxy.org']) {
       const scope = category(wrapper, 'gh-proxy')
       const names = sourceNames(scope)
-      const target = row(scope, names[1] ?? names[0]!).get<HTMLButtonElement>('button')
+      const target = row(scope, names[1] ?? names[0]!).get<HTMLButtonElement>('.source-action button')
       target.element.focus()
       await target.trigger('click')
       await settle()
       expect(document.activeElement?.getAttribute('aria-label')).toBe(`删除 ${expected}`)
     }
-    const last = row(category(wrapper, 'gh-proxy'), 'hk.gh-proxy.org').get<HTMLButtonElement>('button')
+    const last = row(category(wrapper, 'gh-proxy'), 'hk.gh-proxy.org').get<HTMLButtonElement>('.source-action button')
     last.element.focus()
     await last.trigger('click')
     await settle()
@@ -686,7 +778,7 @@ describe.skipIf(!App)('设置页：加速', () => {
     const wrapper = await render()
     const input = nameInput(wrapper, 'gh-proxy')
     input.element.focus()
-    await row(category(wrapper, 'gh-proxy'), 'gh-proxy.com').get('button').trigger('click')
+    await row(category(wrapper, 'gh-proxy'), 'gh-proxy.com').get('.source-action button').trigger('click')
     await settle()
     expect(sourceNames(category(wrapper, 'gh-proxy'))).not.toContain('gh-proxy.com')
     expect(document.activeElement).toBe(input.element)
@@ -703,7 +795,7 @@ describe.skipIf(!App)('设置页：加速', () => {
     const wrapper = await render()
     await selectCategory(wrapper, 'wget.la')
     vi.spyOn(fakeBrowser.storage.sync, 'set').mockRejectedValue(new Error('配额'))
-    await row(category(wrapper, 'wget.la'), 'wget.la').get('button').trigger('click')
+    await row(category(wrapper, 'wget.la'), 'wget.la').get('.source-action button').trigger('click')
     await settle()
     expect(toastTexts(wrapper)).toEqual(['保存失败'])
     expect(sourceNames(category(wrapper, 'wget.la'))).toEqual(['wget.la'])
@@ -722,16 +814,15 @@ describe.skipIf(!App)('设置页：加速', () => {
     await settle()
     const cells = (scope: string, name: string): string[] =>
       row(category(wrapper, scope), name)
-        .findAll('td')
-        .slice(2, 4)
+        .findAll('td.metric')
         .map(item => item.text())
     expect(button(section(wrapper), '测速').element.disabled).toBe(true)
     expect(category(wrapper, 'gh-proxy').get('table').attributes('aria-busy')).toBe('true')
     expect(cells('gh-proxy', 'hk.gh-proxy.org')).toEqual(['测速中', '测速中'])
     expect(cells('wget.la', 'wget.la')).toEqual(['失败', '—'])
     expect(cells('ghfast', 'ghfast.top').every(text => /^\d+ ms$/.test(text))).toBe(true)
-    expect(row(category(wrapper, 'ghfast'), 'ghfast.top').findAll('td')[2]?.classes()).toContain('is-good')
-    expect(row(category(wrapper, 'wget.la'), 'wget.la').findAll('td')[2]?.classes()).toContain('is-slow')
+    expect(row(category(wrapper, 'ghfast'), 'ghfast.top').findAll('td.metric')[0]?.classes()).toContain('is-good')
+    expect(row(category(wrapper, 'wget.la'), 'wget.la').findAll('td.metric')[0]?.classes()).toContain('is-slow')
     // 延迟 1 次 + Ping 3 次
     expect(fetch.mock.calls.filter(([url]) => url === 'https://ghfast.top/')).toHaveLength(4)
     while (pending.length > 0) {

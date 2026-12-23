@@ -297,7 +297,7 @@ describe('packages 静态词条', () => {
     ['Inherit access from repository (recommended)', '从存储库继承访问权限（推荐）'],
     ['Change package visibility', '更改软件包可见性'],
     ['This package is currently public.', '此软件包当前为公共软件包。'],
-    ['This package is currently private.', '此软件包当前为专用软件包。'],
+    ['This package is currently private.', '此软件包当前为私有软件包。'],
     ['Delete this package', '删除此软件包'],
     ['I understand the consequences, delete this package', '我了解后果，删除此软件包'],
     ['I understand, delete this package.', '我了解，删除此软件包。'],

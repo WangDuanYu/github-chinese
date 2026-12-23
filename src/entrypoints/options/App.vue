@@ -90,7 +90,7 @@
   import DonateDialog from '../../components/DonateDialog.vue'
   import { provideUpdateCheck } from '../../components/useUpdateCheck'
   import type { MessageKey } from '../../i18n'
-  import { CONTRIBUTE_DICTIONARY_URL, FEEDBACK_URL, getExtensionVersion, REPOSITORY_URL } from '../../shared/extension'
+  import { CONTRIBUTE_DICTIONARY_URL, FEEDBACK_URL, getExtensionDisplayVersion, REPOSITORY_URL } from '../../shared/extension'
   import AccelerateSection from './AccelerateSection.vue'
   import AutoLoadSection from './AutoLoadSection.vue'
   import BilingualSection from './BilingualSection.vue'
@@ -149,7 +149,7 @@
   useUiPreferencesSync()
   provideUpdateCheck()
   const { t } = useI18n()
-  const version = getExtensionVersion()
+  const version = getExtensionDisplayVersion()
   const donateOpen = ref(false)
   const { exportScope, importScope } = useBackup()
   const labelled = (defs: readonly TabDef[]): UiTab[] => defs.map(({ value, label }) => ({ value, label: t(label) }))

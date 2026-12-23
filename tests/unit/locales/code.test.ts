@@ -667,11 +667,11 @@ describe('code 静态词条', () => {
     // 分支保护未生效横幅：方案名译「X 版」；原文只有句号，译文不加冒号、逗号
     [
       "branch won't be enforced on this private repository until you move to a GitHub Team or Enterprise account.",
-      '分支在转为 GitHub 团队版或企业版帐户之前不会在此专用存储库中强制实施。'
+      '分支在转为 GitHub 团队版或企业版帐户之前不会在此私有存储库中强制实施。'
     ],
     [
       "branch won't be enforced on this private repository until your organization admins upgrade this organization account to GitHub Team.",
-      '分支在组织管理员将此组织帐户升级到 GitHub 团队版之前不会在此专用存储库中强制实施。'
+      '分支在组织管理员将此组织帐户升级到 GitHub 团队版之前不会在此私有存储库中强制实施。'
     ],
     // write access → 写入访问权限（术语表 permission 行）；整句由 inline 调整语序，此为片段（原文无逗号）：
     // 复刻名接在「复刻」之后，不放在「新分支」之后（否则会被读成分支名）

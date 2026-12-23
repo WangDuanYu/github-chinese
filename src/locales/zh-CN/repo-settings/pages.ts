@@ -86,21 +86,21 @@ export default {
     // 可见性
     'GitHub Pages visibility': 'GitHub 页面可见性',
     'With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days.':
-      '使用 GitHub 企业版帐户，可以私密发布 GitHub 页面站点以限制访问。私密发布的站点可用于与企业成员共享内部文档或知识库。你可以免费试用 GitHub 企业版 30 天。',
+      '使用 GitHub 企业版帐户，可以将 GitHub 页面站点发布为私有站点以限制访问。私有站点可用于与企业成员共享内部文档或知识库。你可以免费试用 GitHub 企业版 30 天。',
     'With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise.':
-      '使用 GitHub 企业版帐户，可以私密发布 GitHub 页面站点以限制访问。私密发布的站点可用于与企业成员共享内部文档或知识库。',
+      '使用 GitHub 企业版帐户，可以将 GitHub 页面站点发布为私有站点以限制访问。私有站点可用于与企业成员共享内部文档或知识库。',
     'Try GitHub Enterprise': '试用 GitHub 企业版',
     'Try GitHub Enterprise risk-free for 30 days': '免费试用 GitHub 企业版 30 天',
     'Learn more about the visibility of your GitHub Pages site.': '了解 GitHub 页面站点的可见性。'
   },
   scoped: {
-    'GitHub Page visibility is private': 'GitHub 页面可见性为专用',
+    'GitHub Page visibility is private': 'GitHub 页面可见性为私有',
     'Your page would be published at': '你的页面将发布在',
-    'Private pages are hosted on a dedicated subdomain.': '专用页面托管在专属子域名上。',
+    'Private pages are hosted on a dedicated subdomain.': '私有页面托管在专属子域名上。',
     "If you'd like to personalize the domain name, check out our documentation on": '如需自定义域名，请参阅文档',
     'Customizing Your Domain': '自定义域名',
     'If needed, please make sure to configure your site using the new subdomain.': '如有需要，请确保使用新的子域名配置站点。',
-    'I understand, make this Page private': '我了解，将此页面设为专用',
+    'I understand, make this Page private': '我了解，将此页面设为私有',
     'GitHub Page visibility is public': 'GitHub 页面可见性为公共',
     'By GitHub Actions': '由 GitHub Actions 提供',
     'Package a Hugo site.': '打包 Hugo 站点。',

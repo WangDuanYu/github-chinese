@@ -57,11 +57,21 @@
         <div class="fold-body">
           <ol class="steps">
             <li>
-              <a class="link" :href="newAppUrl(seenLogin || null)" target="_blank" rel="noopener noreferrer" data-test="groups-app-new">
+              <a
+                class="link"
+                :href="
+                  newAppUrl(seenLogin ? t('groupsAppName', { login: seenLogin }) : t('groupsAppDefaultName'), t('groupsAppDescription'))
+                "
+                target="_blank"
+                rel="noopener noreferrer"
+                data-test="groups-app-new"
+              >
                 {{ t('groupsAppOwnStep1') }}
               </a>
             </li>
-            <li><strong>{{ t('groupsAppOwnStep2') }}</strong></li>
+            <li>
+              <strong>{{ t('groupsAppOwnStep2') }}</strong>
+            </li>
             <li>{{ t('groupsAppOwnStep3') }}</li>
             <li>{{ t('groupsAppOwnStep4') }}</li>
           </ol>
@@ -316,18 +326,16 @@
     color: var(--gcn-attention-fg);
   }
 
-  /* 折叠块：与设置页其他 details（如更新说明）一致的描边、圆角与标题交互 */
+  /* 登录区内的次级说明用分隔线区分，避免重复嵌套卡片边框。 */
   .fold {
-    border: 1px solid var(--gcn-border);
-    border-radius: var(--gcn-radius-lg);
+    border-top: 1px solid var(--gcn-border-muted);
   }
 
   .fold-title {
-    padding: 8px 12px;
+    padding: 12px 0;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    border-radius: var(--gcn-radius-lg);
   }
 
   .fold-title:hover {
@@ -340,14 +348,13 @@
   }
 
   .fold[open] > .fold-title {
-    border-bottom: 1px solid var(--gcn-border-muted);
-    border-radius: var(--gcn-radius-lg) var(--gcn-radius-lg) 0 0;
+    padding-bottom: 8px;
   }
 
   .fold-body {
     display: grid;
     gap: 12px;
-    padding: 12px;
+    padding: 4px 0 0;
   }
 
   .steps {

@@ -274,7 +274,7 @@ export default {
     'Uploading...': '上传中...',
     'Uploading…': '上传中…',
     Releases: '发行版',
-    'is private.': '为专用存储库。',
+    'is private.': '为私有存储库。',
     Sponsorships: '赞助',
     'Table of contents': '目录',
     'Pull Requests': '拉取请求',
@@ -337,10 +337,10 @@ export default {
         `选择另一个分支替代 ${branch} 作为 ${repo ? `${owner}/${repo}` : owner} 的默认分支`
     ],
     [new RegExp(`^Default branch (?:changed|updated) to ${BRANCH}$`), '默认分支已更改为 $1'],
-    // 社交预览（专用存储库、删除确认）
+    // 社交预览（私有存储库、删除确认）
     [
       new RegExp(`^You can upload a social image, but it will not be visible publicly while ${NAME}(?:/${NAME})? is private\\.$`),
-      (_, owner: string, repo: string) => `你可以上传社交图片，但 ${repo ? `${owner}/${repo}` : owner} 为专用存储库，图片不会公开显示。`
+      (_, owner: string, repo: string) => `你可以上传社交图片，但 ${repo ? `${owner}/${repo}` : owner} 为私有存储库，图片不会公开显示。`
     ],
     [new RegExp(`^Are you sure you want to remove ${NAME}/${NAME}[’']s promotional image\\?$`), '确定要删除 $1/$2 的推广图片吗？']
   ],

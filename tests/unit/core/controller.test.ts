@@ -50,6 +50,7 @@ const SETTINGS: Settings = {
   updateInterval: 'daily',
   categories: [],
   categoryOrder: [],
+  sourceOrder: [],
   removedCategories: [],
   customSources: [],
   removedSources: [],

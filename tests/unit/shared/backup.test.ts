@@ -63,6 +63,7 @@ describe('设置备份', () => {
       expect(parseBackup(file({ settings: { replaceCategory: 'ghfast' } }))?.settings).toEqual({
         categories: DEFAULT_SETTINGS.categories,
         categoryOrder: DEFAULT_SETTINGS.categoryOrder,
+        sourceOrder: DEFAULT_SETTINGS.sourceOrder,
         removedCategories: DEFAULT_SETTINGS.removedCategories,
         customSources: DEFAULT_SETTINGS.customSources,
         removedSources: DEFAULT_SETTINGS.removedSources,
@@ -73,6 +74,14 @@ describe('设置备份', () => {
         'ghfast',
         'gh-proxy'
       ])
+    })
+
+    it('加速源排序随加速设置备份导入导出，旧备份使用默认顺序', () => {
+      const data = parseBackup(file({ settings: { sourceOrder: ['gh-proxy-cdn', 'gh-proxy-hk', 'missing'] } }))!
+      expect(data.settings?.sourceOrder).toEqual(['gh-proxy-cdn', 'gh-proxy-hk'])
+      expect(scopeBackup(data, 'accelerate').settings?.sourceOrder).toEqual(data.settings?.sourceOrder)
+      expect(parseBackup(serializeBackup(data, new Date()))?.settings?.sourceOrder).toEqual(data.settings?.sourceOrder)
+      expect(parseBackup(file({ settings: { customSources: [] } }))?.settings?.sourceOrder).toEqual([])
     })
 
     it('排除路径、自定义页面：去掉格式错误、重复的路径', () => {

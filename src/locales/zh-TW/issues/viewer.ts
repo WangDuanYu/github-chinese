@@ -189,7 +189,7 @@ export default {
     'Unpin issue': '取消釘選議題',
     'Could not pin issue': '無法釘選議題',
     'Could not unpin issue': '無法取消釘選議題',
-    // 固定 / 取消固定的说明（公共存储库、专用存储库各一句）与结果提示
+    // 固定 / 取消固定的说明（公共存储库、私有存储库各一句）与结果提示
     'Up to 3 issues can be pinned and they will appear publicly at the top of the issues page':
       '最多可釘選 3 個議題並公開顯示在議題頁面頂端',
     'Up to 3 issues can be pinned and they will appear at the top of the issues page': '最多可釘選 3 個議題並顯示在議題頁面頂端',

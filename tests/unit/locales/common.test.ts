@@ -486,7 +486,7 @@ describe('common 静态词条', () => {
     ['Team', '团队'],
     ['Accessibility', '辅助功能'],
     ['Emoji', '表情符号'],
-    ['Private repository', '专用存储库'],
+    ['Private repository', '私有存储库'],
     ['Public repository', '公共存储库'],
     ['Settings > Developer settings > GitHub Apps', '设置 > 开发人员设置 > GitHub 应用'],
     ['Settings > Developer settings > OAuth Apps', '设置 > 开发人员设置 > OAuth 应用'],

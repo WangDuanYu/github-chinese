@@ -46,7 +46,7 @@ export default {
     'These repositories were deleted, but can’t be restored by you. Contact support if you want to restore them.':
       '这些存储库已被删除，但你无法恢复。如需恢复请联系支持。',
     'This repository will be in a private state when it is restored. To change this state, go to settings once the repo is restored.':
-      '此存储库恢复后将处于专用状态。如需更改，请在存储库恢复后转到设置。',
+      '此存储库恢复后将处于私有状态。如需更改，请在存储库恢复后转到设置。',
     'This repository will be in a public state when it is restored. To change this state, go to settings once the repo is restored.':
       '此存储库恢复后将处于公共状态。如需更改，请在存储库恢复后转到设置。',
     'Any team or collaborator permissions that previously existed for this repository will not be restored. If you require specific team or collaborator permissions, you will need to configure them in settings.':

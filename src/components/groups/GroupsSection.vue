@@ -1,5 +1,5 @@
 <template>
-  <div class="section" data-test="groups-section">
+  <div class="section groups-section" data-test="groups-section">
     <ul class="switches">
       <li>
         <UiSwitch
@@ -31,26 +31,32 @@
     </ul>
 
     <section class="subsection" aria-labelledby="groups-storage-title" data-test="groups-storage">
-      <h2 id="groups-storage-title" class="subsection-title">{{ t('groupsStorage') }}</h2>
-      <div class="row">
-        <UiSelect
-          :model-value="backendDraft"
-          :options="backendOptions"
-          :disabled="!storageReady || busy"
-          aria-labelledby="groups-storage-title"
-          data-test="groups-backend"
-          @update:model-value="backendDraft = $event as GroupsBackendChoice"
-        />
-        <UiButton
-          v-if="switchLabel && backendDraft !== 'config-repo'"
-          size="sm"
-          variant="primary"
-          :disabled="busy"
-          data-test="groups-switch"
-          @click="migrate"
-        >
-          {{ t(switchLabel) }}
-        </UiButton>
+      <div class="storage-heading">
+        <h2 id="groups-storage-title" class="subsection-title">{{ t('groupsStorage') }}</h2>
+        <div class="row storage-controls">
+          <UiSelect
+            :model-value="backendDraft"
+            :options="backendOptions"
+            :disabled="!storageReady || busy"
+            aria-labelledby="groups-storage-title"
+            data-test="groups-backend"
+            @update:model-value="backendDraft = $event as GroupsBackendChoice"
+          />
+          <UiButton
+            v-if="switchLabel && backendDraft !== 'config-repo'"
+            size="sm"
+            variant="primary"
+            :disabled="busy"
+            data-test="groups-switch"
+            @click="migrate"
+          >
+            {{ t(switchLabel) }}
+          </UiButton>
+        </div>
+      </div>
+      <div class="storage-usage">
+        <p class="usage" data-test="groups-usage">{{ usageText }}</p>
+        <p v-if="quotaText" class="usage" data-test="groups-quota">{{ quotaText }}</p>
       </div>
       <!-- 新浏览器恢复：本机没有令牌时最显眼；填用户名或仓库 → 口令解锁 → 切到配置仓库 -->
       <div v-if="restoreVisible" class="restore" data-test="groups-restore">
@@ -123,9 +129,6 @@
         </template>
       </div>
 
-      <p class="usage" data-test="groups-usage">{{ usageText }}</p>
-      <p v-if="quotaText" class="usage" data-test="groups-quota">{{ quotaText }}</p>
-
       <!-- 简洁状态：已在用配置仓库时 -->
       <div v-if="storage.backend === 'config-repo'" class="sync" data-test="groups-sync-status">
         <h3 class="sync-title">
@@ -157,212 +160,231 @@
           <span v-if="setupDone" class="check" :aria-label="t('groupsStepDone')">✓</span>
           {{ setupDone ? t('groupsSetupDone') : t('groupsSetup') }}
         </summary>
-        <!-- 仓库栏留空时的帐户：识别到的登录名，或提示先打开一次 github.com（不是错误） -->
-        <p v-if="repoDraft.trim() === '' && seenLogin" class="hint" data-test="groups-login-seen">
-          {{ t('groupsLoginSeen', { repo: repoPlaceholder }) }}
-        </p>
-        <div v-else-if="repoDraft.trim() === '' && !saved" class="row login-need" data-test="groups-login-need">
-          <span class="hint">{{ t('groupsNeedGithubPage') }}</span>
-          <UiButton size="sm" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-test="groups-open-github">
-            {{ t('groupsOpenGithub') }}
-          </UiButton>
-        </div>
-        <ol class="steps">
-          <li v-for="step in steps" :key="step.key" class="step" :class="{ 'step-done': step.done }" :data-test="`groups-step-${step.key}`">
-            <details :open="!step.done && step.key === currentStep">
-              <summary class="step-title">
-                <span class="step-mark" :aria-label="step.done ? t('groupsStepDone') : undefined">{{ step.done ? '✓' : step.n }}</span>
-                {{ t(step.title) }}
-              </summary>
-              <div class="step-body">
-                <template v-if="step.key === 'repo'">
-                  <p class="hint">{{ t('groupsStepRepoHint') }}</p>
-                  <p class="hint hint-warn" data-test="groups-repo-public">{{ t('groupsRepoPublicNote') }}</p>
-                  <div class="row">
-                    <UiButton
-                      size="sm"
-                      variant="primary"
-                      :href="repoUrl"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-test="groups-new-repo"
-                    >
-                      {{ t('groupsStepRepoButton') }}
-                    </UiButton>
-                  </div>
-                </template>
-
-                <template v-else-if="step.key === 'token'">
-                  <!-- 恢复卡片已显示登录块时不重复渲染 -->
-                  <GroupsAppLogin v-if="!restoreVisible || restoreOpen" />
-                  <h4 class="or-title">{{ t('groupsAppOrToken') }}</h4>
-                  <p class="hint">{{ t('groupsStepTokenHint') }}</p>
-                  <div class="row">
-                    <UiButton
-                      size="sm"
-                      variant="primary"
-                      :href="tokenUrl"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-test="groups-new-token"
-                    >
-                      {{ t('groupsStepTokenButton') }}
-                    </UiButton>
-                  </div>
-                  <GroupsTokenField
-                    :draft="draft"
-                    :saved="saved !== ''"
-                    :invalid="invalid"
-                    :ready="tokenReady"
-                    @input="onInput"
-                    @commit="commit"
-                    @clear="storeToken('')"
-                  />
-                  <template v-if="encUnlockable && draftSettings">
-                    <label class="field">
-                      <span class="field-label">{{ t('groupsTokenUnlock') }}</span>
-                      <span class="hint">{{ t('groupsTokenUnlockHint') }}</span>
-                    </label>
-                    <div class="token">
-                      <UiInput
-                        v-model="unlockPass"
-                        class="token-input"
-                        type="password"
-                        :placeholder="t('groupsPassphrase')"
-                        :aria-label="t('groupsPassphrase')"
-                        :disabled="encBusy"
-                        autocomplete="off"
-                        spellcheck="false"
-                        data-test="groups-token-unlock-input"
-                        @keydown.enter="unlock"
-                      />
-                      <UiButton variant="primary" :disabled="encBusy || unlockPass === ''" data-test="groups-token-unlock" @click="unlock">
-                        {{ encBusy ? t('groupsTokenUnlocking') : t('groupsTokenUnlockButton') }}
-                      </UiButton>
-                    </div>
-                    <p v-if="encError" class="hint hint-danger" role="alert" data-test="groups-token-backup-error">{{ encError }}</p>
-                  </template>
-                </template>
-
-                <template v-else-if="step.key === 'switch'">
-                  <p v-if="!draftSettings" class="hint hint-danger" role="alert" data-test="groups-repo-invalid">
-                    {{ t('groupsRepoInvalid') }}
-                  </p>
-                  <div class="row">
-                    <UiButton size="sm" :disabled="busy || !draftSettings" data-test="groups-repo-test" @click="testConnection">
-                      {{ t('groupsRepoTest') }}
-                    </UiButton>
-                    <UiButton
-                      v-if="switchLabel"
-                      size="sm"
-                      variant="primary"
-                      :disabled="busy || !draftSettings"
-                      data-test="groups-switch"
-                      @click="migrate"
-                    >
-                      {{ t(switchLabel) }}
-                    </UiButton>
-                  </div>
-                  <p v-if="testText" class="hint" :class="{ 'hint-danger': testFailed }" role="status" data-test="groups-repo-test-result">
-                    {{ testText }}
-                  </p>
-                  <div v-if="asking && !restoreOpen" class="ask" role="group" data-test="groups-migrate-ask" @keydown.esc="answer(null)">
-                    <p class="ask-text">{{ askText }}</p>
+        <div class="setup-body">
+          <!-- 仓库栏留空时的帐户：识别到的登录名，或提示先打开一次 github.com（不是错误） -->
+          <p v-if="repoDraft.trim() === '' && seenLogin" class="hint" data-test="groups-login-seen">
+            {{ t('groupsLoginSeen', { repo: repoPlaceholder }) }}
+          </p>
+          <div v-else-if="repoDraft.trim() === '' && !saved" class="row login-need" data-test="groups-login-need">
+            <span class="hint">{{ t('groupsNeedGithubPage') }}</span>
+            <UiButton size="sm" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-test="groups-open-github">
+              {{ t('groupsOpenGithub') }}
+            </UiButton>
+          </div>
+          <ol class="steps">
+            <li
+              v-for="step in steps"
+              :key="step.key"
+              class="step"
+              :class="{ 'step-done': step.done }"
+              :data-test="`groups-step-${step.key}`"
+            >
+              <details :open="!step.done && step.key === currentStep">
+                <summary class="step-title">
+                  <span class="step-mark" :aria-label="step.done ? t('groupsStepDone') : undefined">{{ step.done ? '✓' : step.n }}</span>
+                  {{ t(step.title) }}
+                </summary>
+                <div class="step-body">
+                  <template v-if="step.key === 'repo'">
+                    <p class="hint">{{ t('groupsStepRepoHint') }}</p>
+                    <p class="hint hint-warn" data-test="groups-repo-public">{{ t('groupsRepoPublicNote') }}</p>
                     <div class="row">
-                      <UiButton size="sm" variant="primary" data-test="groups-migrate-merge" @click="answer('merge')">
-                        {{ t('groupsMigrateMerge') }}
-                      </UiButton>
-                      <UiButton size="sm" variant="danger" data-test="groups-migrate-overwrite" @click="answer('overwrite')">
-                        {{ t('groupsMigrateOverwrite') }}
-                      </UiButton>
-                      <UiButton size="sm" data-test="groups-migrate-cancel" @click="answer(null)">{{ t('cancel') }}</UiButton>
-                    </div>
-                    <p class="hint">{{ t('groupsMigrateExplain') }}</p>
-                  </div>
-                </template>
-
-                <p v-else-if="appSignedIn && !saved" class="hint" data-test="groups-token-backup-app">{{ t('groupsAppNoBackup') }}</p>
-                <div v-else-if="draftSettings" class="backup" data-test="groups-token-backup">
-                  <p class="hint">{{ t('groupsTokenBackupHint', { path: encPath }) }}</p>
-                  <p class="hint hint-warn" data-test="groups-token-backup-warn">
-                    {{ t('groupsTokenBackupWarn', { min: PASSPHRASE_MIN_LENGTH, minComplex: PASSPHRASE_MIN_LENGTH_COMPLEX }) }}
-                  </p>
-                  <p
-                    class="hint"
-                    :class="{ 'hint-danger': enc.phase === 'error' || enc.invalid }"
-                    role="status"
-                    data-test="groups-token-backup-status"
-                  >
-                    {{ encStatusText }}
-                  </p>
-                  <p v-if="encOutdated" class="hint hint-warn" data-test="groups-token-backup-outdated">
-                    {{ t('groupsTokenBackupOutdated') }}
-                  </p>
-                  <div v-if="encForm" class="pass-fields" data-test="groups-token-backup-form">
-                    <label class="field">
-                      <span class="field-label">{{ t('groupsPassphrase') }}</span>
-                      <UiInput
-                        v-model="pass1"
-                        type="password"
-                        :disabled="encBusy"
-                        autocomplete="off"
-                        spellcheck="false"
-                        data-test="groups-token-pass1"
-                        @update:model-value="encError = ''"
-                      />
-                    </label>
-                    <label class="field">
-                      <span class="field-label">{{ t('groupsPassphraseAgain') }}</span>
-                      <UiInput
-                        v-model="pass2"
-                        type="password"
-                        :disabled="encBusy"
-                        autocomplete="off"
-                        spellcheck="false"
-                        data-test="groups-token-pass2"
-                        @update:model-value="encError = ''"
-                        @keydown.enter="saveEncrypted"
-                      />
-                    </label>
-                  </div>
-                  <p v-if="encError && !encUnlockable" class="hint hint-danger" role="alert" data-test="groups-token-backup-error">
-                    {{ encError }}
-                  </p>
-                  <p v-if="encBusy && encForm" class="hint" data-test="groups-token-backup-saving">{{ t('groupsTokenBackupSaving') }}</p>
-                  <p v-if="!saved && !encUnlockable" class="hint" data-test="groups-token-backup-need-token">
-                    {{ t('groupsTokenBackupNeedToken') }}
-                  </p>
-                  <p
-                    v-else-if="saved && enc.phase === 'ready' && enc.info && !enc.info.canWrite"
-                    class="hint hint-danger"
-                    data-test="groups-token-backup-nowrite"
-                  >
-                    {{ t('groupsTokenBackupNoWrite') }}
-                  </p>
-                  <div class="row">
-                    <template v-if="encForm">
                       <UiButton
                         size="sm"
                         variant="primary"
-                        :disabled="encBusy"
-                        data-test="groups-token-backup-confirm"
-                        @click="saveEncrypted"
+                        :href="repoUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-test="groups-new-repo"
                       >
-                        {{ t('groupsTokenBackupConfirmSave') }}
+                        {{ t('groupsStepRepoButton') }}
                       </UiButton>
-                      <UiButton size="sm" :disabled="encBusy" data-test="groups-token-backup-cancel" @click="closeEncForm">
-                        {{ t('cancel') }}
+                    </div>
+                  </template>
+
+                  <template v-else-if="step.key === 'token'">
+                    <!-- 恢复卡片已显示登录块时不重复渲染 -->
+                    <GroupsAppLogin v-if="!restoreVisible || restoreOpen" />
+                    <h4 class="or-title">{{ t('groupsAppOrToken') }}</h4>
+                    <p class="hint">{{ t('groupsStepTokenHint') }}</p>
+                    <div class="row">
+                      <UiButton
+                        size="sm"
+                        variant="primary"
+                        :href="tokenUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-test="groups-new-token"
+                      >
+                        {{ t('groupsStepTokenButton') }}
                       </UiButton>
+                    </div>
+                    <GroupsTokenField
+                      :draft="draft"
+                      :saved="saved !== ''"
+                      :invalid="invalid"
+                      :ready="tokenReady"
+                      @input="onInput"
+                      @commit="commit"
+                      @clear="storeToken('')"
+                    />
+                    <template v-if="encUnlockable && draftSettings">
+                      <label class="field">
+                        <span class="field-label">{{ t('groupsTokenUnlock') }}</span>
+                        <span class="hint">{{ t('groupsTokenUnlockHint') }}</span>
+                      </label>
+                      <div class="token">
+                        <UiInput
+                          v-model="unlockPass"
+                          class="token-input"
+                          type="password"
+                          :placeholder="t('groupsPassphrase')"
+                          :aria-label="t('groupsPassphrase')"
+                          :disabled="encBusy"
+                          autocomplete="off"
+                          spellcheck="false"
+                          data-test="groups-token-unlock-input"
+                          @keydown.enter="unlock"
+                        />
+                        <UiButton
+                          variant="primary"
+                          :disabled="encBusy || unlockPass === ''"
+                          data-test="groups-token-unlock"
+                          @click="unlock"
+                        >
+                          {{ encBusy ? t('groupsTokenUnlocking') : t('groupsTokenUnlockButton') }}
+                        </UiButton>
+                      </div>
+                      <p v-if="encError" class="hint hint-danger" role="alert" data-test="groups-token-backup-error">{{ encError }}</p>
                     </template>
-                    <UiButton v-else size="sm" :disabled="!encCanSave" data-test="groups-token-backup-save" @click="openEncForm">
-                      {{ t('groupsTokenBackupSave') }}
-                    </UiButton>
+                  </template>
+
+                  <template v-else-if="step.key === 'switch'">
+                    <p v-if="!draftSettings" class="hint hint-danger" role="alert" data-test="groups-repo-invalid">
+                      {{ t('groupsRepoInvalid') }}
+                    </p>
+                    <div class="row">
+                      <UiButton size="sm" :disabled="busy || !draftSettings" data-test="groups-repo-test" @click="testConnection">
+                        {{ t('groupsRepoTest') }}
+                      </UiButton>
+                      <UiButton
+                        v-if="switchLabel"
+                        size="sm"
+                        variant="primary"
+                        :disabled="busy || !draftSettings"
+                        data-test="groups-switch"
+                        @click="migrate"
+                      >
+                        {{ t(switchLabel) }}
+                      </UiButton>
+                    </div>
+                    <p
+                      v-if="testText"
+                      class="hint"
+                      :class="{ 'hint-danger': testFailed }"
+                      role="status"
+                      data-test="groups-repo-test-result"
+                    >
+                      {{ testText }}
+                    </p>
+                    <div v-if="asking && !restoreOpen" class="ask" role="group" data-test="groups-migrate-ask" @keydown.esc="answer(null)">
+                      <p class="ask-text">{{ askText }}</p>
+                      <div class="row">
+                        <UiButton size="sm" variant="primary" data-test="groups-migrate-merge" @click="answer('merge')">
+                          {{ t('groupsMigrateMerge') }}
+                        </UiButton>
+                        <UiButton size="sm" variant="danger" data-test="groups-migrate-overwrite" @click="answer('overwrite')">
+                          {{ t('groupsMigrateOverwrite') }}
+                        </UiButton>
+                        <UiButton size="sm" data-test="groups-migrate-cancel" @click="answer(null)">{{ t('cancel') }}</UiButton>
+                      </div>
+                      <p class="hint">{{ t('groupsMigrateExplain') }}</p>
+                    </div>
+                  </template>
+
+                  <p v-else-if="appSignedIn && !saved" class="hint" data-test="groups-token-backup-app">{{ t('groupsAppNoBackup') }}</p>
+                  <div v-else-if="draftSettings" class="backup" data-test="groups-token-backup">
+                    <p class="hint">{{ t('groupsTokenBackupHint', { path: encPath }) }}</p>
+                    <p class="hint hint-warn" data-test="groups-token-backup-warn">
+                      {{ t('groupsTokenBackupWarn', { min: PASSPHRASE_MIN_LENGTH, minComplex: PASSPHRASE_MIN_LENGTH_COMPLEX }) }}
+                    </p>
+                    <p
+                      class="hint"
+                      :class="{ 'hint-danger': enc.phase === 'error' || enc.invalid }"
+                      role="status"
+                      data-test="groups-token-backup-status"
+                    >
+                      {{ encStatusText }}
+                    </p>
+                    <p v-if="encOutdated" class="hint hint-warn" data-test="groups-token-backup-outdated">
+                      {{ t('groupsTokenBackupOutdated') }}
+                    </p>
+                    <div v-if="encForm" class="pass-fields" data-test="groups-token-backup-form">
+                      <label class="field">
+                        <span class="field-label">{{ t('groupsPassphrase') }}</span>
+                        <UiInput
+                          v-model="pass1"
+                          type="password"
+                          :disabled="encBusy"
+                          autocomplete="off"
+                          spellcheck="false"
+                          data-test="groups-token-pass1"
+                          @update:model-value="encError = ''"
+                        />
+                      </label>
+                      <label class="field">
+                        <span class="field-label">{{ t('groupsPassphraseAgain') }}</span>
+                        <UiInput
+                          v-model="pass2"
+                          type="password"
+                          :disabled="encBusy"
+                          autocomplete="off"
+                          spellcheck="false"
+                          data-test="groups-token-pass2"
+                          @update:model-value="encError = ''"
+                          @keydown.enter="saveEncrypted"
+                        />
+                      </label>
+                    </div>
+                    <p v-if="encError && !encUnlockable" class="hint hint-danger" role="alert" data-test="groups-token-backup-error">
+                      {{ encError }}
+                    </p>
+                    <p v-if="encBusy && encForm" class="hint" data-test="groups-token-backup-saving">{{ t('groupsTokenBackupSaving') }}</p>
+                    <p v-if="!saved && !encUnlockable" class="hint" data-test="groups-token-backup-need-token">
+                      {{ t('groupsTokenBackupNeedToken') }}
+                    </p>
+                    <p
+                      v-else-if="saved && enc.phase === 'ready' && enc.info && !enc.info.canWrite"
+                      class="hint hint-danger"
+                      data-test="groups-token-backup-nowrite"
+                    >
+                      {{ t('groupsTokenBackupNoWrite') }}
+                    </p>
+                    <div class="row">
+                      <template v-if="encForm">
+                        <UiButton
+                          size="sm"
+                          variant="primary"
+                          :disabled="encBusy"
+                          data-test="groups-token-backup-confirm"
+                          @click="saveEncrypted"
+                        >
+                          {{ t('groupsTokenBackupConfirmSave') }}
+                        </UiButton>
+                        <UiButton size="sm" :disabled="encBusy" data-test="groups-token-backup-cancel" @click="closeEncForm">
+                          {{ t('cancel') }}
+                        </UiButton>
+                      </template>
+                      <UiButton v-else size="sm" :disabled="!encCanSave" data-test="groups-token-backup-save" @click="openEncForm">
+                        {{ t('groupsTokenBackupSave') }}
+                      </UiButton>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </details>
-          </li>
-        </ol>
+              </details>
+            </li>
+          </ol>
+        </div>
       </details>
     </section>
 
@@ -434,7 +456,7 @@
           </p>
         </template>
 
-        <div class="row">
+        <div class="row data-actions">
           <TransferTools
             :import-label="t('groupsImport')"
             :export-label="t('groupsExport')"
@@ -1449,18 +1471,43 @@
 </script>
 
 <style scoped>
-  /* 组内小节：与设置页其他分区一致，标题用 16px 常规字重、下方一条分隔线 */
+  .groups-section {
+    gap: 24px;
+    min-width: 0;
+  }
+
   .subsection {
     display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .storage-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gcn-border);
+  }
+
+  .storage-controls {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .storage-usage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
   }
 
   .subsection-title {
     margin: 0;
-    padding-bottom: 8px;
     font-size: 16px;
-    font-weight: 400;
-    border-bottom: 1px solid var(--gcn-border);
+    font-weight: 600;
   }
 
   .or-title {
@@ -1472,11 +1519,13 @@
 
   .token {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .token-input {
-    flex: 1 1 auto;
+    flex: 1 1 180px;
+    min-width: 0;
   }
 
   .token-status,
@@ -1503,13 +1552,13 @@
 
   .pass-fields {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
     gap: 12px;
   }
 
   .repo-fields {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
   }
 
@@ -1525,6 +1574,8 @@
     margin: 0;
     font-size: 12px;
     color: var(--gcn-fg-muted);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
   }
 
   .hint-warn {
@@ -1538,13 +1589,17 @@
   /* 状态块、恢复区、询问区：同插件其他卡片的描边与圆角 */
   .ask,
   .sync,
-  .restore,
-  .setup {
+  .restore {
     display: grid;
     gap: 12px;
     padding: 16px;
     border: 1px solid var(--gcn-border);
     border-radius: var(--gcn-radius-lg);
+  }
+
+  .ask {
+    background: var(--gcn-bg-muted);
+    border: 0;
   }
 
   .ask-text {
@@ -1559,14 +1614,14 @@
     margin: 0;
     font-size: 14px;
     font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
+  .setup,
   .advanced {
-    display: grid;
-    gap: 12px;
-    padding: 0;
     border: 1px solid var(--gcn-border);
     border-radius: var(--gcn-radius-lg);
+    min-width: 0;
   }
 
   .setup-title,
@@ -1578,7 +1633,8 @@
   /* 折叠标题：与更新说明等 details 一致的悬停反馈与焦点框 */
   .setup-title,
   .advanced-title {
-    padding: 8px 12px;
+    padding: 14px 16px;
+    line-height: 1.5;
     border-radius: var(--gcn-radius-lg);
   }
 
@@ -1604,20 +1660,21 @@
     font-weight: 600;
   }
 
-  /* 高级标题与「存储位置」等小节标题同为 16px 常规字重 */
   .advanced-title {
-    font-size: 16px;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 600;
   }
 
-  /* 高级折叠块的内容与标题对齐：沿用卡片内边距 */
+  .setup-body,
   .advanced-body {
-    padding: 12px;
+    display: grid;
+    gap: 16px;
+    padding: 16px;
   }
 
   .steps {
     display: grid;
-    gap: 12px;
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1629,6 +1686,34 @@
     align-items: center;
     font-size: 13px;
     list-style: none;
+    padding: 12px 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .step + .step {
+    border-top: 1px solid var(--gcn-border-muted);
+  }
+
+  .step-title::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin: 0 4px 0 auto;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(-45deg);
+    flex: none;
+  }
+
+  details[open] > .step-title::after {
+    transform: rotate(45deg);
+  }
+
+  .step-title:focus-visible {
+    outline: 2px solid var(--gcn-focus);
+    outline-offset: 2px;
+    border-radius: var(--gcn-radius);
   }
 
   .step-title::-webkit-details-marker {
@@ -1640,6 +1725,7 @@
     place-items: center;
     width: 22px;
     height: 22px;
+    flex: none;
     border: 1px solid var(--gcn-border);
     border-radius: 50%;
     font-size: 12px;
@@ -1658,18 +1744,19 @@
   }
 
   .step-body,
-  .backup,
-  .advanced-body {
+  .backup {
     display: grid;
     gap: 12px;
   }
 
   .step-body {
-    padding: 4px 0 0 30px;
+    padding: 0 0 16px 30px;
   }
 
-  .advanced-body {
-    padding-top: 0;
+  .data-actions {
+    justify-content: space-between;
+    border-top: 1px solid var(--gcn-border-muted);
+    padding-top: 16px;
   }
 
   .mono {
@@ -1682,6 +1769,9 @@
     gap: 6px;
     margin: 0;
     padding-left: 24px;
+    color: var(--gcn-fg-muted);
+    font-size: 12px;
+    line-height: 1.65;
   }
 
   .link {
@@ -1696,8 +1786,22 @@
 
   /* 窄屏：仓库的三个字段改为单列，避免挤压 */
   @media (max-width: 560px) {
+    .storage-heading {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .storage-controls > :first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
     .repo-fields {
       grid-template-columns: 1fr;
+    }
+
+    .step-body {
+      padding-left: 0;
     }
   }
 </style>

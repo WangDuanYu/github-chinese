@@ -40,7 +40,7 @@ export default {
 
     // 代码管理
     'Public repositories': '公共存储库',
-    'Private repositories': '专用存储库',
+    'Private repositories': '私有存储库',
 
     // 代码工作流
     'GitHub Actions': 'GitHub 操作',
@@ -57,7 +57,7 @@ export default {
 
     // 协作
     'Collaborators for public repositories': '公共存储库的协作者',
-    'Collaborators for private repositories': '专用存储库的协作者',
+    'Collaborators for private repositories': '私有存储库的协作者',
     // Issues、Projects 等行名由 common 翻译
     Milestones: '里程碑',
     'Organization and team management': '组织和团队管理',

@@ -51,7 +51,7 @@ function forkBlocker(reason: string, repo: string): string {
 /** 存储库类型说明：Public archive repository · Forked from */
 const VISIBILITY: Readonly<Record<string, string>> = {
   Public: '公共',
-  Private: '专用',
+  Private: '私有',
   Internal: '内部'
 }
 
@@ -153,18 +153,18 @@ export default {
     'Navigate back to': '返回到',
     // 标题区：可见性标签（Public / Private / Internal 由通用词典收录，Public archive、Private archive 由 profile 收录）
     'Public template': '公共模板',
-    'Private template': '专用模板',
+    'Private template': '私有模板',
     'Internal template': '内部模板',
     'Internal archive': '内部存档',
     'Public mirror': '公共镜像',
-    'Private mirror': '专用镜像',
+    'Private mirror': '私有镜像',
     'Internal mirror': '内部镜像',
     // 标题区：来源（后接存储库链接）
     'forked from': '复刻自',
     'mirrored from': '镜像自',
     'generated from': '生成自',
     'Parent repository:': '父存储库：',
-    // 安全公告临时复刻：此存储库是 <公告链接> 安全公告的临时专用复刻
+    // 安全公告临时复刻：此存储库是 <公告链接> 安全公告的临时私有复刻
     'This repository is a temporary private fork for the': '此存储库是',
     // 演示存储库提示
     'Demo notification': '演示通知',
@@ -263,7 +263,7 @@ export default {
   scoped: {
     // Watch、Fork、Star、Pin 等按钮文字与 More、Lists、Name、Description、Create 等通用词由 common-ui 收录
     // 安全公告临时复刻（句尾片段）
-    'security advisory.': '安全公告的临时专用复刻。',
+    'security advisory.': '安全公告的临时私有复刻。',
     // 关注按钮与菜单
     Participating: '参与',
     Ignore: '忽略',

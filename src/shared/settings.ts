@@ -152,6 +152,7 @@ export const DEFAULT_SETTINGS: Settings = {
   updateInterval: DEFAULT_UPDATE_INTERVAL,
   categories: [],
   categoryOrder: [],
+  sourceOrder: [],
   removedCategories: [],
   customSources: [],
   removedSources: [],

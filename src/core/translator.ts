@@ -35,14 +35,17 @@ import {
   EDITOR_PLACEHOLDER_TEXT,
   EXIT_ATTRIBUTES,
   EXIT_SELECTORS,
+  FILTER_SUGGESTION_NAME,
   FORM_BLANK_TEXTS,
   FORM_BODY_SELECTOR,
   IGNORE_SELECTORS,
   IGNORE_TAGS,
   ISSUE_TYPE_NAME_SELECTORS,
+  ISSUE_TYPE_SUGGESTION_NAME_SELECTOR,
   KEEP_ORIGINAL_ATTRIBUTES,
   LABEL_DESCRIPTION_SELECTORS,
   LABEL_SELECTORS,
+  LABEL_SUGGESTION_NAME_SELECTOR,
   LABEL_SUMMARY_SELECTORS,
   LIST_NAME_SELECTORS,
   MIRROR_ATTRIBUTES,
@@ -296,8 +299,49 @@ const MARKDOWN_ALERT_TITLES: Readonly<Record<string, string>> = {
   caution: 'Caution'
 }
 const EXIT_SELECTOR = EXIT_SELECTORS.join(', ')
-const LABEL_SELECTOR = LABEL_SELECTORS.join(', ')
+// 筛选建议由页面词典启用忽略规则；加入名称区域索引以复用文本变化、节点替换和还原流程。
+const LABEL_REGIONS = [...LABEL_SELECTORS, LABEL_SUGGESTION_NAME_SELECTOR, ISSUE_TYPE_SUGGESTION_NAME_SELECTOR]
+const LABEL_SELECTOR = LABEL_REGIONS.join(', ')
 const SAVED_REPLY_SELECTOR = 'li[role="option"][class*="SavedReplies__"]'
+/** /notifications 查询框内由 GitHub 提供的固定筛选值；动态作者、组织和存储库名不在其中。 */
+const NOTIFICATION_FILTER_VALUES: ReadonlySet<string> = new Set([
+  'repo:',
+  'is:',
+  'reason:',
+  'author:',
+  'org:',
+  'read',
+  'unread',
+  'done',
+  'check-suite',
+  'commit',
+  'gist',
+  'release',
+  'repository-invitation',
+  'repository-vulnerability-alert',
+  'repository-advisory',
+  'discussion',
+  'issue-or-pull-request',
+  'Reasons',
+  'assign',
+  'author',
+  'comment',
+  'invitation',
+  'manual',
+  'mention',
+  'review-requested',
+  'security-advisory-credit',
+  'security-alert',
+  'state-change',
+  'subscribed',
+  'team-mention',
+  'ci-activity',
+  'approval-requested',
+  'member-feature-requested',
+  'agent-session-finished',
+  'automation-proposal',
+  'Authors'
+])
 /** 标签区域里逐层包装的层数上限（标签页的标签链接里，文字套在三层元素里） */
 const MAX_LABEL_DEPTH = 6
 const TRANSLATABLE: ReadonlySet<string> = new Set(TRANSLATABLE_ATTRIBUTES)
@@ -604,7 +648,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 当前页面范围内有无行内句规则 */
   let inlineEnabled = false
   /** 标签区域的索引（选择器固定）：忽略区域根按特征预判是否标签区域 */
-  const labelIndex = compileIgnoreIndex(LABEL_SELECTORS, doc.createElement('div'))
+  const labelIndex = compileIgnoreIndex(LABEL_REGIONS, doc.createElement('div'))
   /** 标签说明区域的索引：文字所在的最内层标签区域是否说明区域（见 labelPartOf） */
   const descriptionIndex = compileIgnoreIndex(LABEL_DESCRIPTION_SELECTORS, doc.createElement('div'))
   /** 创建弹窗中的多标签摘要；与普通名称分开，避免拆分自定义单标签。 */
@@ -612,7 +656,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 星标列表名称区域的索引：文字所在的最内层区域是否列表名（见 labelPartOf） */
   const listIndex = compileIgnoreIndex(LIST_NAME_SELECTORS, doc.createElement('div'))
   /** 议题类型名称区域的索引：文字所在的最内层区域是否类型名（见 labelPartOf） */
-  const typeIndex = compileIgnoreIndex(ISSUE_TYPE_NAME_SELECTORS, doc.createElement('div'))
+  const typeIndex = compileIgnoreIndex([...ISSUE_TYPE_NAME_SELECTORS, ISSUE_TYPE_SUGGESTION_NAME_SELECTOR], doc.createElement('div'))
   /** 匹配器有无名称表、说明表、标签正则、预置列表名表或默认类型名称表：都没有时不判断标签区域 */
   let labelsEnabled = false
   let skipSelector = SKIP_TAG_SELECTOR
@@ -763,7 +807,11 @@ export function createTranslator(options: TranslatorOptions): Translator {
   /** 放行的跳过标签：自身未命中忽略规则时不算跳过区域，继续向上找 */
   function isReleasedSkipTag(element: Element): boolean {
     const fixedUi =
-      isFixedUiCodeLabel(element) || isFixedActionsLabel(element) || isHostedRunnerHeading(element) || isNativeMarkdownUi(element)
+      isFixedUiCodeLabel(element) ||
+      isFixedActionsLabel(element) ||
+      isFixedNotificationFilterLabel(element) ||
+      isHostedRunnerHeading(element) ||
+      isNativeMarkdownUi(element)
     return ((SKIP_TAGS.has(element.localName) && isReleasedTag(element)) || fixedUi) && (!elementMatches(ignore, element) || fixedUi)
   }
 
@@ -956,6 +1004,18 @@ export function createTranslator(options: TranslatorOptions): Translator {
     const option = element.closest('li[role="option"]')
     if (!option) return false
     return records.attributeSource(option, 'aria-label', option.getAttribute('aria-label')) === source + ', Branch'
+  }
+
+  /** 通知查询框只放行明确收录的固定筛选选项，任意作者、组织和存储库取值仍受保护。 */
+  function isFixedNotificationFilterLabel(element: Element): boolean {
+    if (
+      !pages.includes('notifications') ||
+      !/^\/notifications\/?$/.test(host.location.pathname) ||
+      !safeMatches(element, 'query-builder .QueryBuilder-ListWrap [data-type="filter-item"] .ActionListItem-label')
+    )
+      return false
+    const option = element.closest('li[data-type="filter-item"]')
+    return option !== null && NOTIFICATION_FILTER_VALUES.has(normalizeText(sourceTextOf(element)))
   }
 
   /** 运行器列表的两种托管类别是固定界面标题；自托管运行器名称仍受列表标题保护。 */
@@ -1547,10 +1607,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
     }
     // 审核日志摘要的语境 span 优先使用语境词条（例如 selected repositories），
     // 避免组织设置通用词条把计数用的「个所选存储库」套到单个取值上。
-    if (
-      parent?.matches('.audit-log-details-cont > .actor-and-action + div > .context') &&
-      matcher.hasContextual(pages)
-    ) {
+    if (parent?.matches('.audit-log-details-cont > .actor-and-action + div > .context') && matcher.hasContextual(pages)) {
       for (const [selector, hit] of matcher.contextual(source, pages)) {
         if (parent.closest(selector) !== null) {
           contextualNodes.add(node)
@@ -3364,7 +3421,14 @@ export function createTranslator(options: TranslatorOptions): Translator {
     }
     const nativeMarkdownUi = ignored && isNativeMarkdownUi(element)
     if (nativeMarkdownUi) nativeMarkdownBlocks.add(element)
-    if (ignored && !isFixedUiCodeLabel(element) && !isFixedActionsLabel(element) && !isHostedRunnerHeading(element) && !nativeMarkdownUi) {
+    if (
+      ignored &&
+      !isFixedUiCodeLabel(element) &&
+      !isFixedActionsLabel(element) &&
+      !isFixedNotificationFilterLabel(element) &&
+      !isHostedRunnerHeading(element) &&
+      !nativeMarkdownUi
+    ) {
       if (mode === 'retranslate') restoreSubtree(element)
       applyRootRules(element)
       const placeholder = placeholderNode(element)
@@ -4209,6 +4273,41 @@ export function createTranslator(options: TranslatorOptions): Translator {
     return true
   }
 
+  /** 搜索高亮可把一个名称拆成多个节点；整段查名称表，避免把自定义名称的一部分译出。 */
+  function translateFilterSuggestion(root: Element): boolean {
+    if (!safeMatches(root, LABEL_SUGGESTION_NAME_SELECTOR + ', ' + ISSUE_TYPE_SUGGESTION_NAME_SELECTOR)) return false
+    for (const child of root.querySelectorAll('*')) {
+      if (!['span', 'mark', 'b', 'strong', 'em'].includes(child.localName) || !isLabelWrapper(child)) {
+        restoreSubtree(root)
+        return true
+      }
+    }
+    const nodes: Text[] = []
+    const walker = doc.createTreeWalker(root, SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node as Text)
+    const sources = nodes.map(sourceOf)
+    if (sources.includes(CONTESTED)) return true
+    const originals = sources as string[]
+    const source = originals.join('')
+    const part = elementMatches(typeIndex, root) ? 'type' : 'name'
+    // Type 限定符也包含条目种类；它们只在筛选建议中放行，不加入组织默认类型名称表。
+    const translated =
+      part === 'type' && ['Issue', 'Pull Request'].includes(normalizeText(source))
+        ? translate(source)
+        : matcher.translateLabel(source, part)
+    nodes.forEach((node, index) => {
+      if (translated === undefined) restoreSource(node, originals[index]!)
+      else if (index === 0) writeTranslation(node, originals[index]!, translated, { hoverSource: source, host: root })
+      else {
+        contextualNodes.delete(node)
+        bilingual.forget(node)
+        translatedValues.set(node, '')
+        records.writeText(node, originals[index]!, '')
+      }
+    })
+    return true
+  }
+
   /**
    * 标签区域根（最外层的忽略区域根，命中标签区域）：根自身是退出标记时不处理。根里只有一段文字（见 labelTextOf）时按根处理，
    * 否则按根里的各个标签区域处理（贡献页的 span.IssueLabel 里是标签链接与说明两段）；根里写过标签译文、现在不是
@@ -4216,6 +4315,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
    */
   function translateLabelRoot(root: Element): void {
     if (safeMatches(root, EXIT_SELECTOR)) return
+    if (translateFilterSuggestion(root)) return
     // 摘要与已选类型的原生悬浮提示和正文共用名称表，不查普通词条。
     const part = elementMatches(summaryIndex, root) ? summaryPartOf(root) : elementMatches(typeIndex, root) ? 'type' : undefined
     const current = part ? root.getAttribute('title') : null
@@ -4316,7 +4416,9 @@ export function createTranslator(options: TranslatorOptions): Translator {
         ? translate(source)
         : matcher.translateLabel(source, part)
     if (translated === undefined) restoreSource(node, source)
-    else writeTranslation(node, source, translated)
+    else {
+      writeTranslation(node, source, translated)
+    }
   }
 
   /**
@@ -4572,10 +4674,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
         const keySource = sourceOf(key),
           valueSource = sourceOf(value)
         return (
-          keySource !== CONTESTED &&
-          valueSource !== CONTESTED &&
-          keySource.trim() === 'action' &&
-          /^issue_type\./.test(valueSource.trim())
+          keySource !== CONTESTED && valueSource !== CONTESTED && keySource.trim() === 'action' && /^issue_type\./.test(valueSource.trim())
         )
       })
       for (const row of table.querySelectorAll('tr')) {
@@ -4669,7 +4768,8 @@ export function createTranslator(options: TranslatorOptions): Translator {
           normalized === 'disabled'
         const securityConfigurationTimestamp =
           /^security_configuration_(?:created_at|updated_at)$/.test(key) && /^Created on [A-Z][a-z]+ \d{1,2}, \d{4}$/.test(normalized)
-        if (!nilPlaceholder && enumeration === undefined && !universalEnum && key !== 'machine_type' && !securityConfigurationTimestamp) continue
+        if (!nilPlaceholder && enumeration === undefined && !universalEnum && key !== 'machine_type' && !securityConfigurationTimestamp)
+          continue
         let translated: string | undefined
         if (universalEnum || enumeration?.has(normalized)) {
           translated = auditDetailsTranslation(source, value)
@@ -4854,6 +4954,13 @@ export function createTranslator(options: TranslatorOptions): Translator {
   function processAttributeChanges(changed: ReadonlyMap<Element, ReadonlySet<string>>, roots: ReadonlySet<Element>): void {
     for (const [element, names] of changed) {
       if (!element.isConnected) continue
+      // 搜索复用同一行时先撤销旧名称译文，再按新的建议种类判断，避免作者等动态名称残留译文。
+      if ((pages.includes('issues') || pages.includes('pulls')) && names.has('aria-label') && safeMatches(element, 'li[role="option"]')) {
+        for (const label of element.querySelectorAll(FILTER_SUGGESTION_NAME)) {
+          restoreSubtree(label)
+          if (!insideSkipped(element)) walkTree(label, 'translate')
+        }
+      }
       // 讨论搜索复用建议节点时，标签与作者可同名；类型改变后先还原旧标签，再按新结构判断。
       if (
         pages.includes('discussions') &&

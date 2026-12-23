@@ -101,15 +101,15 @@ export default {
     'Created their first repository': '创建了第一个存储库',
     'First repository': '第一个存储库',
     'Opened their first pull request on GitHub in': '在 GitHub 上首次创建拉取请求于',
-    'Opened their first pull request on GitHub in a private repository': '在 GitHub 上首次创建拉取请求于一个专用存储库',
+    'Opened their first pull request on GitHub in a private repository': '在 GitHub 上首次创建拉取请求于一个私有存储库',
     'First pull request': '第一个拉取请求',
     'Opened their first issue on GitHub in': '在 GitHub 上首次打开议题于',
-    'Opened their first issue on GitHub in a private repository': '在 GitHub 上首次打开议题于一个专用存储库',
-    'a private repository': '一个专用存储库',
+    'Opened their first issue on GitHub in a private repository': '在 GitHub 上首次打开议题于一个私有存储库',
+    'a private repository': '一个私有存储库',
     'First issue': '第一个议题',
     'Joined GitHub': '加入 GitHub',
     'This repository is public': '此存储库为公共存储库',
-    'This repository is private': '此存储库为专用存储库'
+    'This repository is private': '此存储库为私有存储库'
   },
   scoped: {
     ...CALENDAR_LABELS,
@@ -163,7 +163,7 @@ export default {
     ],
     [new RegExp(`^Answered ${NUM} discussions? in ${NUM} ${REPOS}$`), '在 $2 个存储库中回答了 $1 个讨论'],
     [new RegExp(`^${NUM} ${REPOS} not shown$`), '另有 $1 个存储库未显示'],
-    [new RegExp(`^${NUM} contributions? in private repositories$`), '专用存储库中的 $1 次贡献'],
+    [new RegExp(`^${NUM} contributions? in private repositories$`), '私有存储库中的 $1 次贡献'],
 
     // 时间线条目
     [new RegExp(`^that received ${NUM} comments?$`), '收到 $1 条评论'],
@@ -179,7 +179,7 @@ export default {
       new RegExp(`^(\\d{1,3})% of commits in (${MONTH_FULL_SOURCE}) were made to ([\\w.-]+/[\\w.-]+)$`),
       (_, percent, month, repo) => joinCjk(monthName(month), `的提交中有 ${percent}% 提交到 ${repo}`)
     ],
-    // 专用存储库中的贡献
+    // 私有存储库中的贡献
     [/^Only people who can see (\S+) can see this contribution$/, '只有能查看 $1 的人才能看到此贡献'],
     // 无活动：<用户> has no activity yet for this period. / had no activity in <组织> during this period.
     [/^(\S+) has no activity yet for this period\.$/, '$1 在此期间暂无活动。'],

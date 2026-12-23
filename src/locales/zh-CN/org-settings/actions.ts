@@ -75,13 +75,13 @@ export default {
       '允许在自托管运行器上进行实时调试。存储库须单独选择启用。',
     'Allow live debugging on self-hosted runners': '允许在自托管运行器上进行实时调试',
     'Do not allow live debugging on self-hosted runners': '不允许在自托管运行器上进行实时调试',
-    // 保留期、复刻拉取请求工作流（专用和内部存储库）
+    // 保留期、复刻拉取请求工作流（私有和内部存储库）
     'Choose the default repository settings for checks, workflow runs, statuses, artifacts, and logs.':
       '选择检查、工作流运行、状态、产物和日志的默认存储库设置。',
     'Duration must be 400 or less': '时长不能超过 400',
-    'Fork pull request workflows in private and internal repositories': '专用和内部存储库中的复刻拉取请求工作流',
+    'Fork pull request workflows in private and internal repositories': '私有和内部存储库中的复刻拉取请求工作流',
     'These settings apply to private and internal repositories. Repository administrators will only be able to change the settings that are enabled here.':
-      '这些设置适用于专用和内部存储库。存储库管理员只能更改此处已启用的设置。',
+      '这些设置适用于私有和内部存储库。存储库管理员只能更改此处已启用的设置。',
     'Save fork pull request workflows settings': '保存复刻拉取请求工作流设置',
     // OIDC：主题声明模板、自定义属性声明
     'Subject claim template': '主题声明模板',
@@ -114,9 +114,9 @@ export default {
 
     // 常规：保留、复刻拉取请求
     'Choose the default repository settings for artifacts and logs.': '选择产物和日志的默认存储库设置。',
-    'Fork pull request workflows in private repositories': '专用存储库中的复刻拉取请求工作流',
+    'Fork pull request workflows in private repositories': '私有存储库中的复刻拉取请求工作流',
     'These settings apply to private repositories. Repository administrators will only be able to change the settings that are enabled here.':
-      '这些设置适用于专用存储库。存储库管理员只能更改此处已启用的设置。',
+      '这些设置适用于私有存储库。存储库管理员只能更改此处已启用的设置。',
     'Send secrets and variables to workflows from fork pull requests.': '向来自复刻拉取请求的工作流发送机密和变量。',
     'This tells Actions to send repository secrets and variables to workflows from pull requests originating from repository forks.':
       '这会让 GitHub 操作向来自存储库复刻的拉取请求所触发的工作流发送存储库机密和变量。',
@@ -224,7 +224,7 @@ export default {
     'dependencies and build outputs to improve workflow execution time.': '依赖项和构建输出，以缩短工作流执行时间。'
   },
   scoped: {
-    'Runners can be used by private and internal repositories.': '运行器可供专用和内部存储库使用。',
+    'Runners can be used by private and internal repositories.': '运行器可供私有和内部存储库使用。',
     'Restore the policy to this version': '将策略恢复到此版本',
     'New Runner Group': '新建运行器组',
 
@@ -247,7 +247,7 @@ export default {
     'on public repositories by default. To allow the event trigger, configure an Actions policy.':
       '在公共存储库中触发。要允许此事件触发，请配置操作策略。',
     'Runners can be used by specifically selected repositories.': '运行器可供指定的存储库使用。',
-    'Runners can be used by public and private repositories.': '运行器可供公共和专用存储库使用。',
+    'Runners can be used by public and private repositories.': '运行器可供公共和私有存储库使用。',
     'No runners found': '未找到运行器',
     'No runners were found that matched the query.': '未找到与查询匹配的运行器。',
     'Runner group updated.': '运行器组已更新。',

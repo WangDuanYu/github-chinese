@@ -40,6 +40,7 @@ describe.each([
     ['successor_invitation.create', '操作：继任者邀请：创建', '操作：繼任者邀請：建立'],
     ['trusted_device.added', '操作：受信任设备：已添加', '操作：受信任裝置：已新增'],
     ['two_factor_authentication.enabled', '操作：双因素身份验证：已启用', '操作：雙因素身分驗證：已啟用'],
+    ['repo.private_vulnerability_reporting_enable', '操作：存储库：专用漏洞报告启用', '操作：儲存庫：專用漏洞報告啟用'],
     ['social_identity.linked', '操作：社交身份：已链接', '操作：社交身分：已連結'],
     ['user_email.verified', '操作：用户电子邮件：已验证', '操作：使用者電子郵件：已驗證'],
     ['user_status.changed', '操作：用户状态：已更改', '操作：使用者狀態：已變更'],
@@ -78,6 +79,15 @@ describe.each([
       if (brand.has(token)) continue
       expect(result.toLowerCase()).not.toContain(token.toLowerCase())
     }
+  })
+
+  it('private_vulnerability_reporting 整体拼作专用漏洞报告，单独的 private 仍作可见性译法', () => {
+    expect(matcher.translate(action('repo.private_vulnerability_reporting_enable'), pages)).toBe(
+      cn ? '操作：存储库：专用漏洞报告启用' : '動作：儲存庫：專用漏洞報告啟用'
+    )
+    expect(matcher.translate(action('repo.private_fork_enable'), pages)).toBe(
+      cn ? '操作：存储库：私有复刻启用' : '動作：儲存庫：私人分叉啟用'
+    )
   })
 
   // suggestions 接口里独立显示的 option 词元（含大写专有名词与国家名）

@@ -60,7 +60,7 @@ export default {
       '你将无法再创建或修改被转换的个人帐户所拥有的代码片段',
     'create a new personal account': '创建新的个人帐户',
     'The total amount of collaborators across private repositories will be the total amount of seats for the organization':
-      '各专用存储库的协作者总数将成为组织的席位总数',
+      '各私有存储库的协作者总数将成为组织的席位总数',
     // 单一登录组织列表
     'SSO banner settings': 'SSO 横幅设置',
     'Reset SSO banner': '重置 SSO 横幅',

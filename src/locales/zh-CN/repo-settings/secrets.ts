@@ -36,7 +36,7 @@ export default {
     'Manage organization variables': '管理组织变量',
     'Organization secrets can only be used by public repositories on your plan.': '你的计划仅允许公共存储库使用组织机密。',
     'If you would like to use organization secrets in a private repository, you will need to upgrade your plan.':
-      '如需在专用存储库中使用组织机密，需要升级计划。',
+      '如需在私有存储库中使用组织机密，需要升级计划。',
     'Yes, delete this secret': '是，删除此机密',
     'Yes, delete this variable': '是，删除此变量',
     'Repository secret added.': '存储库机密已添加。',
@@ -55,7 +55,7 @@ export default {
     'This repository has no development environment secrets.': '此存储库暂无开发环境机密。',
     'access to this repository can use these secrets for Dependabot.': '权限的任何人都可以在 Dependabot 中使用这些机密。',
     'Encrypted secrets allow you to store private access tokens so that Dependabot can update dependencies from private registries.':
-      '加密机密可用于存储私密访问令牌，以便 Dependabot 更新来自专用注册表的依赖项。',
+      '加密机密可用于存储私密访问令牌，以便 Dependabot 更新来自私有注册表的依赖项。',
     'No organization secrets have been authorized for this repository.': '尚未授权此存储库使用任何组织机密。',
     'There are no organization secrets available to this repository.': '此存储库没有可用的组织机密。',
     'No organization variables have been authorized for this repository.': '尚未授权此存储库使用任何组织变量。',

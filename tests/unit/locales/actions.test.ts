@@ -823,7 +823,7 @@ describe('actions 静态词条', () => {
     ['The billing plan for', '帐户'],
     [
       'GitHub Actions is not available for private repositories on legacy per-repository billing plans. Please visit your billing settings to upgrade your account.',
-      '旧版按存储库计费计划下的专用存储库无法使用 GitHub 操作。请前往计费设置升级帐户。'
+      '旧版按存储库计费计划下的私有存储库无法使用 GitHub 操作。请前往计费设置升级帐户。'
     ],
     [
       'does not include access to GitHub Actions. Please contact the organization owner or billing manager for questions about the current billing plan',

@@ -170,7 +170,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
       ['Public repository · Generated from', '公共存储库 · 生成自'],
       ['Public archive repository', '公共存档存储库'],
       ['Public archive repository · Forked from', '公共存档存储库 · 复刻自'],
-      ['Private template repository · Mirrored from', '专用模板存储库 · 镜像自'],
+      ['Private template repository · Mirrored from', '私有模板存储库 · 镜像自'],
       ['Internal mirror repository', '内部镜像存储库']
     ],
     misses: ['Public repository · Forked from octocat/hello-world', 'Secret repository']
@@ -697,7 +697,7 @@ describe('repository 静态词条', () => {
   it.each([
     ['Public template', '公共模板'],
     ['Navigate back to', '返回到'],
-    ['Private mirror', '专用镜像'],
+    ['Private mirror', '私有镜像'],
     ['Internal mirror', '内部镜像'],
     ['forked from', '复刻自'],
     ['This repository has been archived by the owner. It is now read-only.', '此存储库已由所有者存档。现为只读。'],
@@ -1364,7 +1364,7 @@ const LINK_SENTENCES: readonly SentenceCase[] = [
     slots: ['分支设置']
   },
   {
-    name: '侧栏特殊存储库提示 SidebarConfigCallToAction：专用存储库',
+    name: '侧栏特殊存储库提示 SidebarConfigCallToAction：私有存储库',
     host: 'p',
     parts: ['If you ', ['strong', 'make this a public repository'], ', its ', ['code', 'README.md'], ' will appear on your profile.'],
     expected: '如果你将此存储库设为公共，其 README.md 将显示在你的个人资料中。',

@@ -1022,7 +1022,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     hits: [
       [
         'Private projects are limited to 2 custom charts. Make your project public or upgrade your plan to add more charts.',
-        '专用项目最多只能有 2 个自定义图表。将项目设为公共或升级计划可添加更多图表。'
+        '私有项目最多只能有 2 个自定义图表。将项目设为公共或升级计划可添加更多图表。'
       ]
     ],
     misses: ['Private projects are limited to custom charts.']

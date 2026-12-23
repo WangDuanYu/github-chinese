@@ -113,7 +113,7 @@ describe.each([
     const t = start(`${audit}?after=page`, html)
     const descriptions = [...document.querySelectorAll('.actor-and-action + div')].map(e => e.textContent)
     expect(descriptions[0]).toBe(
-      cn ? '已禁止 example-org 组织的成员创建公共、专用和内部存储库' : '已禁止 example-org 組織的成員建立公開、私人和內部儲存庫'
+      cn ? '已禁止 example-org 组织的成员创建公共、私有和内部存储库' : '已禁止 example-org 組織的成員建立公開、私人和內部儲存庫'
     )
     expect(descriptions[1]).toBe(cn ? '已禁止 example-org 组织的成员仅创建公共存储库' : '已禁止 example-org 組織的成員僅建立公開儲存庫')
     expect(descriptions[2]).toBe(cn ? '创建了 example-config，所属组织为 example-org' : '建立了 example-config，所屬組織為 example-org')

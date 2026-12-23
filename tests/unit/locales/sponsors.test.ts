@@ -373,7 +373,7 @@ describe('sponsors 静态词条', () => {
     // link → 链接、Unlink → 取消链接（官方界面名）
     ['Link Patreon account', '链接 Patreon 帐户'],
     ['Unlink Patreon account', '取消链接 Patreon 帐户'],
-    ['Grant sponsors access to a private repository', '授予赞助者访问专用存储库的权限'],
+    ['Grant sponsors access to a private repository', '授予赞助者访问私有存储库的权限'],
     ['and start receiving funding.', '并开始接受资助。'],
     ['Payouts', '付款'],
     ['Disable GitHub Sponsors account', '禁用 GitHub 赞助帐户'],

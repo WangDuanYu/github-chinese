@@ -68,7 +68,7 @@ export default {
 
     // 转换为外部协作者 / 删除成员
     'Converting members to outside collaborators will remove them from this organization and from all teams, and if they do not currently have access to any private repositories in the organization their seat will be reclaimed.':
-      '将成员转换为外部协作者会将其移出此组织和所有团队；如果他们当前无权访问组织中的任何专用存储库，其席位将被收回。',
+      '将成员转换为外部协作者会将其移出此组织和所有团队；如果他们当前无权访问组织中的任何私有存储库，其席位将被收回。',
     'Their repository access will be preserved by making them collaborators on all repositories that their teams gave them access to. They will retain access to repositories that they were previously collaborators on, but all other access to this organization’s repositories will be lost.':
       '他们将成为其团队授权访问的所有存储库的协作者，以保留存储库访问权限。他们会保留对之前已是协作者的存储库的访问权限，但会失去对此组织存储库的其他所有访问权限。',
     "Their repository access will be preserved by making them collaborators on all repositories that their teams gave them access to. They will retain access to repositories that they were previously collaborators on, but all other access to this organization's repositories will be lost.":

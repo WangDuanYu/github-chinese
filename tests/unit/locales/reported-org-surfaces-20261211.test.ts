@@ -14,7 +14,7 @@ const CASES = [
       sponsorAmount: '5,000 美元',
       sponsorTail: '。我们将收取 3% 的费用并将剩余金额存入你的帐户。',
       field: '/ 新建字段',
-      securityScope: '以及之后新增的所有专用和内部存储库。',
+      securityScope: '以及之后新增的所有私有和内部存储库。',
       applying: '正在将 19622574512-org-config-2 应用于约 0 个存储库',
       edit: '编辑 19622574512-org-config-1',
       enforcement: '19622574512-org-config-2 的强制实施详情',
@@ -22,7 +22,7 @@ const CASES = [
       auditPublic:
         '19622574512-org-config-2 已更新为新建公共存储库的默认配置，适用于 19622574512 组织',
       auditPrivate:
-        '19622574512-org-config-1 已更新为新建专用和内部存储库的默认配置，适用于 19622574512 组织',
+        '19622574512-org-config-1 已更新为新建私有和内部存储库的默认配置，适用于 19622574512 组织',
       issueTip: '查找所有满足以下条件的打开议题',
       issueStatusTip: '查找所有有进行中开发工作的打开议题可使用',
       issueFooter: '在任一议题或拉取请求中使用，即可返回议题列表页。',
@@ -50,9 +50,9 @@ const CASES = [
       zeroExisting: '这些设置将应用于0 个现有存储库以及之后新增的所有存储库。',
       removedDefault: '19622574512-org-config-2 已不再是 19622574512 组织中新建存储库的默认配置',
       defaultBranch: '将 19622574512 组织中新建存储库的默认分支设置更新为 main',
-      preventedRepos: '禁止 19622574512 组织的成员创建公共、专用和内部存储库',
+      preventedRepos: '禁止 19622574512 组织的成员创建公共、私有和内部存储库',
       publicRepos: '允许 19622574512 组织的成员仅创建公共存储库',
-      forkEnabled: '已为 19622574512 组织启用专用存储库复刻。',
+      forkEnabled: '已为 19622574512 组织启用私有存储库复刻。',
       collaboratorsLimit: '已为 19622574512 组织禁用仅限协作者的互动限制',
       dashboardNews: [
         'GitHub Copilot 中的图像生成功能现已全面开放',

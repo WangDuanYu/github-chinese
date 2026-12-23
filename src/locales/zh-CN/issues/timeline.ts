@@ -33,7 +33,7 @@ function mentionSummary(references: string): string {
 }
 
 /**
- * 议题时间线：事件句子与片段、加载更多、引用与专用存储库提示、错误。
+ * 议题时间线：事件句子与片段、加载更多、引用与私有存储库提示、错误。
  * 事件由“操作者 + 文本片段 + 链接 / 令牌”交替组成，片段按出现位置分别收录，译文需能顺序拼读；
  * 原文无标点的片段，译文不加逗号、引号（项目名、状态名两侧不加引号，后接的链接前用“于”）。
  * 片段多为 this / added 之类的短词，拉取请求时间线另有译法，因此放在 scoped。
@@ -90,7 +90,7 @@ export default {
     'changed the issue type from': '将议题类型从',
     'This milestone has been deleted': '此里程碑已删除',
     'Issues mentioned': '提及的议题',
-    'This event is from a private repository and is only visible to repository members': '此事件来自专用存储库且仅存储库成员可见',
+    'This event is from a private repository and is only visible to repository members': '此事件来自私有存储库且仅存储库成员可见',
     'Hide commit message body': '隐藏提交消息正文',
     'Show commit message body': '显示提交消息正文',
     'Load newer activity': '加载较新的活动',
@@ -234,7 +234,7 @@ export default {
     [/^mentioned this in (\d+) issues$/, '在 $1 个议题中提及了此议题'],
     [/^mentioned this in (\d+) pull requests$/, '在 $1 个拉取请求中提及了此议题'],
     [/^added (\d+) commits that reference this issue$/, '添加了 $1 个引用此议题的提交'],
-    [/^Private repository: ([\w.-]+\/[\w.-]+)$/, '专用存储库：$1'],
+    [/^Private repository: ([\w.-]+\/[\w.-]+)$/, '私有存储库：$1'],
     [/^Only people who can see ([\w.-]+\/[\w.-]+) will see this reference\.$/, '只有能查看 $1 的用户才能看到此引用。'],
     [
       /^This (issue|pull request) will close once commit ([0-9a-f]{7,40}) is merged into the '(.+)' branch\.$/,

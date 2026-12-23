@@ -39,10 +39,10 @@ export async function readClientId(): Promise<string> {
  * 名称、说明、主页、仅自己可用、Contents 读写（Metadata 只读自动带上）；Webhook 默认关闭。
  * 「Enable Device Flow」没有对应参数，需用户自己勾选
  */
-export function newAppUrl(login: string | null): string {
+export function newAppUrl(name: string, description: string): string {
   const params = new URLSearchParams({
-    name: login ? `gh-groups-${login}`.slice(0, 34) : 'gh-groups-config',
-    description: 'Repository groups: sign in with device flow, read repository lists and write groups.json in your config repository.',
+    name: name.slice(0, 34),
+    description,
     url: 'https://github.com/setube/github-chinese',
     public: 'false',
     contents: 'write',

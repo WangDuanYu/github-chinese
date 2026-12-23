@@ -76,7 +76,7 @@ export default {
     'Retire tier': '停用等级',
     'Continue to tier editor': '继续编辑等级',
     'Custom amounts': '自定义金额',
-    'Grant sponsors access to a private repository': '授予赞助者访问专用存储库的权限',
+    'Grant sponsors access to a private repository': '授予赞助者访问私有存储库的权限',
     'Active tiers': '有效等级',
     'Retired tiers': '已停用等级',
 

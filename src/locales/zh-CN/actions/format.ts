@@ -90,7 +90,7 @@ export const TRIGGER_EVENTS: Readonly<Record<string, string>> = {
   fork: '复刻',
   label: '标签',
   milestone: '里程碑',
-  // public 事件：存储库由专用改为公共（可见性 → 公共，Make public → 设为公共），补主语“存储库”：由存储库设为公共触发
+  // public 事件：存储库由私有改为公共（可见性 → 公共，Make public → 设为公共），补主语“存储库”：由存储库设为公共触发
   public: '存储库设为公共',
   status: '状态',
   watch: '星标',

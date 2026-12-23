@@ -110,21 +110,21 @@ export default {
       '成员只能创建所选类型的存储库。外部协作者始终无法创建存储库。',
     'Members will be able to create public repositories, visible to anyone.': '成员可以创建对所有人可见的公共存储库。',
     'Members will be able to create private repositories, visible to organization members with permission.':
-      '成员可以创建专用存储库，仅对有权限的组织成员可见。',
+      '成员可以创建私有存储库，仅对有权限的组织成员可见。',
     'Members will be able to create internal repositories, visible to all enterprise members.':
       '成员可以创建内部存储库，对所有企业成员可见。',
     'Why is this option disabled?': '为什么此选项被禁用？',
-    'Members can no longer create public or private repositories.': '成员已无法创建公共或专用存储库。',
+    'Members can no longer create public or private repositories.': '成员已无法创建公共或私有存储库。',
     'Members can now create public repositories.': '成员现在可以创建公共存储库。',
-    'Members can now create public and private repositories.': '成员现在可以创建公共和专用存储库。',
-    'Members can now create private repositories.': '成员现在可以创建专用存储库。',
+    'Members can now create public and private repositories.': '成员现在可以创建公共和私有存储库。',
+    'Members can now create private repositories.': '成员现在可以创建私有存储库。',
 
     // 存储库复刻
     'Repository forking': '存储库复刻',
-    'Allow forking of private repositories': '允许复刻专用存储库',
-    'Allow forking of private and internal repositories': '允许复刻专用和内部存储库',
+    'Allow forking of private repositories': '允许复刻私有存储库',
+    'Allow forking of private and internal repositories': '允许复刻私有和内部存储库',
     'If enabled, forking is allowed on private and public repositories. If disabled, forking is only allowed on public repositories. This setting is also configurable per-repository.':
-      '启用后，专用和公共存储库都允许复刻。禁用后，仅允许复刻公共存储库。也可以按存储库单独配置此设置。',
+      '启用后，私有和公共存储库都允许复刻。禁用后，仅允许复刻公共存储库。也可以按存储库单独配置此设置。',
     'Repository forking setting updated!': '已更新存储库复刻设置！',
     'Repository forking setting not updated. Please try again.': '存储库复刻设置未更新。请重试。',
 
@@ -154,7 +154,7 @@ export default {
     'Pages creation': '页面创建',
     'Members will be able to publish sites with only the selected access controls.': '成员只能以所选的访问控制发布站点。',
     'Members will be able to create public sites, visible to anyone.': '成员可以创建对所有人可见的公共站点。',
-    'Members will be able to create private sites, visible to anyone with permission.': '成员可以创建专用站点，仅对有权限的人可见。',
+    'Members will be able to create private sites, visible to anyone with permission.': '成员可以创建私有站点，仅对有权限的人可见。',
 
     // 应用访问请求
     'App access requests': '应用访问请求',
@@ -221,8 +221,8 @@ export default {
     'If enabled, members will be able to view dependency insights for this organization.': '启用后，成员可以查看此组织的依赖项洞察。',
     'Repository Comments': '存储库评论',
     'Repository comments': '存储库评论',
-    "Allow members to see comment author's profile name in private repositories": '允许成员在专用存储库中查看评论作者的个人资料名称',
-    'Allow members to see comment author’s profile name in private repositories': '允许成员在专用存储库中查看评论作者的个人资料名称',
+    "Allow members to see comment author's profile name in private repositories": '允许成员在私有存储库中查看评论作者的个人资料名称',
+    'Allow members to see comment author’s profile name in private repositories': '允许成员在私有存储库中查看评论作者的个人资料名称',
 
     // 团队讨论
     'Team discussions provide a place for a team to have conversations that span across projects or repositories and that don’t belong in an issue or a pull request.':
@@ -254,7 +254,7 @@ export default {
     'Members will be able to create internal repositories, visible to all': '成员将能够创建内部存储库，其内容可见对象为所有',
     'enterprise members': '企业成员',
     'If enabled, forking is allowed on private, internal, and public repositories. If disabled, forking is only allowed on public repositories. This setting is also configurable per-repository.':
-      '启用后，允许复刻专用、内部和公共存储库。禁用后，仅允许复刻公共存储库。也可以为各个存储库配置此设置。',
+      '启用后，允许复刻私有、内部和公共存储库。禁用后，仅允许复刻公共存储库。也可以为各个存储库配置此设置。',
     'Organizations within this enterprise': '此企业内的组织',
     'Within the same organization': '同一组织内',
     'Members can fork a repository only within the same organization (intra-org).': '成员只能在同一组织内复刻存储库。',
@@ -271,7 +271,7 @@ export default {
     'Learn more about managing permissions for outside collaborators.': '详细了解如何管理外部协作者的权限。',
     'If disabled, only organization owners may view dependency insights, including aggregated information about security advisories and licenses in dependencies.':
       '禁用后，只有组织所有者可以查看依赖项分析，包括依赖项安全公告和许可证的汇总信息。',
-    'Members can no longer create public, private, or internal repositories.': '成员不再能创建公共、专用或内部存储库。',
+    'Members can no longer create public, private, or internal repositories.': '成员不再能创建公共、私有或内部存储库。',
     'Members can now invite outside collaborators.': '成员现在可以邀请外部协作者。',
     'Members will not be able to invite outside collaborators.': '成员将无法邀请外部协作者。',
     'App access requests are now restricted to members only. Outside collaborators can no longer make requests.':
@@ -286,7 +286,7 @@ export default {
     'No permission': '无权限',
     'No access': '无权限',
     public: '公共',
-    private: '专用',
+    private: '私有',
     internal: '内部',
 
     // 更改基本权限对话框（按钮文字与引号中的权限名分开时）
@@ -330,7 +330,7 @@ export default {
       (_, kinds: string) =>
         '成员现在可以创建' +
         (
-          { 'public, private, and internal': '公共、专用和内部', 'public and internal': '公共和内部', internal: '内部' } as Record<
+          { 'public, private, and internal': '公共、私有和内部', 'public and internal': '公共和内部', internal: '内部' } as Record<
             string,
             string
           >

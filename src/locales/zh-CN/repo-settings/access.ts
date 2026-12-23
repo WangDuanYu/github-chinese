@@ -250,7 +250,7 @@ export default {
     'Once removed,': '删除后，',
     'Who has access': '谁有访问权限',
     'public repository': '公共存储库',
-    'private repository': '专用存储库',
+    'private repository': '私有存储库',
     'internal repository': '内部存储库',
     // 与组织角色、项目设置同译（GLOSSARY：Base permissions → 基本权限；官方正文“基本角色”）
     'Base role': '基本角色',

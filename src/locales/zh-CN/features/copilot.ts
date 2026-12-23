@@ -3,6 +3,8 @@ import type { PageDictionary } from '../../../core/types'
 /** /features/copilot：产品介绍、使用方式、定价、常见问题与无障碍提示。 */
 export default {
   scoped: {
+    'Plans & pricing for every developer & team': '面向每位开发者和团队的计划与定价',
+    'GitHub Copilot · Plans & pricing for every developer & team · GitHub': 'GitHub Copilot · 面向每位开发者和团队的计划与定价 · GitHub',
     // 比较表中的 React 文本节点及脚注会分别插入，不能只匹配整段。
     'GitHub Copilot is available on your favorite platforms:': '你可以在喜欢的平台上使用 GitHub Copilot：',
     'GitHub AI Credits': 'GitHub AI 额度',

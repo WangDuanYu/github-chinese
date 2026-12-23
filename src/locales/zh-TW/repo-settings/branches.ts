@@ -282,7 +282,7 @@ export default {
       /^To start, we recommend protecting your\{\}branch by setting the ["“]branch name pattern["”] to ["“]([^"“”]+)["”] and selecting ["“]Require a pull request before merging\.["”]$/,
       '首先，建議保護 {} 分支，將「分支名稱模式」設為「$1」，並選取「要求合併前先建立拉取請求」。'
     ],
-    // 专用存储库分支保护未生效横幅：Your protected branch rules for your <strong>main</strong> branch won't be enforced …
+    // 私有存储库分支保护未生效横幅：Your protected branch rules for your <strong>main</strong> branch won't be enforced …
     [
       "Your protected branch rules for your {} branch won't be enforced on this private repository until you upgrade your organization account to a GitHub Team or Enterprise account.",
       '在將組織帳號升級到 GitHub 團隊版或企業版帳號之前，{} 分支的受保護分支規則不會在此私人儲存庫中強制執行。'

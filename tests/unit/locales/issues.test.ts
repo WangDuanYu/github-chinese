@@ -269,7 +269,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['added commits that reference this issue']
   },
   {
-    hits: [['Private repository: octo-org/secret', '专用存储库：octo-org/secret']],
+    hits: [['Private repository: octo-org/secret', '私有存储库：octo-org/secret']],
     misses: ['Private repository: secret']
   },
   {
@@ -461,7 +461,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   {
     hits: [
       ['Repository: octo-org/octo-repo', '存储库：octo-org/octo-repo'],
-      ['Repository: octo-org/octo-repo (private)', '存储库：octo-org/octo-repo（专用）']
+      ['Repository: octo-org/octo-repo (private)', '存储库：octo-org/octo-repo（私有）']
     ],
     misses: ['Repository: octo-repo']
   },
@@ -915,13 +915,13 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   },
   {
     hits: [
-      ['Expand Private', '展开专用视图'],
+      ['Expand Private', '展开私有视图'],
       ['Collapse Shared', '折叠共享视图']
     ],
     misses: ['Expanded Private']
   },
   { hits: [['Showing all 12 shared views', '显示全部 12 个共享视图']], misses: ['Showing all shared views'] },
-  { hits: [['Show more private views', '显示更多专用视图']], misses: ['Show more public views'] },
+  { hits: [['Show more private views', '显示更多私有视图']], misses: ['Show more public views'] },
   // views：可见范围
   {
     hits: [['Everyone who can view this repository can see this shared view.', '所有能查看此存储库的人都能看到此共享视图。']],
@@ -962,7 +962,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['Are you sure you want to delete view?']
   },
   {
-    hits: [['View Bugs deleted. No private views remaining.', '视图 Bugs 已删除。已没有专用视图。']],
+    hits: [['View Bugs deleted. No private views remaining.', '视图 Bugs 已删除。已没有私有视图。']],
     misses: ['View Bugs deleted. No public views remaining.']
   },
   {
@@ -1009,8 +1009,8 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   {
     hits: [
       ['Visibility: Shared', '可见性：共享'],
-      // 与单独出现的 Private（通用词典“专用”）一致
-      ['Visibility: Private', '可见性：专用']
+      // 与单独出现的 Private（通用词典“私有”）一致
+      ['Visibility: Private', '可见性：私有']
     ],
     misses: ['Visibility: Public']
   },
@@ -1614,7 +1614,7 @@ describe('issues 静态词条', () => {
     ['Visible fields', '可见字段'],
     ['Delete view', '删除视图'],
     ['Column overview', '列概述'],
-    ['Private view', '专用视图'],
+    ['Private view', '私有视图'],
     ['Retrying', '重试中'],
     // list
     ['Search Issues', '搜索议题'],
@@ -1798,7 +1798,7 @@ describe('issues 页面词条', () => {
     expect(dict.scoped?.['Items linked to an issue or pull request']).toBe('链接了议题或拉取请求的项')
     expect(translate('Open, Value 2')).toBe('打开，值 2')
     // 可见性取值（is:private / is:public）
-    expect(translate('Private, Value 1')).toBe('专用，值 1')
+    expect(translate('Private, Value 1')).toBe('私有，值 1')
     expect(translate('Public, Value 1')).toBe('公共，值 1')
   })
 
@@ -1806,10 +1806,10 @@ describe('issues 页面词条', () => {
     expect(dict.static?.Private).toBeUndefined()
     expect(dict.scoped?.Private).toBeUndefined()
     const scopes = ['common', 'repository', 'issues'] as const
-    expect(bundleMatcher.translate('Private', scopes)).toBe('专用')
-    expect(bundleMatcher.translate('Visibility: Private', scopes)).toBe('可见性：专用')
-    expect(bundleMatcher.translate('Expand Private', scopes)).toBe('展开专用视图')
-    expect(bundleMatcher.translate('Private view', scopes)).toBe('专用视图')
+    expect(bundleMatcher.translate('Private', scopes)).toBe('私有')
+    expect(bundleMatcher.translate('Visibility: Private', scopes)).toBe('可见性：私有')
+    expect(bundleMatcher.translate('Expand Private', scopes)).toBe('展开私有视图')
+    expect(bundleMatcher.translate('Private view', scopes)).toBe('私有视图')
   })
 
   it('表单校验句由通用校验规则翻译，筛选器错误仍由筛选规则翻译', () => {
@@ -2156,6 +2156,7 @@ interface LabelSuggestionLocale {
   readonly ariaLabels: readonly [none: string, any: string]
   /** 标签说明 New feature or request 的译文 */
   readonly description: string
+  readonly names: readonly [enhancement: string, documentation: string]
 }
 
 const LABEL_SUGGESTION_LOCALES: readonly LabelSuggestionLocale[] = [
@@ -2164,14 +2165,16 @@ const LABEL_SUGGESTION_LOCALES: readonly LabelSuggestionLocale[] = [
     matcher: bundleMatcher,
     values: ['无标签', '有标签'],
     ariaLabels: ['无标签，标签', '有标签，标签'],
-    description: '新功能或功能请求'
+    description: '新功能或功能请求',
+    names: ['改进', '文档']
   },
   {
     name: 'zh-TW',
     matcher: createMatcher(zhTW),
     values: ['無標籤', '有標籤'],
     ariaLabels: ['無標籤，標籤', '有標籤，標籤'],
-    description: '新功能或功能請求'
+    description: '新功能或功能請求',
+    names: ['改進', '說明文件']
   }
 ]
 
@@ -2200,15 +2203,15 @@ describe.each(LABEL_SUGGESTION_LOCALES)('筛选框 label: 的取值建议（DOM�
     document.body.innerHTML = ''
   })
 
-  it('No label、Has label 与标签说明照常翻译，标签名 enhancement、documentation 保持原文', () => {
+  it('No label、Has label 与标签说明照常翻译，默认标签名按名称表翻译', () => {
     render(LABEL_SUGGESTIONS)
     expect(text('none')).toBe(locale.values[0])
     expect(text('any')).toBe(locale.values[1])
     expect(document.getElementById('none-option')?.getAttribute('aria-label')).toBe(locale.ariaLabels[0])
     expect(document.getElementById('any-option')?.getAttribute('aria-label')).toBe(locale.ariaLabels[1])
     expect(text('description')).toBe(locale.description)
-    expect(text('enhancement')).toBe('enhancement')
-    expect(text('documentation')).toBe('documentation')
+    expect(text('enhancement')).toBe(locale.names[0])
+    expect(text('documentation')).toBe(locale.names[1])
   })
 
   it('React 把显示名写回原文后（aria-label 已是译文）重新翻译', async () => {
@@ -2218,7 +2221,7 @@ describe.each(LABEL_SUGGESTION_LOCALES)('筛选框 label: 的取值建议（DOM�
     await settle()
     expect(text('none')).toBe(locale.values[0])
     expect(text('any')).toBe(locale.values[1])
-    expect(text('enhancement')).toBe('enhancement')
+    expect(text('enhancement')).toBe(locale.names[0])
   })
 
   it('停止后还原', () => {
@@ -2403,6 +2406,9 @@ const DEFAULT_LABEL_NAMES: readonly (readonly [string, string, string])[] = [
   ['invalid', '无效', '無效'],
   ['question', '疑问', '疑問'],
   ['wontfix', '不予修复', '不予修正'],
+  ['contribution', '贡献', '貢獻'],
+  ['feedback', '反馈', '意見回饋'],
+  ['rule', '规则', '規則'],
   ['dependencies', '依赖项', '相依項目'],
   ['accessibility', '辅助功能', '無障礙']
 ]

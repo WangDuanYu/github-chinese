@@ -151,7 +151,7 @@ describe.each([
       updated_access_policy: '是',
       ruleset_enforcement: locale.cn ? '已禁用' : '已停用',
       ruleset_source_type: locale.cn ? '存储库' : '儲存庫',
-      previous_visibility: locale.cn ? '专用' : '私人'
+      previous_visibility: locale.cn ? '私有' : '私人'
     }
     for (const [key, raw, cn, tw] of FIELDS) {
       const element = document.querySelector(`[data-key="${key}"]`)!

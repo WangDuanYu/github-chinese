@@ -121,7 +121,7 @@ export default {
     'Free for 30 days, then $21 per user/month': '免费试用 30 天，之后每位用户每月 $21',
     'Create an enterprise account': '创建企业帐户',
     '$19 per user/month': '每位用户每月 $19',
-    '$49 per month/per committer for private repositories': '专用存储库每位提交者每月 $49',
+    '$49 per month/per committer for private repositories': '私有存储库每位提交者每月 $49',
     'Create an organization account': '创建组织帐户',
     'Contact Sales | Security': '联系销售 | 安全',
     'See GitHub Advanced Security in action': '了解 GitHub 高级安全的实际应用',

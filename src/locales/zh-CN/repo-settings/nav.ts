@@ -100,7 +100,7 @@ export default {
     'Custom properties': '自定义属性',
     'Deploy keys': '部署密钥',
     'Secrets and variables': '机密和变量',
-    'Private registries': '专用注册表',
+    'Private registries': '私有注册表',
     'GitHub Apps': 'GitHub 应用',
     'Rule insights': '规则洞察',
     'Rule Insights': '规则洞察'

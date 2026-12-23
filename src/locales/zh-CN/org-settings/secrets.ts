@@ -1,7 +1,7 @@
 import type { PageDictionary } from '../../../core/types'
 
 /**
- * 组织机密和变量：操作机密 / 变量、代码空间机密、Dependabot 机密、专用注册表（产品名译法见 nav.ts 文件头）。
+ * 组织机密和变量：操作机密 / 变量、代码空间机密、Dependabot 机密、私有注册表（产品名译法见 nav.ts 文件头）。
  * 与存储库设置共用的列表、表单、删除对话框文字放 scoped。
  */
 export default {
@@ -15,15 +15,15 @@ export default {
     'This organization has no secrets.': '此组织暂无机密。',
     'New organization secret': '新建组织机密',
     'Organization secrets and variables cannot be used by private repositories with your plan.':
-      '你的计划不支持专用存储库使用组织机密和变量。',
+      '你的计划不支持私有存储库使用组织机密和变量。',
     'This secret may be used by public repositories in the organization. Paid GitHub plans include private repositories.':
-      '组织中的公共存储库可以使用此机密。付费 GitHub 计划包含专用存储库。',
-    'Organization secrets cannot be used by private repositories with your plan.': '你的计划不支持专用存储库使用组织机密。',
+      '组织中的公共存储库可以使用此机密。付费 GitHub 计划包含私有存储库。',
+    'Organization secrets cannot be used by private repositories with your plan.': '你的计划不支持私有存储库使用组织机密。',
     'This secret may only be used by specifically selected repositories.': '只有明确选定的存储库才能使用此机密。',
     'Secret repository access': '机密的存储库访问权限',
     'Select the organization repositories that may use this secret.': '选择可以使用此机密的组织存储库。',
     'This secret may be used by any repository in the organization.': '组织中的任何存储库都可以使用此机密。',
-    'This secret may be used by any private repository in the organization.': '组织中的任何专用存储库都可以使用此机密。',
+    'This secret may be used by any private repository in the organization.': '组织中的任何私有存储库都可以使用此机密。',
 
     // Actions 变量
     'New organization variable': '新建组织变量',
@@ -31,8 +31,8 @@ export default {
     'Organization variables': '组织变量',
     'This organization has no variables.': '此组织暂无变量。',
     'This variable may be used by public repositories in the organization. Paid GitHub plans include private repositories.':
-      '组织中的公共存储库可以使用此变量。付费 GitHub 计划包含专用存储库。',
-    'Organization variables cannot be used by private repositories with your plan.': '你的计划不支持专用存储库使用组织变量。',
+      '组织中的公共存储库可以使用此变量。付费 GitHub 计划包含私有存储库。',
+    'Organization variables cannot be used by private repositories with your plan.': '你的计划不支持私有存储库使用组织变量。',
     'This variable may only be used by specifically selected repositories.': '只有明确选定的存储库才能使用此变量。',
     'Variable repository access': '变量的存储库访问权限',
     'Select the organization repositories that may use this variable.': '选择可以使用此变量的组织存储库。',
@@ -40,27 +40,27 @@ export default {
     // Codespaces 机密
     'This organization has no development environment secrets.': '此组织暂无开发环境机密。',
 
-    // 专用注册表
+    // 私有注册表
     'Private registry configurations include passwords or tokens that are handled as encrypted secrets. Access to private registry configurations is limited to':
-      '专用注册表配置包含作为加密机密处理的密码或令牌。专用注册表配置仅限',
+      '私有注册表配置包含作为加密机密处理的密码或令牌。私有注册表配置仅限',
     'for analyzing code. The automatically-generated name for a private registry configuration is visible to users in log files for debugging. No other information is accessible to users.':
-      '在分析代码时访问。专用注册表配置自动生成的名称会显示在日志文件中，供用户调试。用户无法访问其他任何信息。',
-    'Private registry secrets': '专用注册表机密',
-    'New private registry': '新建专用注册表',
+      '在分析代码时访问。私有注册表配置自动生成的名称会显示在日志文件中，供用户调试。用户无法访问其他任何信息。',
+    'Private registry secrets': '私有注册表机密',
+    'New private registry': '新建私有注册表',
     'Select registry type': '选择注册表类型',
     'Add Registry': '添加注册表',
-    'Edit private registry': '编辑专用注册表'
+    'Edit private registry': '编辑私有注册表'
   },
   scoped: {
     'Add Actions variables': '添加操作变量',
     'Add Agents variables': '添加智能体变量',
-    'Private and internal repositories': '专用和内部存储库',
-    'This secret may be used by any private orinternal repository in the organization.': '组织中的任何专用或内部存储库均可使用此机密。',
-    'This secret may be used by any private or internal repository in the organization.': '组织中的任何专用或内部存储库均可使用此机密。',
+    'Private and internal repositories': '私有和内部存储库',
+    'This secret may be used by any private orinternal repository in the organization.': '组织中的任何私有或内部存储库均可使用此机密。',
+    'This secret may be used by any private or internal repository in the organization.': '组织中的任何私有或内部存储库均可使用此机密。',
     'This variable may be used by any repositoryin the organization.': '组织中的任何存储库均可使用此变量。',
     'This variable may be used by any repository in the organization.': '组织中的任何存储库均可使用此变量。',
-    'This variable may be used by any private orinternal repository in the organization.': '组织中的任何专用或内部存储库均可使用此变量。',
-    'This variable may be used by any private or internal repository in the organization.': '组织中的任何专用或内部存储库均可使用此变量。',
+    'This variable may be used by any private orinternal repository in the organization.': '组织中的任何私有或内部存储库均可使用此变量。',
+    'This variable may be used by any private or internal repository in the organization.': '组织中的任何私有或内部存储库均可使用此变量。',
 
     'Failed to add secret. Please try again.': '添加机密失败。请重试。',
     'Replaces base': '替换基础源',
@@ -98,10 +98,10 @@ export default {
     'Last updated': '最后更新',
     Environment: '环境',
     'all repositories': '所有存储库',
-    'private and internal repositories': '专用和内部存储库',
+    'private and internal repositories': '私有和内部存储库',
     'Host setup': '主机设置',
     'Development environment': '开发环境',
-    'Private registry': '专用注册表',
+    'Private registry': '私有注册表',
     'Codespace user': '代码空间用户',
     // 原文四句，句号随原文（不并成逗号句）
     'Failed to add secret. Secret names can only contain alphanumeric characters ([a-z], [A-Z], [0-9]) or underscores (_). Spaces are not allowed. Must start with a letter ([a-z], [A-Z]) or underscores (_).':
@@ -130,7 +130,7 @@ export default {
     'Adding…': '添加中…',
     'Adding...': '添加中...',
     'Public repositories': '公共存储库',
-    'Private repositories': '专用存储库',
+    'Private repositories': '私有存储库',
     'Update selection': '更新选择',
     'Update secret': '更新机密',
     // 原文 and 处无逗号，译文不加；与 repo-settings、settings-developer 同句一致
@@ -174,7 +174,7 @@ export default {
     'access to the repositories with access to each secret can use it for Dependabot.': '权限的任何人都可以在 Dependabot 中使用它们。',
     'Secrets are not passed to forks.': '机密不会传递给复刻。',
 
-    // 专用注册表
+    // 私有注册表
     'CodeQL default setup': 'CodeQL 默认设置',
     'Registry type': '注册表类型',
     'Add registry': '添加注册表',
@@ -183,7 +183,7 @@ export default {
     Token: '令牌',
     'Username and password': '用户名和密码',
     Username: '用户名',
-    // 专用注册表：OIDC 与匿名身份验证（云服务商字段名，服务商名称保留英文）
+    // 私有注册表：OIDC 与匿名身份验证（云服务商字段名，服务商名称保留英文）
     Anonymous: '匿名',
     'Tenant ID': '租户 ID',
     'AWS Region': 'AWS 区域',

@@ -282,6 +282,7 @@ export default {
     'Repository Dreaming requires a Copilot Pro, Pro+ or Max plan.': '存储库梦境需要 Copilot 专业版、专业增强版或 Max 计划。'
   },
   scoped: {
+    'Learn more about review effort level pricing.': '了解审查力度的定价。',
     'Copilot review for default branch': '默认分支的 Copilot 审查',
     'Rule to add': '要添加的规则',
     "Copilot isn't enabled for this repository's organization, but these settings still apply to people who have access to Copilot code review.":

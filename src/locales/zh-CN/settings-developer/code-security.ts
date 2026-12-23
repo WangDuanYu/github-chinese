@@ -34,12 +34,12 @@ export default {
     'Pushes that contain secrets will not be blocked.': '包含机密的推送将不会被阻止。',
 
     // 全部启用 / 全部禁用：确认对话框
-    "You're about to enable dependency graph on all your private repositories.": '你即将为你的所有专用存储库启用依赖项关系图。',
-    'You’re about to enable dependency graph on all your private repositories.': '你即将为你的所有专用存储库启用依赖项关系图。',
+    "You're about to enable dependency graph on all your private repositories.": '你即将为你的所有私有存储库启用依赖项关系图。',
+    'You’re about to enable dependency graph on all your private repositories.': '你即将为你的所有私有存储库启用依赖项关系图。',
     "You're about to disable dependency graph on all your private repositories. This will also disable Dependabot alerts and Dependabot security updates on those repositories.":
-      '你即将为你的所有专用存储库禁用依赖项关系图。这也会禁用这些存储库的 Dependabot 警报和 Dependabot 安全更新。',
+      '你即将为你的所有私有存储库禁用依赖项关系图。这也会禁用这些存储库的 Dependabot 警报和 Dependabot 安全更新。',
     'You’re about to disable dependency graph on all your private repositories. This will also disable Dependabot alerts and Dependabot security updates on those repositories.':
-      '你即将为你的所有专用存储库禁用依赖项关系图。这也会禁用这些存储库的 Dependabot 警报和 Dependabot 安全更新。',
+      '你即将为你的所有私有存储库禁用依赖项关系图。这也会禁用这些存储库的 Dependabot 警报和 Dependabot 安全更新。',
     "You're about to enable Dependabot alerts on all your repositories. Alerts require the dependency graph, so we'll also turn that on for all repositories. No notifications will be sent while Dependabot alerts are being enabled.":
       '你即将为你的所有存储库启用 Dependabot 警报。警报需要依赖项关系图，因此也会为所有存储库开启依赖项关系图。启用期间不会发送任何通知。',
     'You’re about to enable Dependabot alerts on all your repositories. Alerts require the dependency graph, so we’ll also turn that on for all repositories. No notifications will be sent while Dependabot alerts are being enabled.':
@@ -106,8 +106,8 @@ export default {
     'Enable by default for new public repositories': '为新的公共存储库默认启用',
 
     // 依赖项关系图
-    'Automatically enable for new private repositories': '为新的专用存储库自动启用',
-    'Enable by default for new private repositories': '为新的专用存储库默认启用',
+    'Automatically enable for new private repositories': '为新的私有存储库自动启用',
+    'Enable by default for new private repositories': '为新的私有存储库默认启用',
 
     // Dependabot（Dependabot alerts 见 permissions.ts）
     'Automatically enable for new repositories': '为新存储库自动启用',

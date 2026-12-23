@@ -190,7 +190,7 @@ export default {
     'learn more about auto-dismissing alerts.': '了解自动消除警报。',
     'Auto-triage your alerts': '自动分类警报',
     'Control how Dependabot opens pull requests, ignores false positives and snoozes alerts. Rules can be enforced at the organization level. Free for open source and available for private repos through':
-      '控制 Dependabot 如何创建拉取请求、忽略误报和暂停警报。规则可在组织级别强制实施。对开源项目免费且专用存储库可通过',
+      '控制 Dependabot 如何创建拉取请求、忽略误报和暂停警报。规则可在组织级别强制实施。对开源项目免费且私有存储库可通过',
     'Learn more about auto-triage': '了解自动分类',
 
     // 搜索与筛选
@@ -274,7 +274,7 @@ export default {
     'About reachability': '关于可达性',
     // … from the public npm registry and from <private registries configured for Dependabot>.
     'Reachability analysis supports dependencies from the public npm registry and from': '可达性分析支持的依赖项来自公共 npm 注册表以及',
-    'private registries configured for Dependabot': '为 Dependabot 配置的专用注册表',
+    'private registries configured for Dependabot': '为 Dependabot 配置的私有注册表',
     // The <reachability analysis run> for this repository reached its time limit …
     'reachability analysis run': '可达性分析运行',
     'for this repository reached its time limit before it finished checking this alert. Each run reuses the work earlier runs completed, so a later run might finish checking it.':

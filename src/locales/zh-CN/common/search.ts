@@ -205,7 +205,7 @@ export default {
     'to search issues and pull requests': '搜索议题和拉取请求',
     'Go to your accessibility settings to change your keyboard shortcuts': '转到辅助功能设置更改键盘快捷方式',
     // 命令面板结果图标说明（议题、拉取请求状态由对应页面词典负责）
-    'Private repository': '专用存储库',
+    'Private repository': '私有存储库',
     'Public repository': '公共存储库',
     // 命令面板页面目录
     'Issues: assigned to you': '议题：分配给你的',

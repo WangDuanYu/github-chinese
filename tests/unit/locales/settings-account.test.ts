@@ -1068,6 +1068,41 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   // 计费补漏：保留用量小数精度、核数和仓库标识
   {
     hits: [
+      ['13.00 minutes', '13.00 分钟'],
+      ['1 minute', '1 分钟']
+    ],
+    misses: ['1,23 minutes', 'minutes']
+  },
+  {
+    hits: [
+      ['1.12 hours', '1.12 小时'],
+      ['1 hour', '1 小时']
+    ],
+    misses: ['1.2.3 hours', 'hours']
+  },
+  {
+    hits: [
+      ['369.10 gigabyte-hours', '369.10 GB·小时'],
+      ['1 gigabyte-hour', '1 GB·小时']
+    ],
+    misses: ['1,23 gigabyte-hours', 'gigabyte-hours']
+  },
+  {
+    hits: [
+      ['0.88 gigabyte-months', '0.88 GB·月'],
+      ['1 gigabyte-month', '1 GB·月']
+    ],
+    misses: ['0. gigabyte-months', 'gigabyte-months']
+  },
+  {
+    hits: [
+      ['198.46 ai-units', '198.46 AI 单位'],
+      ['1 ai-unit', '1 AI 单位']
+    ],
+    misses: ['some ai-units', 'ai-units']
+  },
+  {
+    hits: [
       ['137.72 compute-sec', '137.72 计算秒'],
       ['1,234.567 compute-sec', '1,234.567 计算秒']
     ],
@@ -1423,7 +1458,7 @@ describe('settings-account 静态词条', () => {
     // 「180 monthly Codespaces hours」带“的”，避免“小时代码”连读
     [
       'Get Copilot for free, 180 monthly Codespaces hours for cloud coding, unlimited private repositories with GitHub Pro or Team, and dozens of premium tools in the Student Developer Pack.',
-      '免费使用 Copilot，每月 180 小时的代码空间云端编程时长，通过 GitHub 专业版或团队版使用无限专用存储库，以及学生开发人员包中的数十种高级工具。'
+      '免费使用 Copilot，每月 180 小时的代码空间云端编程时长，通过 GitHub 专业版或团队版使用无限私有存储库，以及学生开发人员包中的数十种高级工具。'
     ],
     ['GitHub Mobile sessions', 'GitHub 移动版会话'],
     ['Manage GitHub Mobile', '管理 GitHub 移动版'],

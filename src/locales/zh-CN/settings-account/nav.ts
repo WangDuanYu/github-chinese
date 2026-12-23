@@ -12,7 +12,7 @@ export default {
     // 创建企业（试用）：使用个人帐户的企业表单
     'Sign up for Enterprise Cloud': '注册企业云',
     'Learn more about Enterprise Cloud': '了解企业云',
-    'For only private, internal work and provisioned accounts, we recommend using': '仅用于专用、内部工作和预配帐户时，建议使用',
+    'For only private, internal work and provisioned accounts, we recommend using': '仅用于私有、内部工作和预配帐户时，建议使用',
     'Choose an existing organization to include in the new Enterprise account': '选择要纳入新企业帐户的现有组织',
     'Create without an organization': '不纳入组织直接创建',
     'Note: Billing for any selected organization will be delegated to the enterprise account.': '注意：所选组织的计费将委托给企业帐户。',
@@ -107,7 +107,7 @@ export default {
     ['For Copilot access, please {}.', '如需 Copilot 访问权限，请{}。'],
     [
       'For only private, internal work and provisioned accounts, we recommend using {} {}.',
-      '仅用于专用、内部工作和预配帐户时，建议使用{}{}。'
+      '仅用于私有、内部工作和预配帐户时，建议使用{}{}。'
     ],
     [
       'Note: Billing for any selected organization will be delegated to the enterprise account. {} {}.',

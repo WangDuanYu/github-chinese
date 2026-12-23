@@ -1,17 +1,14 @@
+import {
+  FILTER_DYNAMIC_SUGGESTION_IGNORE,
+  LABEL_SUGGESTION_NAME_SELECTOR as LABEL_SUGGESTION_IGNORE,
+  ISSUE_TYPE_SUGGESTION_NAME_SELECTOR as ISSUE_TYPE_SUGGESTION_IGNORE
+} from '../../../core/ignore'
 import type { InlineRule, PageDictionary, RegExpRule } from '../../../core/types'
 import { VALIDATION_FIELD_SOURCE } from '../common-ui/validation'
 import { joinCjk } from '../helpers'
 
-/**
- * 筛选框 label: 的取值建议（建议项 aria-label 为“名称, Label”，译后为“名称，標籤”）：标签名是用户内容，只忽略名称；
- * 界面取值（Open、Closed 等）照常翻译。无值、有值两项 No label、Has label 的 aria-label 同样以“, Label”结尾
- * （“No Label, Label”“Has Label, Label”，译后为“無標籤，標籤”“有標籤，標籤”），按原文与译文全等排除。
- * 拉取请求列表用同一组件（pulls/list.ts）
- */
-export const LABEL_SUGGESTION_IGNORE =
-  'li[role="option"]:is([aria-label$=", Label"], [aria-label$="，標籤"])' +
-  ':not([aria-label="No Label, Label"], [aria-label="Has Label, Label"], [aria-label="無標籤，標籤"], [aria-label="有標籤，標籤"])' +
-  ' [class*="displayName__"]'
+// 与引擎共用名称区域：默认名称按名称表翻译，自定义名称保持原文。
+export { FILTER_DYNAMIC_SUGGESTION_IGNORE, LABEL_SUGGESTION_IGNORE, ISSUE_TYPE_SUGGESTION_IGNORE }
 
 /** 筛选器名称（建议列表、高级筛选的限定符） */
 const FILTER_KEY: Readonly<Record<string, string>> = {
@@ -54,6 +51,7 @@ const FILTER_KEY: Readonly<Record<string, string>> = {
   'Reaction count': '表情回應數',
   'Relates to': '相關',
   Repository: '儲存庫',
+  'Review involves': '審查涉及',
   'Review requested': '已請求審查',
   'Review state': '審查狀態',
   'Reviewed by': '審查者',
@@ -533,5 +531,5 @@ export default {
     [/^([\d.,]+[kmb]?) [a-z]+(?: [a-z]+)* matching$/, '$1 個相符項目']
   ],
   inline: FILTER_BAR_INLINE,
-  ignore: [LABEL_SUGGESTION_IGNORE]
+  ignore: [LABEL_SUGGESTION_IGNORE, ISSUE_TYPE_SUGGESTION_IGNORE, FILTER_DYNAMIC_SUGGESTION_IGNORE]
 } satisfies PageDictionary

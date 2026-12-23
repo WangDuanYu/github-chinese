@@ -68,6 +68,8 @@ export interface AccelerateSettings {
   readonly categories: readonly CategoryEntry[]
   /** 分类的顺序（分类标识）：排过序时才有；不在其中的分类（之后新建的、新版本新增的）按默认顺序排在后面 */
   readonly categoryOrder: readonly string[]
+  /** 分类内的加速源顺序（源标识）；未排序的源按默认顺序追加 */
+  readonly sourceOrder: readonly string[]
   /** 已删除的内置分类 */
   readonly removedCategories: readonly string[]
   /** 自定义加速源：排在所属分类的内置源之后 */
@@ -96,7 +98,7 @@ export interface AccelerateCategory {
   readonly label?: CategoryLabel
   readonly builtin: boolean
   readonly autoHide: boolean
-  /** 未删除的内置源在前，自定义源在后 */
+  /** 按用户排序；默认未删除的内置源在前，自定义源在后 */
   readonly sources: readonly AccelerateSource[]
 }
 
@@ -135,7 +137,7 @@ function cleanName(text: string): string {
 }
 
 /** 按排好的顺序：排过的在前，其余保持原来的先后排在后面 */
-function applyOrder(categories: readonly AccelerateCategory[], order: readonly string[]): readonly AccelerateCategory[] {
+function applyOrder<T extends { readonly id: string }>(categories: readonly T[], order: readonly string[]): readonly T[] {
   if (order.length === 0) return categories
   const rank = new Map(order.map((id, index) => [id, index]))
   return categories
@@ -165,7 +167,7 @@ export function listCategories(settings: AccelerateSettings): readonly Accelerat
       ...(entry?.name === undefined && category.label ? { label: category.label } : {}),
       builtin: true,
       autoHide: entry?.autoHide ?? true,
-      sources: [...builtinSources, ...customIn(category.id)]
+      sources: applyOrder([...builtinSources, ...customIn(category.id)], settings.sourceOrder)
     }
   })
   const custom = settings.categories
@@ -175,7 +177,7 @@ export function listCategories(settings: AccelerateSettings): readonly Accelerat
       name: entry.name ?? '',
       builtin: false,
       autoHide: entry.autoHide ?? true,
-      sources: customIn(entry.id)
+      sources: applyOrder(customIn(entry.id), settings.sourceOrder)
     }))
   return applyOrder([...builtin, ...custom], settings.categoryOrder)
 }
@@ -306,9 +308,27 @@ export function sanitizeAccelerateSettings(stored: Readonly<Record<string, unkno
     source => !builtinKeys.has(templateKey(source.template))
   )
   const replace = typeof stored.replaceCategory === 'string' && categoryIds.has(stored.replaceCategory) ? stored.replaceCategory : ''
-  const releaseAcceleratePosition = isReleaseAcceleratePosition(stored.releaseAcceleratePosition) ? stored.releaseAcceleratePosition : 'below-name'
+  const releaseAcceleratePosition = isReleaseAcceleratePosition(stored.releaseAcceleratePosition)
+    ? stored.releaseAcceleratePosition
+    : 'below-name'
   const categoryOrder = uniqueStrings(stored.categoryOrder, id => categoryIds.has(id))
-  return { categories, categoryOrder, removedCategories, customSources, removedSources, replaceCategory: replace, releaseAcceleratePosition }
+  const sourceIds = new Set([
+    ...BUILTIN_CATEGORIES.filter(category => categoryIds.has(category.id)).flatMap(category =>
+      category.sources.filter(id => !removedSources.includes(id))
+    ),
+    ...customSources.map(source => source.id)
+  ])
+  const sourceOrder = uniqueStrings(stored.sourceOrder, id => sourceIds.has(id))
+  return {
+    categories,
+    categoryOrder,
+    sourceOrder,
+    removedCategories,
+    customSources,
+    removedSources,
+    replaceCategory: replace,
+    releaseAcceleratePosition
+  }
 }
 
 // ---------- 编辑 ----------
@@ -393,6 +413,21 @@ export function moveCategory(settings: AccelerateSettings, id: string, index: nu
   if (next.every((item, position) => item === ids[position])) return {}
   const defaults = listCategories({ ...settings, categoryOrder: [] }).map(category => category.id)
   return { categoryOrder: next.every((item, position) => item === defaults[position]) ? [] : next }
+}
+
+/** 分类内排序，内置源与自定义源可混排；其他分类不变，恢复默认顺序时移除该分类的排序记录。 */
+export function moveSource(settings: AccelerateSettings, categoryId: string, id: string, index: number): Partial<AccelerateSettings> {
+  const ids = findCategory(settings, categoryId)?.sources.map(source => source.id) ?? []
+  const from = ids.indexOf(id)
+  if (from < 0 || !Number.isInteger(index)) return {}
+  const to = Math.max(0, Math.min(index, ids.length - 1))
+  if (from === to) return {}
+  const next = [...ids]
+  next.splice(from, 1)
+  next.splice(to, 0, id)
+  const defaults = findCategory({ ...settings, sourceOrder: [] }, categoryId)!.sources.map(source => source.id)
+  const rest = settings.sourceOrder.filter(sourceId => !ids.includes(sourceId))
+  return { sourceOrder: next.every((sourceId, position) => sourceId === defaults[position]) ? rest : [...rest, ...next] }
 }
 
 /** 在分类中添加自定义加速源；time 为添加时间，用来生成标识。效果相同的源（任一分类中）已存在时不添加 */

@@ -41,6 +41,9 @@ const LABEL_NAMES: Readonly<Record<string, string>> = {
   invalid: '无效',
   question: '疑问',
   wontfix: '不予修复',
+  contribution: '贡献',
+  feedback: '反馈',
+  rule: '规则',
   dependencies: '依赖项',
   accessibility: '辅助功能'
 }

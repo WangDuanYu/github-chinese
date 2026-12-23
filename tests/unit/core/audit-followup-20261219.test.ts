@@ -45,7 +45,7 @@ const summaryCases: readonly (readonly [name: string, action: string, html: stri
     '代码空间访问权限更新为禁用',
     'org.codespaces_access_updated',
     `Updated Codespaces access to disabled on all internal and private repositories in <span class="context">${link('https://github.com/19622574512', '19622574512')}</span>`,
-    '已将所有内部和专用存储库的代码空间访问权限更新为已禁用 适用于 19622574512',
+    '已将所有内部和私有存储库的代码空间访问权限更新为已禁用 适用于 19622574512',
     '已將所有內部和私人儲存庫的程式碼空間存取權更新為已停用 適用於 19622574512'
   ],
   [
@@ -161,10 +161,10 @@ const summaryCases: readonly (readonly [name: string, action: string, html: stri
     '已允許 19622574512 組織的成員僅建立公開和內部儲存庫'
   ],
   [
-    'Prevented 创建公共、专用和内部存储库',
+    'Prevented 创建公共、私有和内部存储库',
     'org.update_member_repository_creation_permission',
     '<span class="context">Prevented</span> the creation of public, private, and internal repositories by members of the <span class="context">19622574512</span> organization',
-    '已禁止 19622574512 组织的成员创建公共、专用和内部存储库',
+    '已禁止 19622574512 组织的成员创建公共、私有和内部存储库',
     '已禁止 19622574512 組織的成員建立公開、私人和內部儲存庫'
   ],
   [

@@ -2388,7 +2388,7 @@ describe('pulls 静态词条', () => {
     ['to learn how to open a good pull request.', '以了解如何创建优质的拉取请求。'],
     ['Pull Requests mentioning you', '提及你的拉取请求'],
     ['Pull Requests requesting your review', '请求你审查的拉取请求'],
-    ['Private repositories only', '仅专用存储库'],
+    ['Private repositories only', '仅私有存储库'],
     // files：经典版工具栏、提交范围、空状态、注释链接
     ['Review in codespace', '在代码空间中审查'],
     ['Jump to conversation', '跳转到对话'],

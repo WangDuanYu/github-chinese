@@ -76,7 +76,7 @@ export default {
     'Learn more about this error.': '了解此错误。',
     'This file is used as an Issue Form template.': '此文件用作议题表单模板。',
     'This file is used as a markdown issue template.': '此文件用作 Markdown 议题模板。',
-    'Issue form templates are not supported on private repositories.': '专用存储库不支持议题表单模板。',
+    'Issue form templates are not supported on private repositories.': '私有存储库不支持议题表单模板。',
     'You are using an old version of issue templates. Please update to the new issue template workflow.':
       '你正在使用旧版议题模板。请更新为新的议题模板工作流。',
     'Learn more about issue templates.': '了解议题模板。',

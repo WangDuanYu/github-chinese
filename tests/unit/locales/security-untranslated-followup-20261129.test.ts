@@ -23,7 +23,7 @@ describe.each([
       '工作流未声明权限',
       'HTML 过滤正则表达式不当',
       '多字符净化不完整',
-      '使用临时专用复刻协作修复此公告涉及的漏洞。',
+      '使用临时私有复刻协作修复此公告涉及的漏洞。',
       '请编辑公告并列出受影响的版本。',
       '告知用户可安全更新的选项。',
       '机密。仅维护者可见此评论。'
@@ -148,9 +148,9 @@ describe.each([
     )
 
     expect(document.getElementById('linked-patch')?.textContent).toBe(
-      bundle === zhCN ? '使用临时专用复刻协作修复此公告涉及的漏洞。' : '使用臨時私人分叉協作修補此公告涉及的漏洞。'
+      bundle === zhCN ? '使用临时私有复刻协作修复此公告涉及的漏洞。' : '使用臨時私人分叉協作修補此公告涉及的漏洞。'
     )
-    expect(document.getElementById('private-fork')?.textContent).toBe(bundle === zhCN ? '临时专用复刻' : '臨時私人分叉')
+    expect(document.getElementById('private-fork')?.textContent).toBe(bundle === zhCN ? '临时私有复刻' : '臨時私人分叉')
     expect(document.getElementById('required-info')?.textContent).toBe(
       bundle === zhCN ? '— 请编辑公告并列出受影响的版本。' : '— 請編輯公告並列出受影響的版本。'
     )

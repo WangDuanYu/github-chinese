@@ -50,11 +50,13 @@
 
   .token {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .token-input {
-    flex: 1 1 auto;
+    flex: 1 1 180px;
+    min-width: 0;
   }
 
   .token-status {

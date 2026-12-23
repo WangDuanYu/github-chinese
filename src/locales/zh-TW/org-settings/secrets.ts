@@ -42,7 +42,7 @@ export default {
     // Codespaces 机密
     'This organization has no development environment secrets.': '此組織沒有開發環境機密。',
 
-    // 专用注册表
+    // 私有注册表
     'Private registry configurations include passwords or tokens that are handled as encrypted secrets. Access to private registry configurations is limited to':
       '私人登錄庫設定包含以加密機密處理的密碼或權杖。私人登錄庫設定僅限',
     'for analyzing code. The automatically-generated name for a private registry configuration is visible to users in log files for debugging. No other information is accessible to users.':
@@ -179,7 +179,7 @@ export default {
     'access to the repositories with access to each secret can use it for Dependabot.': '存取權的任何人都可以在 Dependabot 中使用它們。',
     'Secrets are not passed to forks.': '機密不會傳遞給分叉。',
 
-    // 专用注册表
+    // 私有注册表
     'CodeQL default setup': 'CodeQL 預設設定',
     'Registry type': '登錄庫類型',
     'Add registry': '新增登錄庫',
@@ -189,7 +189,7 @@ export default {
     Token: '權杖',
     'Username and password': '使用者名稱和密碼',
     Username: '使用者名稱',
-    // 专用注册表：OIDC 与匿名身份验证（云服务商字段名，服务商名称保留英文）
+    // 私有注册表：OIDC 与匿名身份验证（云服务商字段名，服务商名称保留英文）
     Anonymous: '匿名',
     'Tenant ID': '租戶 ID',
     'AWS Region': 'AWS 區域',

@@ -64,6 +64,7 @@ function subscriptionDate(date: string): string {
  */
 export default {
   static: {
+    'Compare plans for 谦君': '比較 謙君 的方案',
     'Start using Copilot Free': '開始使用 Copilot 免費版',
     'To continue your Copilot journey, get started with Copilot Free.': '開始使用 Copilot 免費版，繼續你的 Copilot 旅程。',
     'Agent mode to debug issues, refactor code, and work through tasks in real time': '使用代理模式即時偵錯、重構程式碼及處理工作',

@@ -331,7 +331,7 @@ export default {
     'Modifications to some settings have been blocked by organization administrators.': '组织管理员已禁止修改部分设置。',
     'Continuously monitor this repository to prevent secret exposures and protect credentials. Secret Protection features are':
       '持续监控此存储库，防止机密泄露并保护凭据。机密保护功能的计费方式为',
-    'across private and internal repositories.': '，覆盖专用和内部存储库。',
+    'across private and internal repositories.': '，覆盖私有和内部存储库。',
     Automatically: '自动',
     'verify if a secret is valid': '验证机密是否有效',
     'by sending it to the relevant partner.': '，方法是将其发送给相关合作伙伴。',
@@ -454,7 +454,7 @@ export default {
     [/^billed per (\d+)-day active committer$/, '按 $1 天内的活跃提交者计费'],
     [
       /^Code Security features are free for public repositories and billed for per (\d+)-day active committer for private and internal repositories\.$/,
-      '代码安全功能对公共存储库免费，专用和内部存储库则按 $1 天内的活跃提交者计费。'
+      '代码安全功能对公共存储库免费，私有和内部存储库则按 $1 天内的活跃提交者计费。'
     ],
     // 代码扫描：上次扫描 / 下次扫描时间
     [new RegExp(`^Last scan (${TIME_SOURCE})$`), (_, time: string) => atTime(time, '完成上次扫描')],

@@ -8,7 +8,7 @@ export const REPORTED_REGEXP_CASES: [string, string][] = [
   ['Edit 123', '编辑 123'],
   ['Enforcement details for 123', '123 的强制实施详情'],
   ['These settings will apply to 0 existing repositories and all new repositories going forward.', '这些设置将应用于0 个现有存储库以及之后新增的所有存储库。'],
-  ['These settings will apply to 0 existing repositories and all new private and internal repositories going forward.', '这些设置将应用于0 个现有存储库以及之后新增的所有专用和内部存储库。'],
+  ['These settings will apply to 0 existing repositories and all new private and internal repositories going forward.', '这些设置将应用于0 个现有存储库以及之后新增的所有私有和内部存储库。'],
   ['• 0 available', '• 0 个可用'],
   ['This will replace sample-config as the default configuration for newly created public repositories.', '这将取代 sample-config，作为新建公共存储库的默认配置。'],
   ['Updated 123 in 19622574512 organization', '更新了 123，所属组织为 19622574512'],

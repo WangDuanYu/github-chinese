@@ -61,7 +61,7 @@ export const ISSUE_TYPE_NAMES: Readonly<Record<string, string>> = {
 /** 看板卡片存储库按钮中的存储库状态 */
 const REPOSITORY_STATUS: Readonly<Record<string, string>> = {
   public: '公共',
-  private: '专用',
+  private: '私有',
   fork: '复刻',
   archived: '已存档'
 }
@@ -134,7 +134,7 @@ export default {
     'No related issues found': '未找到相关议题',
     'Mark current issue as blocked by…': '将当前议题标记为被以下议题阻止…',
     'Mark current issue as blocking…': '将当前议题标记为阻止以下议题…',
-    'Private issues are hidden.': '专用议题已隐藏。',
+    'Private issues are hidden.': '私有议题已隐藏。',
     'Failed to remove parent issue': '删除父议题失败',
     'Unable to remove parent issue': '无法删除父议题',
     'Failed to set parent': '设置父议题失败',
@@ -339,8 +339,8 @@ export default {
     'Back to repository selection': '返回存储库选择',
     'No repositories match': '没有匹配的存储库',
     'Repository results': '存储库结果',
-    '(private)': '（专用）',
-    'private repository': '专用存储库',
+    '(private)': '（私有）',
+    'private repository': '私有存储库',
     'Could not update assignees': '无法更新受理人',
     'Could not search assignees': '无法搜索受理人',
     'Could not update labels': '无法更新标签',

@@ -36,6 +36,8 @@ const SECTIONS: Readonly<Record<string, string>> = {
  */
 export default {
   static: {
+    'Public monitoring adds alerts for generic patterns': '公共监控新增通用模式警报',
+    'Secret scanning adds a detector for Confluent': '机密扫描新增 Confluent 检测器',
     'GitHub Apps now trust Actions workflows as credentials': 'GitHub 应用现在信任 Actions 工作流作为凭据',
     'Gemini Helium in GitHub Copilot': 'GitHub Copilot 中的 Gemini Helium',
     'AI Scan adds alerts for weak and classical cryptography': 'AI 扫描新增针对弱加密和传统密码学的警报',
@@ -130,6 +132,10 @@ export default {
     // 右侧栏：最新变更、探索存储库
     'Latest changes': '最新变更',
     'View changelog →': '查看更新日志 →',
+    'Email notification fixes on github.com': 'github.com 的电子邮件通知修复',
+    'Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot': 'GitHub Copilot 中的 Claude Opus 5.6 和 Claude Sonnet 5.6',
+    'Issue timeline preview on by default and draft issue status': '议题时间线预览默认开启并新增草稿议题状态',
+    'GPT-Ada is now in private preview for GitHub Copilot': 'GPT-Ada 现已在 GitHub Copilot 中开放私密预览',
     'Secret scanning reduces false positives for Slack': '机密扫描减少 Slack 误报',
     'Issue statuses and repository boards are in public preview': '议题状态和存储库看板现已开放公开预览',
     'More predictable notifications on GitHub.com': 'GitHub.com 的通知更加可预测',

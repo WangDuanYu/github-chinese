@@ -41,6 +41,9 @@ const LABEL_NAMES: Readonly<Record<string, string>> = {
   invalid: '無效',
   question: '疑問',
   wontfix: '不予修正',
+  contribution: '貢獻',
+  feedback: '意見回饋',
+  rule: '規則',
   dependencies: '相依項目',
   accessibility: '無障礙'
 }

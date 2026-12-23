@@ -62,8 +62,8 @@ const REGEXP_CASES: readonly RegExpCase[] = [
   },
   {
     hits: [
-      ['Auto-deploy a private website with GitHub Pages.', '使用 GitHub 页面自动部署专用网站。'],
-      ['Auto-deploy a private website with GitHubPages.', '使用 GitHub 页面自动部署专用网站。']
+      ['Auto-deploy a private website with GitHub Pages.', '使用 GitHub 页面自动部署私有网站。'],
+      ['Auto-deploy a private website with GitHubPages.', '使用 GitHub 页面自动部署私有网站。']
     ],
     misses: ['Auto-deploy a private website with Pages.']
   },
@@ -783,9 +783,9 @@ describe('删除的冗余词条由 common-ui 提供', () => {
     ['Label: Verified', '标签：已验证'],
     ['Label: GitHub Sponsor', '标签：GitHub 赞助者'],
     ['Label: Public', '标签：公共'],
-    ['Label: Private', '标签：专用'],
+    ['Label: Private', '标签：私有'],
     ['Label: Public archive', '标签：公共存档'],
-    ['Label: Private archive', '标签：专用存档'],
+    ['Label: Private archive', '标签：私有存档'],
     ['View all', '查看全部'],
     ['Not available', '不可用'],
     ['Least recently updated', '最久未更新'],
@@ -945,7 +945,7 @@ describe('存储库列表与筛选框（完整语言包）', () => {
     ['Sponsorable', '可赞助'],
     ['No saved views', '没有已保存的视图'],
     ['Create view', '创建视图'],
-    ['Private mirror', '专用镜像']
+    ['Private mirror', '私有镜像']
   ])('%s → %s', (input, expected) => {
     expect(full.translate(input, REPOS)).toBe(expected)
   })
@@ -1535,8 +1535,8 @@ describe('组织产物页与成员详情页', () => {
       '简体',
       full,
       {
-        summary: '专用',
-        options: ['公共', '专用'],
+        summary: '私有',
+        options: ['公共', '私有'],
         tfa: '双因素安全 已启用',
         owner: 'setube 拥有 setube-organization 组织所有存储库的管理员权限，因为 setube 是所有者。',
         direct: 'setube 可直接访问 1 个存储库',

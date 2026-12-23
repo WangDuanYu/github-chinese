@@ -74,7 +74,7 @@ export default {
     'Are you sure you want to delete this space? This action cannot be undone.': '确定要删除此空间吗？此操作无法撤销。',
     'Some resources will not be duplicated': '部分资源不会被复制',
     'Private resources owned by': '归属于',
-    'will not be duplicated to the new space.': '的专用资源不会复制到新空间。',
+    'will not be duplicated to the new space.': '的私有资源不会复制到新空间。',
     'Error saving space': '保存空间出错',
     'Something went wrong while saving.': '保存时出错。',
     'Space name': '空间名称',
@@ -209,7 +209,7 @@ export default {
     [/^Total percent used: (\d+(?:\.\d+)?)%$/, '总使用率：$1%'],
     [/^Manage (New Space \d+)$/, (_, name: string) => `管理 ${name.replace(/^New Space /, '新建空间 ')}`],
     [/^New Space (\d+)$/, '新建空间 $1'],
-    [/^Private resources owned by (.+) will not be duplicated to the new space\.$/, '归属于 $1 的专用资源不会复制到新空间。'],
+    [/^Private resources owned by (.+) will not be duplicated to the new space\.$/, '归属于 $1 的私有资源不会复制到新空间。'],
     [/^(\d+) entries not shown$/, '另有 $1 项未显示'],
     [/^(\d+) \/ (\d+) possible sources selected, add fewer files\.$/, '已选择 $1 / $2 个可用来源，请减少文件。'],
     [

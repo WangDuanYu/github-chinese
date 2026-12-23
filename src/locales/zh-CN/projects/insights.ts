@@ -118,7 +118,7 @@ export default {
     'Custom charts': '自定义图表',
     'Historical charts are currently in limited feature preview.': '历史图表目前处于有限功能预览阶段。',
     'Get unlimited charts': '获取无限图表',
-    'Unlimited custom charts for private projects': '专用项目可创建无限自定义图表',
+    'Unlimited custom charts for private projects': '私有项目可创建无限自定义图表',
     // 方案名按用户要求译成中文（product-names.md）：Team / Enterprise → 团队版 / 企业版
     'Historical insights (Team or Enterprise plans only)': '历史洞察（仅限团队版或企业版计划）',
     'Save to new chart': '保存到新图表',
@@ -208,7 +208,7 @@ export default {
     [/^(Count|Sum|Average|Minimum|Maximum) of (?!\d)(.+)$/, (_, operation: string, field: string) => aggregateLabel(operation, field)],
     [
       /^Private projects are limited to (\d+) custom charts\. Make your project public or upgrade your plan to add more charts\.$/,
-      '专用项目最多只能有 $1 个自定义图表。将项目设为公共或升级计划可添加更多图表。'
+      '私有项目最多只能有 $1 个自定义图表。将项目设为公共或升级计划可添加更多图表。'
     ],
     [
       /^Displaying results for (.+)$/,

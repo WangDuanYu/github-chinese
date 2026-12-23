@@ -63,7 +63,7 @@ const TYPE_LABELS: Readonly<Record<string, string>> = {
   Templates: '模板',
   Archived: '已存档',
   Public: '公共',
-  Private: '专用'
+  Private: '私有'
 }
 const SORT_LABELS: Readonly<Record<string, string>> = {
   'Recently starred': '最近星标',
@@ -109,7 +109,7 @@ export default {
     Mirrors: '镜像',
     Templates: '模板',
     'Public archive': '公共存档',
-    'Private archive': '专用存档',
+    'Private archive': '私有存档',
     'Forked from': '复刻自',
     // 条目活动曲线的提示
     'Past year of activity': '过去一年的活动',
@@ -215,7 +215,7 @@ export default {
     template: '模板',
     sponsorable: '可赞助',
     public: '公共',
-    private: '专用',
+    private: '私有',
     name: '名称',
     'last updated': '最后更新',
     'recently starred': '最近星标',

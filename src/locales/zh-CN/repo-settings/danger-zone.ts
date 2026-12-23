@@ -5,7 +5,7 @@ const COUNT = '(\\d[\\d,]*)'
 
 /** 可见性：英文 → 中文 */
 const VISIBILITY: Readonly<Record<string, string>> = {
-  private: '专用',
+  private: '私有',
   public: '公共',
   internal: '内部'
 }
@@ -21,9 +21,9 @@ export default {
     // 更改可见性
     'Change repository visibility': '更改存储库可见性',
     'This repository is currently public.': '此存储库当前为公共存储库。',
-    'This repository is currently private.': '此存储库当前为专用存储库。',
+    'This repository is currently private.': '此存储库当前为私有存储库。',
     'This repository is currently internal.': '此存储库当前为内部存储库。',
-    'Change to private': '更改为专用',
+    'Change to private': '更改为私有',
     'Change to public': '更改为公共',
     'Change to internal': '更改为内部',
     'You cannot change the visibility of a fork. please': '无法更改复刻的可见性。请',
@@ -31,25 +31,25 @@ export default {
     'Duplicate the repository': '复制此存储库',
     'For security reasons, you cannot change the visibility of a fork.': '出于安全考虑，无法更改复刻的可见性。',
     'I want to make this repository public': '我要将此存储库设为公共',
-    'I want to make this repository private': '我要将此存储库设为专用',
+    'I want to make this repository private': '我要将此存储库设为私有',
     'I want to make this repository internal': '我要将此存储库设为内部',
     'The code will be visible to everyone who can visit https://github.com': '所有能访问 https://github.com 的人都能看到代码',
     "Attachments uploaded to this repository's issues and pull requests will not be accessible unless it is made private again.":
-      '上传到此存储库议题和拉取请求的附件将无法访问，除非重新设为专用。',
+      '上传到此存储库议题和拉取请求的附件将无法访问，除非重新设为私有。',
     'Attachments uploaded to this repository’s issues and pull requests will not be accessible unless it is made private again.':
-      '上传到此存储库议题和拉取请求的附件将无法访问，除非重新设为专用。',
+      '上传到此存储库议题和拉取请求的附件将无法访问，除非重新设为私有。',
     'Anyone can fork your repository.': '任何人都可以复刻你的存储库。',
     'All push rulesets will be disabled.': '所有推送规则集都将被禁用。',
     'Your changes will be published as activity.': '你的更改将作为活动发布。',
     'Actions history and logs will be visible to everyone.': 'GitHub 操作历史记录和日志将对所有人可见。',
     'Make this repository public': '将此存储库设为公共',
-    'Make this repository private': '将此存储库设为专用',
+    'Make this repository private': '将此存储库设为私有',
     'Make this repository internal': '将此存储库设为内部',
     'Effects of making this repository public': '将此存储库设为公共的影响',
-    'Effects of making this repository private': '将此存储库设为专用的影响',
+    'Effects of making this repository private': '将此存储库设为私有的影响',
     'Effects of making this repository internal': '将此存储库设为内部的影响',
     'Making this repository private could permanently erase these counts by removing stars and watchers associated to users that will no longer have access to this repository:':
-      '设为专用后，将删除不再拥有访问权限的用户的星标和关注，可能永久清除以下计数：',
+      '设为私有后，将删除不再拥有访问权限的用户的星标和关注，可能永久清除以下计数：',
     'If you decide to make this repository public in the future, it will not be possible to restore these stars and watchers and this will affect its repository rankings.':
       '即使以后再将此存储库设为公共，也无法恢复这些星标和关注者，并会影响存储库排名。',
     'Dependency graph and Dependabot alerts will remain enabled with permission to perform read-only analysis on this repository.':

@@ -14,6 +14,7 @@ import {
   listSources,
   MAX_CUSTOM_CATEGORIES,
   moveCategory,
+  moveSource,
   pickSource,
   removeCategory,
   removeSource,
@@ -47,6 +48,7 @@ function settingsWith(overrides: Partial<AccelerateSettings> = {}): AccelerateSe
   return {
     categories: [],
     categoryOrder: [],
+    sourceOrder: [],
     removedCategories: [],
     customSources: [],
     removedSources: [],
@@ -430,6 +432,37 @@ describe('addSource / removeSource / restoreBuiltins', () => {
     expect(removeSources(settings, ['custom-1', 'custom-2'])).toEqual({ customSources: [] })
     expect(removeSources(settings, ['wget-la', 'missing'])).toEqual({})
     expect(removeSources(settings, [])).toEqual({})
+  })
+})
+
+describe('加速源顺序', () => {
+  it('内置源与自定义源混排后，实际选源及同延迟回退使用新顺序，其他分类不变', () => {
+    const settings = settingsWith({ customSources: [{ ...MIRROR, category: 'gh-proxy' }] })
+    const moved = { ...settings, ...moveSource(settings, 'gh-proxy', MIRROR.id, 0) }
+    const sources = category(moved, 'gh-proxy').sources
+    expect(ids(sources)).toEqual(['custom-1', 'gh-proxy-hk', 'gh-proxy-cdn', 'gh-proxy-edgeone', 'gh-proxy-com'])
+    expect(pickSource(category(moved, 'gh-proxy'), link(RELEASE))?.id).toBe(MIRROR.id)
+    expect(pickSource(category(moved, 'gh-proxy'), link(RELEASE), { 'custom-1': 10, 'gh-proxy-hk': 10 })?.id).toBe(MIRROR.id)
+    expect(ids(category(moved, 'other').sources)).toEqual(ids(category(settings, 'other').sources))
+    expect(moveSource(moved, 'gh-proxy', MIRROR.id, 99)).toEqual({ sourceOrder: [] })
+    expect(moveSource(settings, 'other', MIRROR.id, 0)).toEqual({})
+    expect(moveSource(settings, 'gh-proxy', MIRROR.id, NaN)).toEqual({})
+  })
+
+  it('新源追加，删除与读取设置时移除无效、重复的排序记录，保留其他分类排序', () => {
+    const settings = settingsWith({ sourceOrder: ['gh-monlor', 'hub-ddayh', 'gh-proxy-cdn', 'gh-proxy-hk'] })
+    expect(moveSource(settings, 'gh-proxy', 'gh-proxy-hk', 0).sourceOrder).toEqual(['gh-monlor', 'hub-ddayh'])
+    const clean = sanitizeAccelerateSettings({
+      ...settings,
+      sourceOrder: ['missing', 'gh-proxy-cdn', 'gh-proxy-cdn', 'wget-la', MIRROR.id, 42],
+      removedCategories: ['wget-la'],
+      customSources: [MIRROR]
+    })
+    expect(clean.sourceOrder).toEqual(['gh-proxy-cdn', MIRROR.id])
+    expect(ids(category(clean, 'gh-proxy').sources)).toEqual(['gh-proxy-cdn', 'gh-proxy-hk', 'gh-proxy-edgeone', 'gh-proxy-com'])
+    const deleted = sanitizeAccelerateSettings({ ...clean, ...removeSource(clean, 'gh-proxy-cdn') })
+    expect(deleted.sourceOrder).toEqual([MIRROR.id])
+    expect(sanitizeAccelerateSettings({ sourceOrder: 'ghfast' }).sourceOrder).toEqual([])
   })
 })
 

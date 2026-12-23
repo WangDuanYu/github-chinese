@@ -170,7 +170,7 @@ export default {
     'Registry package published or updated in a repository.': '存储库中发布或更新了注册表软件包。',
     'Release created, edited, published, unpublished, or deleted.': '发行版被创建、编辑、发布、取消发布或删除。',
     'Repository created, deleted, archived, unarchived, publicized, privatized, edited, renamed, or transferred.':
-      '存储库被创建、删除、存档、取消存档、设为公共、设为专用、编辑、重命名或转让。',
+      '存储库被创建、删除、存档、取消存档、设为公共、设为私有、编辑、重命名或转让。',
     'Repository advisories': '存储库公告',
     'Repository advisory published or reported.': '存储库公告被发布或报告。',
     'Repository imports': '存储库导入',
@@ -200,7 +200,7 @@ export default {
     'Team added or modified on a repository.': '团队被添加到存储库或在存储库中被修改。',
     'Team is created, deleted, edited, or added to/removed from a repository.': '团队被创建、删除、编辑，或被添加到存储库/从存储库移除。',
     'Visibility changes': '可见性更改',
-    'Repository changes from private to public.': '存储库从专用变为公共。',
+    'Repository changes from private to public.': '存储库从私有变为公共。',
     'User stars a repository.': '用户为存储库加星标。',
     'Wiki page updated.': 'Wiki 页面已更新。',
     'Workflow jobs': '工作流作业',

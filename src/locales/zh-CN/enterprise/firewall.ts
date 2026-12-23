@@ -48,7 +48,7 @@ export default {
     'Edit minimum package age': '编辑软件包发布后最短等待时间',
     'Registry ecosystem': '注册表生态系统',
     'Set up the package firewall as your private npm registry for this enterprise with a':
-      '将软件包防火墙设为此企业的专用 npm 注册表时请使用',
+      '将软件包防火墙设为此企业的私有 npm 注册表时请使用',
     '. Keep the variable references in the configuration unchanged. Securely store tokens with':
       '。请保持配置中的变量引用不变。要安全地存储令牌，请使用',
     'npm config': 'npm 配置',

@@ -187,7 +187,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
       ['I’m not interested in forked repositories from mona', '对 mona 复刻的存储库不感兴趣'],
       ["I'm not interested in published releases from github-actions[bot]", '对来自 github-actions[bot] 的已发布发行版不感兴趣'],
       ["I'm not interested in merged pull requests from setube", '对来自 setube 的已合并拉取请求不感兴趣'],
-      ["I'm not interested in private to public repositories from setube", '对来自 setube 的专用转公开存储库不感兴趣'],
+      ["I'm not interested in private to public repositories from setube", '对来自 setube 的私有转公开存储库不感兴趣'],
       ["I'm not interested in created repositories from setube", '对来自 setube 的已创建存储库不感兴趣'],
       [
         "This will remove janestreet/agent_skills from the 1 list that it's been added to.",
@@ -210,7 +210,7 @@ const REGEXP_CASES: readonly RegExpCase[] = [
       ['I want to see fewer trending repositories', '减少热门存储库动态'],
       ['I want to see fewer published releases', '减少已发布发行版的动态'],
       ['I want to see fewer merged pull requests', '减少已合并拉取请求动态'],
-      ['I want to see fewer private to public repositories', '减少专用转公开存储库动态'],
+      ['I want to see fewer private to public repositories', '减少私有转公开存储库动态'],
       ['I want to see fewer created repositories', '减少已创建存储库动态'],
       ['I want to see fewer followed users', '减少关注用户动态']
     ],
@@ -482,7 +482,11 @@ describe('dashboard 静态词条', () => {
     ['GitHub Copilot in VS Code, November 2026 releases', 'GitHub Copilot 在 VS Code 中的 2026 年 11 月版本更新'],
     ['Repository code coverage view is now in public preview', '儲存庫程式碼涵蓋率檢視現已開放公開預覽'],
     ['Billing contact email verification is now available', '帳單聯絡電子郵件驗證現已推出'],
-    ['New GitHub Apps and OAuth apps require expiring user tokens', '新的 GitHub 應用程式和 OAuth 應用程式必須使用會到期的使用者權杖']
+    ['New GitHub Apps and OAuth apps require expiring user tokens', '新的 GitHub 應用程式和 OAuth 應用程式必須使用會到期的使用者權杖'],
+    ['Email notification fixes on github.com', 'github.com 的電子郵件通知修正'],
+    ['Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot', 'GitHub Copilot 中的 Claude Opus 5.6 和 Claude Sonnet 5.6'],
+    ['Issue timeline preview on by default and draft issue status', '議題時間軸預覽預設開啟並新增草稿議題狀態'],
+    ['GPT-Ada is now in private preview for GitHub Copilot', 'GPT-Ada 現已在 GitHub Copilot 中開放私人預覽']
   ])('繁体中文翻译首页动态标题：%s', (source, expected) => {
     expect(createMatcher(zhTW).translate(source, ['common', 'dashboard'])).toBe(expected)
   })
@@ -494,6 +498,10 @@ describe('dashboard 静态词条', () => {
     ['Repository code coverage view is now in public preview', '存储库代码覆盖率视图现已开放公开预览'],
     ['Billing contact email verification is now available', '账单联系邮箱验证现已可用'],
     ['New GitHub Apps and OAuth apps require expiring user tokens', '新建的 GitHub 应用和 OAuth 应用必须使用会过期的用户令牌'],
+    ['Email notification fixes on github.com', 'github.com 的电子邮件通知修复'],
+    ['Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot', 'GitHub Copilot 中的 Claude Opus 5.6 和 Claude Sonnet 5.6'],
+    ['Issue timeline preview on by default and draft issue status', '议题时间线预览默认开启并新增草稿议题状态'],
+    ['GPT-Ada is now in private preview for GitHub Copilot', 'GPT-Ada 现已在 GitHub Copilot 中开放私密预览'],
     ['View changelog →', '查看更新日志 →'],
     ['Explore repositories', '探索存储库'],
     ['Your teams', '你的团队'],
@@ -591,6 +599,8 @@ describe('dashboard 静态词条', () => {
   it('翻译仪表板的最新 GitHub 更新标题，支持简繁体', () => {
     const tw = createMatcher(zhTW)
     const cases = [
+      ['Public monitoring adds alerts for generic patterns', '公共监控新增通用模式警报', '公開監控新增通用模式警示'],
+      ['Secret scanning adds a detector for Confluent', '机密扫描新增 Confluent 检测器', '機密掃描新增 Confluent 偵測器'],
       [
         'Per-model token breakdown in the AI usage REST API',
         'AI 使用情况 REST API 中新增按模型分类的额度明细',

@@ -7,7 +7,7 @@ import { zhTW } from '../../../src/locales/zh-TW'
 import { $, settle } from './helpers'
 
 const UI = [
-  ['/octocat/example/settings/pages', 'GitHub Page visibility is private', 'GitHub 页面可见性为专用', 'GitHub 頁面可見性為私人'],
+  ['/octocat/example/settings/pages', 'GitHub Page visibility is private', 'GitHub 页面可见性为私有', 'GitHub 頁面可見性為私人'],
   ['/octocat/example/settings/security', 'Edit pattern', '编辑模式', '編輯模式'],
   ['/octocat/example/settings/security', 'Delete pattern', '删除模式', '刪除模式'],
   ['/octocat/example/settings/security_analysis/custom_patterns/1', 'Update pattern', '更新模式', '更新模式'],

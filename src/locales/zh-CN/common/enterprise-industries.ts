@@ -357,7 +357,7 @@ export default {
     'Contact us': '联系我们',
     'Who qualifies for GitHub for Nonprofits?': '哪些组织符合 GitHub 非营利组织计划的资格？',
     'Nonprofit organizations that are 501(c)(3) or equivalent and are non-governmental, non-academic, non-commercial, and non-political in nature are eligible for a free GitHub Team Plan with unlimited private repositories and unlimited users or 25% off of GitHub Enterprise Cloud.':
-      '符合 501(c)(3) 或同等资格，且具有非政府、非学术、非商业和非政治性质的非营利组织，可免费使用包含无限专用存储库和无限用户的 GitHub 团队版方案，或享受 GitHub 企业云七五折优惠。',
+      '符合 501(c)(3) 或同等资格，且具有非政府、非学术、非商业和非政治性质的非营利组织，可免费使用包含无限私有存储库和无限用户的 GitHub 团队版方案，或享受 GitHub 企业云七五折优惠。',
     'What if our organization does not qualify for nonprofit status but works in the social sector?':
       '我们的组织从事社会公益事业，但不符合非营利组织资格，怎么办？',
     'At this time, we only support registered 501(c)(3) or equivalent organizations. In the future, we hope to provide additional programmatic support to social sector organizations.':

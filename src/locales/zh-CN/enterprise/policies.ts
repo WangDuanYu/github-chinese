@@ -69,10 +69,10 @@ export default {
     'Members with admin permissions will be able to delete issues.': '拥有管理权限的成员将能够删除议题。',
     'Members can now create public and internal repositories.': '成员现在可以创建公共和内部存储库。',
     'Members can now create internal repositories.': '成员现在可以创建内部存储库。',
-    'Members can now create private and internal repositories.': '成员现在可以创建专用和内部存储库。',
+    'Members can now create private and internal repositories.': '成员现在可以创建私有和内部存储库。',
     'Members can now create public repositories.': '成员现在可以创建公共存储库。',
-    'Members can now create private repositories.': '成员现在可以创建专用存储库。',
-    'Members can now create public and private repositories.': '成员现在可以创建公共和专用存储库。',
+    'Members can now create private repositories.': '成员现在可以创建私有存储库。',
+    'Members can now create public and private repositories.': '成员现在可以创建公共和私有存储库。',
     'Organizations that match the matching pattern will be targeted by this policy.': '此策略将应用于符合匹配模式的组织。',
     'Organizations that do not match the matching pattern will be targeted by this policy.': '此策略将应用于不符合匹配模式的组织。',
     'The policy will be evaluated and the selected actor(s) will be prompted to bypass': '将评估此策略，并提示选定的参与者是否要绕过该策略',
@@ -109,8 +109,8 @@ export default {
       '下方显示未应用企业策略时各组织的设置。如果将此设置调整为',
     ', then the organizations will use the configuration outlined below.': '，各组织将使用下方列出的配置。',
     'Repository admins can now invite outside collaborators.': '存储库管理员现在可以邀请外部协作者。',
-    'Private and internal repository forks are disabled and enforced for this enterprise.': '此企业已强制禁止复刻专用和内部存储库。',
-    'Private and internal repository forks policy removed.': '已移除专用和内部存储库的复刻策略。',
+    'Private and internal repository forks are disabled and enforced for this enterprise.': '此企业已强制禁止复刻私有和内部存储库。',
+    'Private and internal repository forks policy removed.': '已移除私有和内部存储库的复刻策略。',
     'Change base permission to "No policy"': '将基础权限更改为“无策略”',
     'The base repository permission policy is removed.': '已移除存储库基础权限策略。',
     'Users will be removed from the enterprise when removed from all organizations.': '用户从所有组织中移除后，也将从企业中移除。',
@@ -118,7 +118,7 @@ export default {
       '用户从所有组织中移除后，将以未隶属组织的用户身份留在企业中。',
     'Members can no longer create repositories.': '成员不能再创建存储库。',
     'Organization administrators can now change this setting for individual organizations.': '组织管理员现在可以为各个组织单独更改此设置。',
-    'Members can now create public, private, and internal repositories.': '成员现在可以创建公共、专用和内部存储库。',
+    'Members can now create public, private, and internal repositories.': '成员现在可以创建公共、私有和内部存储库。',
     'Repository admins will not be able to invite outside collaborators.': '存储库管理员将无法邀请外部协作者。',
     'Enterprise owners only can now invite outside collaborators.': '现在只有企业所有者可以邀请外部协作者。',
     'Deploy key policy removed.': '已移除部署密钥策略。',
@@ -143,9 +143,9 @@ export default {
     'This will enable codespaces for all organizations.': '这将为所有组织启用代码空间。',
     'Your GitHub Codespaces access policy has been updated.': '已更新 GitHub 代码空间访问策略。',
     'Any codespaces associated with private or internal repositories in the unselected organizations will be deleted.':
-      '未选中组织的专用或内部存储库所关联的代码空间都将被删除。',
+      '未选中组织的私有或内部存储库所关联的代码空间都将被删除。',
     'All codespaces from internal and private repositories within your enterprise will be deleted.':
-      '企业内所有内部和专用存储库的代码空间都将被删除。',
+      '企业内所有内部和私有存储库的代码空间都将被删除。',
     'Evaluate this policy to trial policies and view insights': '评估此策略以试用策略并查看洞察',
     'Evaluate this policy to trial policies and viewinsights': '评估此策略以试用策略并查看洞察',
     'Organization targeting determines which repositories will be protected by this policy.': '组织范围决定此策略将保护哪些存储库。',
@@ -174,7 +174,7 @@ export default {
       '如果新名称仍受原有全部规则集约束，或管理员有绕过权限，存储库管理员便可重命名受企业规则集保护的分支。',
     'Only enterprise owners can rename branches protected by enterprise rulesets.': '只有企业所有者可以重命名受企业规则集保护的分支。',
     'Organization members can create public repositories.': '组织成员可以创建公共存储库。',
-    'Organization members can create private repositories.': '组织成员可以创建专用存储库。',
+    'Organization members can create private repositories.': '组织成员可以创建私有存储库。',
     'Internal repositories': '内部存储库',
     'Organization members can create internal repositories.': '组织成员可以创建内部存储库。',
     'Organization members cannot create repositories.': '组织成员不能创建存储库。',
@@ -241,7 +241,7 @@ export default {
     'All users that are not a member or owner of the repository and not a member of the organization will require approval to run workflows.':
       '非存储库成员或所有者且非组织成员的所有用户，都必须获得批准才能运行工作流。',
     'These settings apply to private and internal repositories. Organization and repository administrators will only be able to change the settings that are enabled here.':
-      '这些设置适用于专用和内部存储库。组织和存储库管理员只能更改此处启用的设置。',
+      '这些设置适用于私有和内部存储库。组织和存储库管理员只能更改此处启用的设置。',
     'Choose the default permissions granted to the GITHUB_TOKEN when running workflows in this enterprise. You can specify more granular permissions in the workflow using YAML.':
       '选择此企业中的工作流运行时授予 GITHUB_TOKEN 的默认权限。你可以在工作流的 YAML 中指定更细化的权限。',
     'Organization and repository administrators will only be able to change the default permissions to a more restrictive setting.':
@@ -289,7 +289,7 @@ export default {
     'Organization members can clone, pull, push, and add new collaborators to all organization repositories.':
       '组织成员可以克隆、拉取、推送组织中的所有存储库，并添加协作者。',
     'Organization members with admin permissions can change project visibilities.': '具有管理员权限的组织成员可以更改项目的可见性。',
-    'Organization members can fork private repositories.': '组织成员可以复刻专用存储库。',
+    'Organization members can fork private repositories.': '组织成员可以复刻私有存储库。',
     'Organization members can invite outside collaborators.': '组织成员可以邀请外部协作者。',
     'Organization members can only clone and pull public repositories.': '组织成员只能克隆和拉取公共存储库。',
     'Organization members can only fork public repositories.': '组织成员只能复刻公共存储库。',
@@ -298,17 +298,17 @@ export default {
       '允许组织所有者在自己的组织中创建网络配置。',
     'Organization owners cannot create their own network configurations and are restricted to using configurations created by the enterprise.':
       '组织所有者无法自行创建网络配置，只能使用企业创建的配置。',
-    'Organizations always allow private and internal repositories to be forked.': '组织始终允许复刻专用和内部存储库。',
+    'Organizations always allow private and internal repositories to be forked.': '组织始终允许复刻私有和内部存储库。',
     'Organizations can set their own deploy keys policy. New organizations will have the policy disabled by default.':
       '组织可以自行设置部署密钥策略。新组织默认禁用此策略。',
     'Organizations choose whether to allow organization projects.': '由组织选择是否允许使用组织项目。',
-    'Organizations choose whether to allow private and internal repositories to be forked.': '由组织选择是否允许复刻专用和内部存储库。',
+    'Organizations choose whether to allow private and internal repositories to be forked.': '由组织选择是否允许复刻私有和内部存储库。',
     'Organizations choose whether to allow project admin members to change project visibility.':
       '由组织选择是否允许具有管理员权限的成员更改项目可见性。',
-    'Organizations never allow private or internal repositories to be forked.': '组织始终禁止复刻专用和内部存储库。',
+    'Organizations never allow private or internal repositories to be forked.': '组织始终禁止复刻私有和内部存储库。',
     'Organizations always allow project admin members to change project visibility.': '组织始终允许具有管理员权限的成员更改项目可见性。',
     'Organizations never allow project admin members to change project visibility.': '组织始终禁止具有管理员权限的成员更改项目可见性。',
-    'Private repository forking': '专用存储库复刻',
+    'Private repository forking': '私有存储库复刻',
     'Organization projects': '组织项目',
     "View organizations' base permissions policy": '查看组织基本权限策略',
     "View organizations' repository creation policy": '查看组织存储库创建策略',
@@ -320,7 +320,7 @@ export default {
     'Members can create repositories': '成员可以创建存储库',
     'Members will only be allowed to create the specified types of repositories.': '成员只能创建指定类型的存储库。',
     'If enabled, forking is allowed on all private and internal repositories belonging to this enterprise. If disabled, forking is forbidden on all private and internal repositories belonging to this enterprise.':
-      '启用后，允许复刻此企业拥有的所有专用和内部存储库。禁用后，禁止复刻这些存储库。',
+      '启用后，允许复刻此企业拥有的所有私有和内部存储库。禁用后，禁止复刻这些存储库。',
     'outside collaborators': '外部协作者',
     'Choose the default branch name for new repositories belonging to this enterprise. You might want to change the default name due to different workflows, or because your integrations still require “master” as the default branch name. You can always change the':
       '选择此企业中新建存储库的默认分支名称。你可能需要根据不同工作流，或因集成仍要求使用“master”作为默认分支名称而更改此名称。如有需要，',
