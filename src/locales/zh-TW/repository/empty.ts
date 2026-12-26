@@ -32,6 +32,7 @@ const regexp: readonly RegExpRule[] = [
  * 引导卡片的申请已提交、申请被拒整句（相邻文本节点拼接后匹配）由 code 词典处理。
  */
 export default {
+  contextual: [['.blankslate > h3', { Forking: '正在分叉' }]],
   static: {
     // 无写入访问权限的空存储库：要不要看看 <YouTube 上的 GitHub 頻道> 來打發等待時間？
     'This repository is empty.': '此儲存庫是空的。',

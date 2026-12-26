@@ -451,6 +451,8 @@ export default {
     ]
   ],
   attributeRules: [
+    ['[role="toolbar"]', 'aria-label', /^Reactions for the description$/, '對描述的表情回應'],
+    ['[role="toolbar"] button', 'aria-label', /^React to the description$/, '為描述新增表情回應'],
     ['details[data-clamped-content-rest] > summary', 'aria-label', /^(\d[\d,]*) lines hidden$/, (_, count: string) => `已隱藏 ${count} 行`],
     [
       'details[data-clamped-content-rest] > summary',

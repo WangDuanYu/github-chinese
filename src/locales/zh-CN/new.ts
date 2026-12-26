@@ -636,7 +636,6 @@ const base = {
     [/^Contribute back to ([\w.-]+\/[\w.-]+) by adding your own branch\.$/, '通过添加你自己的分支向 $1 回馈贡献。'],
     [/^You are creating a fork in the ([\w.-]+) organization\.$/, '你正在 $1 组织中创建复刻。'],
     [/^Fork ([\w.-]+\/[\w.-]+)$/, '复刻 $1'],
-    [/^Forking ([\w.-]+\/[\w.-]+)$/, '正在复刻 $1'],
     // 导入
     [/^Updating branches and (\d+) commit authors?(…|\.\.\.)$/, '正在更新分支和 $1 个提交作者$2'],
     [

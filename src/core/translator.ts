@@ -1628,6 +1628,14 @@ export function createTranslator(options: TranslatorOptions): Translator {
       return translated
     }
     if (parent === null) return undefined
+    // 复刻进度的前缀与源存储库全名共用文本节点，其他位置的同名标题保留原文。
+    if (parent.localName === 'h3' && /^\s*Forking\s+[\w.-]+\/[\w.-]+\s*$/.test(source)) {
+      const prefix = matcher.contextual('Forking', pages).find(([selector]) => parent.matches(selector))?.[1]
+      if (prefix !== undefined) {
+        contextualNodes.add(node)
+        return source.replace('Forking', () => prefix)
+      }
+    }
     const candidates = matcher.contextual(source, pages)
     if (candidates.length === 0) contextualNodes.delete(node)
     else contextualNodes.add(node)

@@ -202,7 +202,12 @@ export default {
     'You’re receiving notifications because you modified the open/close state.': '你因變更了開啟/關閉狀態而收到通知。',
     "You're not receiving notifications from this thread.": '你不會收到此討論串的通知。'
   },
+  attributeRules: [
+    ['#dialog-show-maintainer-edits-help', 'aria-label', /^Learn more about allowing maintainer edits$/, '進一步瞭解允許維護者編輯']
+  ],
   regexp: [
+    // 比较页帮助弹窗也会将存储库名和权限说明放在同一个 strong 中，分支名仍是独立节点。
+    [/^users with write access to ([\w.-]+\/[\w.-]+) can add new commits$/, '對 $1 具有寫入權限的使用者可以加入新的提交'],
     // 审查者提示
     [/^Code owner of (\d[\d,]*) files? in this pull request$/, '此拉取請求中 $1 個檔案的程式碼擁有者'],
     [new RegExp(`^Awaiting requested review from ${LOGIN}$`), '正在等待 $1 的審查'],

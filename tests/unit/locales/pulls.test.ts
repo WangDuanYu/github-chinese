@@ -931,6 +931,16 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['Dismissing the review will mark this conversation as resolved.']
   },
 
+  // sidebar：维护者编辑帮助
+  {
+    hits: [
+      [
+        'users with write access to octo-org/hello-world can add new commits',
+        '对 octo-org/hello-world 具有写入访问权限的用户可以添加新提交'
+      ]
+    ],
+    misses: ['users with write access to example can add new commits']
+  },
   // sidebar：审查者
   {
     hits: [
@@ -3302,6 +3312,28 @@ describe('pulls 行内句', () => {
     translator = render(`
       <span id="split"><span>locked as</span> <strong>too heated</strong> <span>and limited conversation to collaborators</span></span>`)
     expect(shown('split')).toBe('将对话锁定为 争论过激 并限制为仅协作者可评论')
+  })
+
+  it.each([
+    ['简体', zhCN, '了解允许维护者编辑的详情', '对 octo-org/hello-world 具有写入访问权限的用户可以添加新提交'],
+    ['繁体', zhTW, '進一步瞭解允許維護者編輯', '對 octo-org/hello-world 具有寫入權限的使用者可以加入新的提交']
+  ] as const)('%s 比较页的维护者编辑帮助保留存储库和分支名', (_, bundle, label, message) => {
+    document.body.innerHTML = `
+      <button id="dialog-show-maintainer-edits-help" aria-label="Learn more about allowing maintainer edits"></button>
+      <dialog id="maintainer-edits-help" open><p>If checked, <strong>users with write access to octo-org/hello-world
+        can add new commits</strong> to your <span class="branch-name">fix/sample</span> branch.</p></dialog>`
+    translator = createTranslator({
+      matcher: createMatcher(bundle),
+      host: window,
+      resolvePages: () => ['common', 'repository', 'commits', 'pulls']
+    })
+    translator.start()
+    expect(document.querySelector('button')?.getAttribute('aria-label')).toBe(label)
+    expect(document.querySelector('strong')?.textContent).toBe(message)
+    expect(document.querySelector('.branch-name')?.textContent).toBe('fix/sample')
+    translator.stop()
+    expect(document.querySelector('button')?.getAttribute('aria-label')).toBe('Learn more about allowing maintainer edits')
+    expect(document.querySelector('strong')?.textContent).toContain('users with write access to octo-org/hello-world')
   })
 
   it('经典锁定对话框与比较页维护者编辑说明：片段按原文顺序拼读', () => {

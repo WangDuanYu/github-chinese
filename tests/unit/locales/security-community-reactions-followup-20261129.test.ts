@@ -20,6 +20,8 @@ describe.each([
     other: zhTW,
     lang: 'zh-TW' as const,
     react: '添加反应',
+    toolbar: '对描述的反应',
+    button: '为描述添加反应',
     otherReact: '新增表情回應',
     count: '已创建 1 个拉取请求',
     nextCount: '已创建 12 个拉取请求',
@@ -32,6 +34,8 @@ describe.each([
     other: zhCN,
     lang: 'zh-CN' as const,
     react: '新增表情回應',
+    toolbar: '對描述的表情回應',
+    button: '為描述新增表情回應',
     otherReact: '添加反应',
     count: '已建立 1 個拉取請求',
     nextCount: '已建立 12 個拉取請求',
@@ -73,11 +77,17 @@ describe.each([
 
   it.each([PR_PATH, PR_PATH + '?overview=true', PR_PATH + '/files'])('PR %s 反应提示限定在笑脸按钮工具栏', async path => {
     const t = start(
-      TOOLBAR + '<p id="library">React</p><span id="other-tooltip" data-component="Tooltip" role="tooltip">React</span>',
+      TOOLBAR +
+        '<p id="library">React</p><span id="other-tooltip" data-component="Tooltip" role="tooltip">React</span>' +
+        '<button id="other-button" aria-label="React to the description"></button>',
       path
     )
     const tooltip = document.getElementById('reaction-tooltip')!
     const button = document.querySelector('button')!
+    const toolbar = button.closest('[role="toolbar"]')!
+    expect(toolbar.getAttribute('aria-label')).toBe(locale.toolbar)
+    expect(button.getAttribute('aria-label')).toBe(locale.button)
+    expect(document.getElementById('other-button')?.getAttribute('aria-label')).toBe('React to the description')
     expect(tooltip.textContent).toBe(locale.react)
     expect(document.getElementById('library')!.textContent).toBe('React')
     expect(document.getElementById('other-tooltip')!.textContent).toBe('React')
@@ -87,9 +97,12 @@ describe.each([
     expect(tooltip.textContent).toBe(locale.react)
     t.setLocale(createMatcher(locale.other), locale.lang)
     expect(tooltip.textContent).toBe(locale.otherReact)
+    expect(toolbar.getAttribute('aria-label')).toBe(locale.lang === 'zh-TW' ? '對描述的表情回應' : '对描述的反应')
     expect(document.querySelector('button')).toBe(button)
     t.stop()
     expect(tooltip.textContent).toBe('React')
+    expect(toolbar.getAttribute('aria-label')).toBe('Reactions for the description')
+    expect(button.getAttribute('aria-label')).toBe('React to the description')
   })
 
   it('动态插入真实反应工具栏后翻译提示', async () => {

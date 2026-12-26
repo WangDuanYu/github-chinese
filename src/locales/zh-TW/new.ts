@@ -640,7 +640,6 @@ const base = {
     [/^Contribute back to ([\w.-]+\/[\w.-]+) by adding your own branch\.$/, '透過新增你自己的分支向 $1 回饋貢獻。'],
     [/^You are creating a fork in the ([\w.-]+) organization\.$/, '你正在 $1 組織中建立分叉。'],
     [/^Fork ([\w.-]+\/[\w.-]+)$/, '分叉 $1'],
-    [/^Forking ([\w.-]+\/[\w.-]+)$/, '正在分叉 $1'],
     // 导入
     [/^Updating branches and (\d+) commit authors?(…|\.\.\.)$/, '正在更新分支和 $1 位提交作者$2'],
     [

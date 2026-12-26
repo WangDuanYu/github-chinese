@@ -200,7 +200,6 @@ const REGEXP_CASES: readonly RegExpCase[] = [
     misses: ['You are creating a fork in the acme enterprise.']
   },
   { hits: [['Fork octocat/hello-world', '复刻 octocat/hello-world']], misses: ['Fork this repository'] },
-  { hits: [['Forking octocat/hello-world', '正在复刻 octocat/hello-world']], misses: ['Forking a repository'] },
   // 导入
   {
     hits: [

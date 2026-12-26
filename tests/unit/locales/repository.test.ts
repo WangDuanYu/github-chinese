@@ -1188,6 +1188,37 @@ describe('repository 忽略选择器', () => {
   })
 })
 
+describe('repository 复刻进度', () => {
+  const originalHref = location.href
+  let translator: Translator | undefined
+
+  afterEach(() => {
+    translator?.stop()
+    document.body.innerHTML = ''
+    history.replaceState(null, '', originalHref)
+  })
+
+  it.each([
+    ['zh-CN', repository, '正在复刻 octocat/Spoon-Knife'],
+    ['zh-TW', repositoryTW, '正在分叉 octocat/Spoon-Knife']
+  ] as const)('%s 在目标存储库首页翻译进度标题，保留自述文件原文', (_, dictionary, expected) => {
+    history.replaceState(null, '', '/octo-org/Spoon-Knife')
+    document.body.innerHTML = `
+      <div class="blankslate"><h3>Forking octocat/Spoon-Knife</h3></div>
+      <h3 id="title">Forking octocat/Spoon-Knife</h3>
+      <div class="blankslate"><h3 id="other">Forking a repository</h3></div>
+      <article class="markdown-body"><div class="blankslate"><h3>Forking octocat/Spoon-Knife</h3></div></article>`
+    translator = createTranslator({ matcher: createMatcher([['repository', dictionary]]), host: window })
+    translator.start()
+    expect(document.querySelector('.blankslate h3')?.textContent).toBe(expected)
+    expect(document.getElementById('title')?.textContent).toBe('Forking octocat/Spoon-Knife')
+    expect(document.getElementById('other')?.textContent).toBe('Forking a repository')
+    expect(document.querySelector('.markdown-body h3')?.textContent).toBe('Forking octocat/Spoon-Knife')
+    translator.stop()
+    expect(document.querySelector('.blankslate h3')?.textContent).toBe('Forking octocat/Spoon-Knife')
+  })
+})
+
 describe('repository 旧版页头（窄屏）上下文按钮与对话框', () => {
   let translator: Translator | undefined
 
