@@ -6,6 +6,7 @@ import { browser, type Browser } from 'wxt/browser'
 import {
   getGroupsStorage,
   githubLoginItem,
+  groupsSortFocusItem,
   groupsTokenItem,
   mergeGroupsStorage,
   normalizeRepoBranch,
@@ -204,6 +205,18 @@ export async function handleRepoRequest(engine: RepoSyncEngine, request: RepoReq
   }
 }
 
+/** 打不开设置页的新标签页时兜底：排序入口用一次性标志，让设置页挂载后自己跳到分组排序 */
+async function openOptionsFallback(target?: 'sort'): Promise<void> {
+  if (target === 'sort') await groupsSortFocusItem.setValue(true).catch(() => undefined)
+  await browser.runtime.openOptionsPage()
+}
+
+/** 从仓库工具栏打开设置页（导出便于测试回退） */
+export function openGroupsOptionsPage(target?: 'sort'): void {
+  const path = target === 'sort' ? '/options.html#groups-sort' : '/options.html#groups'
+  void browser.tabs.create({ url: browser.runtime.getURL(path) }).catch(() => openOptionsFallback(target))
+}
+
 let registered = false
 
 /** 在后台注册分组功能的消息监听（须在后台脚本顶层同步调用） */
@@ -258,7 +271,7 @@ export function registerGroupsBackground(): void {
     if (!isGroupsRequest(message) || !fromGitHubTab(sender)) return undefined
     const request: GroupsRequest = message
     if (request.type === 'ghp:groups-options') {
-      void browser.tabs.create({ url: browser.runtime.getURL('/options.html#groups') }).catch(() => browser.runtime.openOptionsPage())
+      openGroupsOptionsPage(request.target)
       sendResponse({ ok: true })
       return undefined
     }

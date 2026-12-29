@@ -12,6 +12,7 @@ import {
 } from './freshness'
 import { isPageLocalePreference, isUiLanguagePreference, type PageLocalePreference, type UiLanguagePreference } from './locale'
 import { DEFAULT_NEW_TAB_SCOPES, sanitizeNewTabScopes, type NewTabScope } from './new-tab'
+import { sanitizeTerms, type TermReplacements } from './term-replacements'
 import { DEFAULT_CUSTOM_TIME_FORMAT, isTimeFormatMode, sanitizeTimeFormat, type TimeFormatMode } from './time-format'
 import { DEFAULT_UPDATE_INTERVAL, isUpdateInterval, type UpdateInterval } from './update-settings'
 
@@ -29,6 +30,8 @@ export interface Settings extends AccelerateSettings {
   readonly enabled: boolean
   /** 汉化：翻译页面的界面文字（时间本地化、翻译标题随之）；关闭时其他功能照常（见 isTranslationOn） */
   readonly translation: boolean
+  /** 内置中文译文中的术语替换 */
+  readonly termReplacements: TermReplacements
   /** 双语对照：页面界面文字同时显示译文与原文，不影响属性、标签页标题与时间本地化 */
   readonly bilingual: boolean
   /** 双语对照的展示方式（见 shared/bilingual） */
@@ -117,6 +120,7 @@ export type CustomEntries = Readonly<Record<string, string>>
 export const DEFAULT_SETTINGS: Settings = {
   enabled: true,
   translation: true,
+  termReplacements: {},
   bilingual: false,
   bilingualStyle: 'inline',
   bilingualScopes: DEFAULT_BILINGUAL_SCOPES,
@@ -203,6 +207,7 @@ export function mergeSettings(stored: unknown, previousScopes?: unknown): Settin
   const merged: Settings = {
     enabled: pickBoolean('enabled', DEFAULT_SETTINGS.enabled),
     translation: pickBoolean('translation', DEFAULT_SETTINGS.translation),
+    termReplacements: sanitizeTerms(value.termReplacements),
     bilingual: pickBoolean('bilingual', DEFAULT_SETTINGS.bilingual),
     bilingualStyle: isBilingualStyle(value.bilingualStyle) ? value.bilingualStyle : DEFAULT_SETTINGS.bilingualStyle,
     bilingualScopes: sanitizeBilingualScopes(value.bilingualScopes),

@@ -8,7 +8,7 @@ export type GroupsRequest =
   /** 读取存储库列表；force 时不用缓存 */
   | { readonly type: 'ghp:groups-repos'; readonly owner: string; readonly kind: PageKind; readonly force?: boolean }
   /** 打开设置页的分组标签 */
-  | { readonly type: 'ghp:groups-options' }
+  | { readonly type: 'ghp:groups-options'; readonly target?: 'sort' }
 
 export type GroupsResponse<T> = { readonly ok: true; readonly data: T } | { readonly ok: false; readonly error: RepoError }
 
@@ -19,7 +19,7 @@ const OWNER = /^[A-Za-z0-9_.-]{1,100}$/
 export function isGroupsRequest(value: unknown): value is GroupsRequest {
   if (typeof value !== 'object' || value === null) return false
   const v = value as Record<string, unknown>
-  if (v.type === 'ghp:groups-options') return true
+  if (v.type === 'ghp:groups-options') return v.target === undefined || v.target === 'sort'
   return (
     v.type === 'ghp:groups-repos' &&
     typeof v.owner === 'string' &&

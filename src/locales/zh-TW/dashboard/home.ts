@@ -38,6 +38,9 @@ export default {
   static: {
     'Public monitoring adds alerts for generic patterns': '公開監控新增通用模式警示',
     'Secret scanning adds a detector for Confluent': '機密掃描新增 Confluent 偵測器',
+    'Secret scanning adds Anthropic and Baseten detectors': '機密掃描新增 Anthropic 和 Baseten 偵測器',
+    'Automations cron trigger and more in Copilot for JetBrains': 'JetBrains 版 Copilot 新增自動化 cron 觸發條件等功能',
+    'Secret scanning adds CrowdStrike and GoDaddy detectors': '機密掃描新增 CrowdStrike 和 GoDaddy 偵測器',
     'GitHub Apps now trust Actions workflows as credentials': 'GitHub 應用程式現在信任 Actions 工作流程作為憑證',
     'Gemini Helium in GitHub Copilot': 'GitHub Copilot 中的 Gemini Helium',
     'AI Scan adds alerts for weak and classical cryptography': 'AI 掃描新增針對弱式加密與傳統密碼學的警示',

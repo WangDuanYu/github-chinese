@@ -90,7 +90,7 @@ export function updatePolicy(settings: Pick<Settings, 'updateCheck' | 'updateInt
 }
 
 export interface UpdateCheckDeps {
-  fetch(url: string, init: RequestInit): Promise<Pick<Response, 'ok' | 'url'>>
+  fetch(url: string, init: RequestInit): Promise<Pick<Response, 'ok' | 'url'> & Partial<Pick<Response, 'json' | 'status'>>>
   /** 当前时间（毫秒时间戳） */
   now(): number
   manifest(): { readonly update_url?: unknown }
@@ -115,22 +115,45 @@ export const UPDATE_CHECK_DEPS: UpdateCheckDeps = {
  * HEAD：只要跳转后的地址。已有 github.com 的主机权限，跨源请求读得到；不带 Cookie 与来源页
  */
 export async function fetchLatestVersion(deps: UpdateCheckDeps = UPDATE_CHECK_DEPS): Promise<string | undefined> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), UPDATE_CHECK_TIMEOUT_MS)
-  try {
-    const response = await deps.fetch(LATEST_RELEASE_URL, {
-      method: 'HEAD',
-      cache: 'no-store',
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-      signal: controller.signal
-    })
-    return response.ok ? releaseVersion(response.url) : undefined
-  } catch {
-    return undefined
-  } finally {
-    clearTimeout(timer)
+  const api = REPOSITORY_URL.replace('https://github.com/', 'https://api.github.com/repos/') + '/releases/latest'
+  const routes = [LATEST_RELEASE_URL, 'https://gh-proxy.com/' + api, 'https://gh.gh-proxy.cn/github/' + api, 'https://gh-proxy.org/' + api]
+  let limited = false
+  for (const url of routes) {
+    if (limited && url.startsWith('https://gh-proxy.org/')) continue
+    const direct = url === LATEST_RELEASE_URL
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), UPDATE_CHECK_TIMEOUT_MS / routes.length)
+    try {
+      const response = await deps.fetch(url, {
+        method: direct ? 'HEAD' : 'GET',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: controller.signal
+      })
+      if (!response.ok) {
+        if (url.startsWith('https://gh-proxy.com/') && (response.status === 403 || response.status === 429)) limited = true
+        continue
+      }
+      if (direct) {
+        const version = releaseVersion(response.url)
+        if (version) return version
+        continue
+      }
+      // 只接受目标仓库的正式版，跳转仍走官方地址，不扩展浏览器权限。
+      const data: unknown = await response.json?.()
+      if (!data || typeof data !== 'object' || !('html_url' in data) || typeof data.html_url !== 'string') continue
+      if (!('draft' in data) || data.draft !== false || !('prerelease' in data) || data.prerelease !== false) continue
+      if (!data.html_url.startsWith(REPOSITORY_URL + '/releases/tag/')) continue
+      const version = releaseVersion(data.html_url)
+      if (version) return version
+    } catch {
+      // 网络、跨域限制或镜像错误页均交给下一条线路。
+    } finally {
+      clearTimeout(timer)
+    }
   }
+  return undefined
 }
 
 function isUpdateCheck(value: unknown): value is UpdateCheck {

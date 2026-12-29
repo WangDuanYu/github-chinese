@@ -108,6 +108,12 @@ export default {
   invalidFormat: 'Invalid format',
 
   customEntries: 'Custom dictionary',
+  termReplacements: 'Terminology',
+  termHint: 'Replace Chinese terms in built-in GitHub translations. Use up to {length} Chinese characters per term and {count} rules.',
+  originalTerm: 'Original term',
+  preferredTerm: 'Replace with',
+  termPreset: 'Quick add',
+  termInvalid: 'Enter two different Chinese terms',
   import: 'Import',
   export: 'Export',
   source: 'Source',
@@ -191,6 +197,7 @@ export default {
   scopeGlobal: 'Global',
   entryCount: '{count} entries',
   pageNumber: 'Page {page}',
+  releaseAssetsUnavailable: 'Could not load assets. Open release {tag} to view them.',
 
   purifySection: 'Search filter',
   purifySearch: 'Filter search',
@@ -319,6 +326,11 @@ export default {
   groupsEnable: 'Repository groups',
   groupsOrgs: 'Enable on organization repository pages',
   groupsOthers: "Enable on other people's repository tabs",
+  groupsSort: 'Group order',
+  groupsSortGithub: 'Follow GitHub',
+  groupsSortName: 'Name',
+  groupsSortUpdated: 'Recently updated',
+  groupsSortCustom: 'Custom',
   groupsAbout: 'About',
   groupsNoteWhere:
     "Shows repositories in collapsible groups on your own Repositories tab, on organization repository pages and on the repository dashboard (github.com/repos); the Grouped / Original switch brings GitHub's list back at any time.",

@@ -31,6 +31,28 @@ describe('normalizeText / hasLatin', () => {
 describe('createMatcher', () => {
   const matcher = createMatcher(bundle, { custom: { ' Issues ': '问题', Empty: '  ', '': 'x' } })
 
+  it('术语优先匹配长词且不连锁替换，保留行内槽位和动态名称', () => {
+    const localized = createMatcher(
+      [
+        [
+          'common',
+          {
+            scoped: { New: '新建私有存储库', Both: '存储库与仓库' },
+            inline: [['Owned by {}', '存储库所有者是 {}']],
+            regexp: [[/^Repo (.+)$/, '存储库 $1']],
+            contextual: [['.label', { Repo: '存储库' }]]
+          }
+        ]
+      ],
+      { terms: { 存储库: '仓库', 私有存储库: '私库', 仓库: '代码库' } }
+    )
+    expect(localized.translate('New', ['common'])).toBe('新建私库')
+    expect(localized.translate('Both', ['common'])).toBe('仓库与代码库')
+    expect(localized.translateInline(patternKey('Owned by {}'), ['common'])).toBe('仓库所有者是 {}')
+    expect(localized.translate('Repo 我的仓库', ['common'])).toBe('仓库 我的仓库')
+    expect(localized.contextual('Repo', ['common'])).toEqual([['.label', '仓库']])
+  })
+
   it('优先级：custom > scoped（越具体越优先）> 全局 static > regexp', () => {
     expect(matcher.translate('Issues', ['common', 'repository', 'issues'])).toBe('问题')
     expect(matcher.translate('Open', ['common', 'repository', 'issues'])).toBe('未解决')

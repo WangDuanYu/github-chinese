@@ -108,6 +108,12 @@ export default {
   invalidFormat: '格式錯誤',
 
   customEntries: '自訂詞庫',
+  termReplacements: '術語取代',
+  termHint: '取代 GitHub 介面內建譯文中的中文術語。每項最多 {length} 個漢字，最多新增 {count} 筆。',
+  originalTerm: '原術語',
+  preferredTerm: '取代為',
+  termPreset: '一鍵新增',
+  termInvalid: '請填寫兩個不同的中文詞語',
   import: '匯入',
   export: '匯出',
   source: '原文',
@@ -191,6 +197,7 @@ export default {
   scopeGlobal: '全域',
   entryCount: '{count} 筆',
   pageNumber: '第 {page} 頁',
+  releaseAssetsUnavailable: '附件載入失敗，開啟發行版 {tag} 查看',
 
   purifySection: '淨化設定',
   purifySearch: '淨化搜尋',
@@ -319,6 +326,11 @@ export default {
   groupsEnable: '儲存庫分組',
   groupsOrgs: '在組織的儲存庫頁啟用',
   groupsOthers: '在他人首頁的儲存庫頁啟用',
+  groupsSort: '分組排序',
+  groupsSortGithub: '跟隨 GitHub',
+  groupsSortName: '依名稱',
+  groupsSortUpdated: '依最近更新',
+  groupsSortCustom: '自訂',
   groupsAbout: '說明',
   groupsNoteWhere:
     '在自己首頁的「儲存庫」標籤頁、組織的儲存庫頁與新版儲存庫頁（github.com/repos），以可摺疊的分組顯示儲存庫；「分組 / 原始」可隨時切回 GitHub 的清單。',

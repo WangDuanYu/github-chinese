@@ -142,6 +142,21 @@ describe('fetchLatestVersion', () => {
     expect(await fetchLatestVersion(makeDeps({ fetch }))).toBeUndefined()
   })
 
+  it('直连失败后拒绝其他仓库的镜像响应，下一条线路仍可返回正式版', async () => {
+    const deps = makeDeps()
+    deps.fetch.mockImplementation(async url => ({
+      ok: url !== LATEST_RELEASE_URL,
+      url,
+      json: async () => ({
+        html_url: url.startsWith('https://gh-proxy.com/') ? 'https://github.com/wrong/repo/releases/tag/v9' : TAG_URL,
+        prerelease: false,
+        draft: false
+      })
+    }))
+    expect(await fetchLatestVersion(deps)).toBe('1.3.0')
+    expect(deps.fetch).toHaveBeenCalledTimes(3)
+    expect(deps.fetch.mock.calls[2]![1].credentials).toBe('omit')
+  })
   it('超时：中止请求，undefined', async () => {
     vi.useFakeTimers()
     const fetch = vi.fn<UpdateCheckDeps['fetch']>(

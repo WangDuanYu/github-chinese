@@ -1,11 +1,19 @@
-# 推送 v* 标签：检查、打包（Safari 版在 macOS 上打包），创建 GitHub Release；
-# 手动运行：检查、打包（xpi 不签名），产物在运行记录的 Artifacts 里
+# 推送 v* 标签时发布。手动运行只上传工件，可填已有标签单独补打 Safari 版。
 name: 发布
 
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      safari_tag:
+        description: '只补打指定标签的 Safari 版（如 v1.9.12），留空则完整构建'
+        type: string
+        required: false
+      safari_arm64:
+        description: '改用 macOS ARM64 构建宿主应用（默认使用 Intel）'
+        type: boolean
+        default: false
 
 concurrency:
   group: release-${{ github.ref }}
@@ -13,6 +21,7 @@ concurrency:
 
 jobs:
   release:
+    if: ${{ !inputs.safari_tag }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -141,16 +150,33 @@ jobs:
           path: ${{ env.OUT }}/
           if-no-files-found: error
 
-  # Safari 版：宿主应用（临时签名，不公证），与上面并行
+  # Safari 18.4+ 可直接加载纯扩展。独立打包，macOS 无可用机器时仍可发布。
   safari:
-    runs-on: macos-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: source
         with:
+          ref: ${{ inputs.safari_tag && format('refs/tags/{0}', inputs.safari_tag) || github.sha }}
           persist-credentials: false
+
+      - name: 核对 Safari 版本号
+        id: version
+        env:
+          TAG: ${{ inputs.safari_tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+        run: |
+          version="$(jq -r .version package.json)"
+          if [ -n "$TAG" ] && [ "$TAG" != "v$version" ]; then
+            echo "::error::标签 $TAG 与 package.json 的版本 $version 不符"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -165,34 +191,78 @@ jobs:
       - name: 安装依赖
         run: bun install --frozen-lockfile
 
-      - name: 版本号
-        id: version
-        run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
-
-      - name: 打包
-        run: |
-          xcodebuild -version
-          bun run build:safari
-          bun run pack:safari --out .output/release
-
-      # Safari 18.4+ 可直接加载扩展目录/压缩包（设置 → 开发者 → 添加临时扩展），
-      # 无需宿主应用；新版 macOS 对未签名宿主应用更严格，这条路径最稳。
       - name: 打包纯扩展（供添加临时扩展）
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          VERSION=$(jq -r .version package.json)
+          bun run build:safari
           cd .output/safari-mv3
-          zip -qr "../release/github-chinese-${VERSION}-safari.zip" .
+          zip -qr "../github-chinese-${VERSION}-safari.zip" .
 
       - name: 上传产物
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: github-chinese-${{ steps.version.outputs.version }}-safari
+          path: .output/github-chinese-${{ steps.version.outputs.version }}-safari.zip
+          if-no-files-found: error
+
+  # 宿主应用复用同一份扩展。两种机器都构建并校验 Intel 和 Apple 芯片通用应用。
+  safari-macos:
+    needs: safari
+    runs-on: ${{ inputs.safari_arm64 && 'macos-latest' || 'macos-26-intel' }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: source
+        with:
+          ref: ${{ inputs.safari_tag && format('refs/tags/{0}', inputs.safari_tag) || github.sha }}
+          persist-credentials: false
+
+      - name: 核对宿主应用与纯扩展的源码提交
+        if: steps.source.outputs.commit != needs.safari.outputs.commit
+        run: |
+          echo "::error::两次检出的提交不一致，请确认标签是否被移动"
+          exit 1
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+          no-cache: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: 安装依赖
+        run: bun install --frozen-lockfile
+
+      - name: 下载纯扩展
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-chinese-${{ needs.safari.outputs.version }}-safari
+          path: .output
+
+      - name: 打包宿主应用
+        env:
+          VERSION: ${{ needs.safari.outputs.version }}
+        run: |
+          xcodebuild -version
+          unzip -q ".output/github-chinese-${VERSION}-safari.zip" -d .output/safari-mv3
+          bun run pack:safari --out .output/release
+
+      - name: 上传宿主应用
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: github-chinese-${{ needs.safari.outputs.version }}-safari-macos
           path: .output/release/
           if-no-files-found: error
 
-  # 汇总产物发布 Release；Safari 版打包失败时照常发布，不含 Safari 版
+  # 宿主应用失败时保留纯扩展和其他已完成的产物。
   publish:
-    needs: [release, safari]
+    needs: [release, safari, safari-macos]
     if: ${{ !cancelled() && needs.release.result == 'success' && github.event_name == 'push' && github.ref_type == 'tag' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -210,6 +280,10 @@ jobs:
       - name: 核对 Safari 版
         if: needs.safari.result != 'success'
         run: echo "::warning title=safari::Safari 版打包失败，Release 不含 Safari 版"
+
+      - name: 核对 Safari 宿主应用
+        if: needs.safari.result == 'success' && needs.safari-macos.result != 'success'
+        run: echo "::warning title=safari::Safari 宿主应用未生成，已保留纯扩展包"
 
       - name: 校验和
         working-directory: ${{ env.OUT }}

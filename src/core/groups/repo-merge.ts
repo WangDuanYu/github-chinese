@@ -46,6 +46,40 @@ export function compactOwners(owners: OwnersMap): OwnersMap {
   return out
 }
 
+// 同级顺序保存在原有 groups 数组里。不同上级可独立调整，同一级两端改成不同顺序时交给冲突备份处理。
+function mergeOrder(groups: GroupDef[], base: OwnerGroups, local: OwnerGroups, remote: OwnerGroups): boolean {
+  for (const parent of new Set(groups.map(g => g.parent))) {
+    const siblings = groups.filter(g => g.parent === parent)
+    if (siblings.length < 2) continue
+    const byId = new Map(siblings.map(g => [g.id, g]))
+    const order = (s: OwnerGroups) => s.groups.filter(g => g.parent === parent && byId.has(g.id)).map(g => g.id)
+    const b = order(base)
+    const l = order(local)
+    const r = order(remote)
+    const common = new Set(b.filter(id => l.includes(id) && r.includes(id)))
+    const shared = (ids: string[]) => ids.filter(id => common.has(id)).join(',')
+    const before = shared(b)
+    const left = shared(l)
+    const right = shared(r)
+    if (left !== before && right !== before && left !== right) return false
+    // 以本次改了共有顺序的一侧为基准（都没改取远端），另一侧新加的分组按它前面最近的共有分组插回原位置
+    const localChanged = left !== before
+    const basis = localChanged ? l : r
+    const other = localChanged ? r : l
+    const ids = [...basis]
+    // 倒序插入：同一锚点下有多个新分组时，前后次序不倒
+    for (const id of [...other].reverse()) {
+      if (common.has(id) || ids.includes(id)) continue
+      const anchor = other.slice(0, other.indexOf(id)).reverse().find(x => common.has(x))
+      ids.splice(anchor === undefined ? 0 : ids.indexOf(anchor) + 1, 0, id)
+    }
+    const sorted = ids.map(id => byId.get(id)!)
+    let index = 0
+    for (const [i, group] of groups.entries()) if (group.parent === parent) groups[i] = sorted[index++]!
+  }
+  return true
+}
+
 const CONFLICT = Symbol('conflict')
 type Merged<T> = T | undefined | typeof CONFLICT
 
@@ -93,7 +127,7 @@ export function mergeOwner(base: OwnerGroups, local: OwnerGroups, remote: OwnerG
   const b = defsOf(base)
   const l = defsOf(local)
   const r = defsOf(remote)
-  // 顺序：远端的顺序在前，本地新增的接在后面
+  // 先合并分组定义，再按每个上级分别合并顺序。
   const ids = [...new Set([...remote.groups.map(g => g.id), ...local.groups.map(g => g.id), ...base.groups.map(g => g.id)])]
   const groups: GroupDef[] = []
   for (const id of ids) {
@@ -103,6 +137,7 @@ export function mergeOwner(base: OwnerGroups, local: OwnerGroups, remote: OwnerG
     groups.push(merged.parent === null ? { id, name: merged.name } : { id, name: merged.name, parent: merged.parent })
   }
 
+  if (!mergeOrder(groups, base, local, remote)) return null
   const assign: Record<string, string> = {}
   const repos = new Set([...Object.keys(base.assign), ...Object.keys(local.assign), ...Object.keys(remote.assign)])
   for (const repo of [...repos].sort((x, y) => Number(x) - Number(y))) {

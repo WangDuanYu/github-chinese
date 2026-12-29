@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createReposService, REPO_CACHE_TTL_MS } from '../../../src/core/groups/background'
+import { fakeBrowser } from 'wxt/testing/fake-browser'
+import { createReposService, openGroupsOptionsPage, REPO_CACHE_TTL_MS } from '../../../src/core/groups/background'
+import { consumeGroupsSortFocus } from '../../../src/core/groups/config'
 import { isGroupsRequest, isReposResponse } from '../../../src/core/groups/messages'
 import { detectOrgRepositoriesPage, detectUserRepositoriesPage, pickAdapter } from '../../../src/core/groups/pages'
 import { createRepoApi, normalizeGroupsToken, parseLinkNext, toRepoSummary } from '../../../src/core/groups/repos'
@@ -148,6 +150,9 @@ describe('后台的列表服务', () => {
 
 describe('消息与页面识别', () => {
   it('isGroupsRequest 校验字段', () => {
+    expect(isGroupsRequest({ type: 'ghp:groups-options' })).toBe(true)
+    expect(isGroupsRequest({ type: 'ghp:groups-options', target: 'sort' })).toBe(true)
+    expect(isGroupsRequest({ type: 'ghp:groups-options', target: 'other' })).toBe(false)
     expect(isGroupsRequest({ type: 'ghp:groups-repos', owner: 'octo', kind: 'user' })).toBe(true)
     expect(isGroupsRequest({ type: 'ghp:groups-repos', owner: '../x', kind: 'user' })).toBe(false)
     expect(isGroupsRequest({ type: 'ghp:groups-repos', owner: 'octo', kind: 'team' })).toBe(false)
@@ -163,5 +168,26 @@ describe('消息与页面识别', () => {
     expect(detectOrgRepositoriesPage('https://github.com/orgs/my-org/people')).toBeNull()
     expect(pickAdapter('https://github.com/orgs/my-org/repositories')?.adapter.kind).toBe('org')
     expect(pickAdapter('https://github.com/settings')).toBeNull()
+  })
+})
+
+describe('设置页的快捷入口', () => {
+  it('新标签页打不开时用一次性标志把设置页带到分组排序', async () => {
+    fakeBrowser.reset()
+    vi.spyOn(fakeBrowser.tabs, 'create').mockRejectedValue(new Error('失败'))
+    const openOptions = vi.spyOn(fakeBrowser.runtime, 'openOptionsPage').mockResolvedValue(undefined)
+    openGroupsOptionsPage('sort')
+    await vi.waitFor(() => expect(openOptions).toHaveBeenCalled())
+    expect(await consumeGroupsSortFocus()).toBe(true)
+    // 读到即清除，下次打开设置页不会误跳
+    expect(await consumeGroupsSortFocus()).toBe(false)
+  })
+
+  it('新标签页能打开时不写标志', async () => {
+    fakeBrowser.reset()
+    const create = vi.spyOn(fakeBrowser.tabs, 'create').mockResolvedValue({} as never)
+    openGroupsOptionsPage('sort')
+    await vi.waitFor(() => expect(create).toHaveBeenCalled())
+    expect(await consumeGroupsSortFocus()).toBe(false)
   })
 })

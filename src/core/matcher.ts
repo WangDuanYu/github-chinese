@@ -1,3 +1,4 @@
+import { compileTerms, type TermReplacements } from '../shared/term-replacements'
 import { generalizeKey, keyMatches, NUM_SLOT, patternKey, patternRegExp } from './inline-key'
 import { createRegExpIndex, type RegExpIndex } from './regexp-index'
 import { addEntries, type Table } from './table'
@@ -25,6 +26,7 @@ export interface MatcherOptions {
    * 标签区域不参与（见 translateLabel）
    */
   readonly custom?: Readonly<Record<string, string>>
+  readonly terms?: TermReplacements
   /** 每个页面范围的缓存上限 */
   readonly maxCacheSize?: number
 }
@@ -228,6 +230,7 @@ export function createMatcher(bundle: LocaleBundle, options: MatcherOptions = {}
     page.contextual.push(...(dict.contextual ?? []).map(compileContextual))
   }
   const custom = compileCustom(options.custom)
+  const replaceTerms = compileTerms(options.terms)
   const maxCacheSize = options.maxCacheSize ?? DEFAULT_MAX_CACHE_SIZE
   const caches = new Map<string, Map<string, string | null>>()
 
@@ -237,10 +240,10 @@ export function createMatcher(bundle: LocaleBundle, options: MatcherOptions = {}
     for (let i = scope.length - 1; i >= 0; i--) {
       const page = pages.get(scope[i]!)
       const hit = page && scopedOf(page).get(text)
-      if (hit !== undefined) return hit
+      if (hit !== undefined) return replaceTerms(hit, text)
     }
     const globalHit = globalStatic.get(text)
-    if (globalHit !== undefined) return globalHit
+    if (globalHit !== undefined) return replaceTerms(globalHit, text)
     for (let i = scope.length - 1; i >= 0; i--) {
       const page = pages.get(scope[i]!)
       if (!page || page.regexp.length === 0) continue
@@ -248,7 +251,7 @@ export function createMatcher(bundle: LocaleBundle, options: MatcherOptions = {}
       for (const { rule, prefix } of page.index.candidates(text)) {
         if (!text.startsWith(prefix)) continue
         const result = applyRule(text, rule)
-        if (result !== undefined) return result
+        if (result !== undefined) return replaceTerms(result, text)
       }
     }
     return undefined
@@ -296,7 +299,21 @@ export function createMatcher(bundle: LocaleBundle, options: MatcherOptions = {}
   }
 
   function attributeRules(scope: readonly PageKey[]): readonly AttributeRule[] {
-    return [...scope].reverse().flatMap(key => pages.get(key)?.attributeRules ?? [])
+    const rules = [...scope].reverse().flatMap(key => pages.get(key)?.attributeRules ?? [])
+    if (!options.terms || !Object.keys(options.terms).length) return rules
+    return rules.map(([selector, name, pattern, replacement]): AttributeRule => {
+      if (name === 'href') return [selector, name, pattern, replacement]
+      if (typeof replacement === 'string') return [selector, name, pattern, replaceTerms(replacement, '')]
+      return [
+        selector,
+        name,
+        pattern,
+        (source, ...args) => {
+          const hit = replacement(source, ...args)
+          return hit === undefined ? undefined : replaceTerms(hit, source)
+        }
+      ]
+    })
   }
 
   const inlineCaches = new Map<string, Map<string, string | null>>()
@@ -332,7 +349,8 @@ export function createMatcher(bundle: LocaleBundle, options: MatcherOptions = {}
     }
     const cached = cache.get(key)
     if (cached !== undefined) return cached ?? undefined
-    const result = lookupInline(key, scope)
+    const hit = lookupInline(key, scope)
+    const result = hit === undefined ? undefined : replaceTerms(hit, key)
     if (cache.size >= maxCacheSize) cache.clear()
     cache.set(key, result ?? null)
     return result
@@ -399,7 +417,7 @@ export function createMatcher(bundle: LocaleBundle, options: MatcherOptions = {}
     for (let i = scope.length - 1; i >= 0; i--) {
       for (const { selector, table } of pages.get(scope[i]!)?.contextual ?? []) {
         const hit = table.get(text)
-        if (hit !== undefined) hits.push([selector, withTrailing(raw, withLeading(raw, hit))])
+        if (hit !== undefined) hits.push([selector, withTrailing(raw, withLeading(raw, replaceTerms(hit, text)))])
       }
     }
     return hits
@@ -425,7 +443,7 @@ export function createMatcher(bundle: LocaleBundle, options: MatcherOptions = {}
       for (let i = scope.length - 1; i >= 0; i--) {
         for (const rule of pages.get(scope[i]!)?.timeInline ?? []) {
           const result = applyRule(key, rule)
-          if (result !== undefined) return result
+          if (result !== undefined) return replaceTerms(result, key)
         }
       }
       return undefined

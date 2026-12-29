@@ -55,6 +55,27 @@ describe('GitHub 筛选', () => {
     expect(g.ungrouped).toEqual([])
   })
 
+  it('各级分组按数字名称或自定义顺序排列，组内仍按页面选择排序', () => {
+    const tree = groupRepos(REPOS, {
+      groups: [
+        { id: 'aaaaaaaa', name: '10' },
+        { id: 'bbbbbbbb', name: '2' },
+        { id: 'cccccccc', name: '10', parent: 'aaaaaaaa' },
+        { id: 'dddddddd', name: '2', parent: 'aaaaaaaa' }
+      ],
+      assign: { '1': 'cccccccc', '2': 'cccccccc', '3': 'bbbbbbbb' }
+    })
+    const named = applyFilter(tree, EMPTY_FILTER, 'name')
+    expect(flattenGroups(named.groups).map(g => g.id)).toEqual(['bbbbbbbb', 'aaaaaaaa', 'dddddddd', 'cccccccc'])
+    expect(findGroup(named.groups, 'cccccccc')!.repos.map(r => r.name)).toEqual(['web', 'api'])
+    const filter = { ...EMPTY_FILTER, sort: 'name' as const }
+    const custom = applyFilter(tree, filter, 'custom')
+    expect(flattenGroups(custom.groups).map(g => g.id)).toEqual(['aaaaaaaa', 'cccccccc', 'dddddddd', 'bbbbbbbb'])
+    expect(findGroup(custom.groups, 'cccccccc')!.repos.map(r => r.name)).toEqual(['api', 'web'])
+    expect(applyFilter(tree, filter, 'updated').groups[0]?.id).toBe('bbbbbbbb')
+    expect(applyFilter(tree, { ...filter, language: 'go' }, 'custom').groups.map(g => g.id)).toEqual(['aaaaaaaa'])
+  })
+
   it('默认最近更新的分组在前；按名称排序', () => {
     const recent = applyFilter(groupRepos(REPOS, STATE), EMPTY_FILTER)
     expect(recent.groups.map(x => x.name)).toEqual(['Client', 'Empty'])

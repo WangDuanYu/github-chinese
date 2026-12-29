@@ -1,6 +1,6 @@
 {
   "name": "github-chinese",
-  "version": "1.9.7",
+  "version": "1.9.12",
   "private": true,
   "type": "module",
   "description": "GitHub 界面中文化浏览器扩展（Chrome / Edge / Firefox / Safari）",
@@ -71,14 +71,19 @@
     "parse5": "8.1.1",
     "cross-spawn": "7.1.2",
     "css-what": "8.1.0",
+    "domutils": "4.1.2",
     "glob": "14.0.7",
     "minimatch@10": "11.0.10",
     "node-forge": "1.4.4",
+    "postcss-selector-parser": "7.1.8",
     "semver": "7.8.6",
     "vite": "8.3.7",
     "ws": "8.23.1"
   },
   "trustedDependencies": [
     "esbuild"
-  ]
+  ],
+  "patchedDependencies": {
+    "domutils@4.1.2": "patches/domutils@4.1.2.patch"
+  }
 }

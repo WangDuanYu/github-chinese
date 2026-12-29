@@ -26,6 +26,7 @@ const state = vi.hoisted(() => ({
   settings: {
     enabled: true,
     translation: true,
+    termReplacements: {},
     bilingual: false,
     bilingualStyle: 'inline' as string,
     // 每个用例前重置为默认（见下方 beforeEach）
@@ -287,6 +288,7 @@ beforeEach(() => {
     ...state.settings,
     enabled: true,
     translation: true,
+    termReplacements: {},
     bilingual: false,
     bilingualStyle: 'inline',
     bilingualScopes: DEFAULT_BILINGUAL_SCOPES,

@@ -91,9 +91,10 @@ export function createController(options: ControllerOptions): Controller {
   }
 
   const isExcluded = (): boolean => options.isPathExcluded(host.location.pathname, settings.excludedPaths)
+  const buildMatcher = () => createMatcher(bundle, { custom: customEntries, terms: settings.termReplacements })
 
   const translator = createTranslator({
-    matcher: createMatcher(bundle, { custom: customEntries }),
+    matcher: buildMatcher(),
     timeLang: options.timeLang,
     host,
     ...featuresOf(settings),
@@ -141,7 +142,7 @@ export function createController(options: ControllerOptions): Controller {
   /** 本地时区变了：重建匹配器（丢掉按旧时区缓存的译文）并重译；停止翻译期间只换匹配器，恢复翻译时按新时区翻译 */
   const zoneWatcher = createZoneWatcher(host.document, () => {
     if (disposed) return
-    translator.setMatcher(createMatcher(bundle, { custom: customEntries }))
+    translator.setMatcher(buildMatcher())
     // 克隆体里的译文没有记录，不随时区重译
     noteStaleCopies()
   })
@@ -159,7 +160,9 @@ export function createController(options: ControllerOptions): Controller {
 
     updateSettings(next) {
       if (disposed) return
+      const termsChanged = !sameEntries(settings.termReplacements, next.termReplacements)
       const copiesChanged =
+        termsChanged ||
         next.translateTime !== settings.translateTime ||
         next.bilingual !== settings.bilingual ||
         next.bilingualStyle !== settings.bilingualStyle ||
@@ -167,6 +170,7 @@ export function createController(options: ControllerOptions): Controller {
         next.bilingualScopes.some(scope => !settings.bilingualScopes.includes(scope))
       const wasActive = translator.active
       settings = next
+      if (termsChanged) translator.setMatcher(buildMatcher())
       translator.setFeatures(featuresOf(next))
       // 克隆体没有翻译记录，不随时间开关、双语对照变化。翻译中切换的稍后通知；停止期间切换的，恢复翻译时补发
       if (copiesChanged && !wasActive && everActive) pendingReset = true
@@ -179,7 +183,7 @@ export function createController(options: ControllerOptions): Controller {
       // 词条没变时不重建匹配器：重建会整页重新遍历
       if (disposed || sameEntries(customEntries, entries)) return
       customEntries = entries
-      translator.setMatcher(createMatcher(bundle, { custom: entries }))
+      translator.setMatcher(buildMatcher())
       // 克隆体里的译文没有记录，不随词条重译
       noteStaleCopies()
     },
@@ -187,7 +191,7 @@ export function createController(options: ControllerOptions): Controller {
     updateLocale(next, timeLang) {
       if (disposed || next === bundle) return
       bundle = next
-      translator.setLocale(createMatcher(next, { custom: customEntries }), timeLang)
+      translator.setLocale(buildMatcher(), timeLang)
       // 克隆体里的译文没有记录，不随语言重译
       noteStaleCopies()
     },

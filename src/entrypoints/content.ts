@@ -397,6 +397,7 @@ export default defineContentScript({
       scopes: () => current.autoLoadScopes,
       fetchPage,
       pageLabel: page => message('pageNumber', { page }),
+      releaseFallbackLabel: tag => message('releaseAssetsUnavailable', { tag }),
       preparePageItems: nodes => controller.translator.prepareDetachedTimes(nodes)
     })
     // 图片预览：单击正文里的图片在页面内预览（见 core/image-preview）

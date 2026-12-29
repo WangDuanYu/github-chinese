@@ -129,6 +129,19 @@ describe('配置仓库后端（RepoStore）', () => {
     expect(t.gh.calls.some(c => c.path === '/user')).toBe(true)
   })
 
+  it('只调整顺序也写入 groups.json，另一台设备拉取后保持顺序', async () => {
+    const t = setup()
+    const a = await t.store.createGroup('octo', 'A')
+    const b = await t.store.createGroup('octo', 'B')
+    await t.advance(2000)
+    await t.store.apply('octo', [{ op: 'reorder', id: b.id, target: a.id, side: 'before' }])
+    await t.advance(2000)
+    expect(ownersOf(t.gh).octo?.groups.map(g => g.name)).toEqual(['B', 'A'])
+    const other = setup({ gh: t.gh })
+    await other.engine.pull()
+    expect((await other.store.load('octo')).groups.map(g => g.name)).toEqual(['B', 'A'])
+  })
+
   it('写入防抖：2 秒内的多次改动合并成一次提交，提交信息为「groups: 更新分组」', async () => {
     const t = setup()
     await t.store.createGroup('octo', 'A')

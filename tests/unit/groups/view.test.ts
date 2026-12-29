@@ -32,6 +32,8 @@ async function setup(options: { href?: string; config?: Partial<GroupsConfig>; p
   }))
   const savePrefs = vi.fn(async () => undefined)
   const onModeChange = vi.fn()
+  const openSettings = vi.fn()
+  let updateConfig!: (config: GroupsConfig) => void
   const groups = createRepoGroups(document, {
     active: () => true,
     onModeChange,
@@ -40,19 +42,29 @@ async function setup(options: { href?: string; config?: Partial<GroupsConfig>; p
     loadConfig: async () => ({ ...DEFAULT_GROUPS_CONFIG, ...options.config }),
     loadPrefs: async () => ({ viewMode: 'grouped', collapsed: {}, ...options.prefs }),
     savePrefs,
-    watchConfig: () => () => undefined,
-    openSettings: vi.fn(),
+    watchConfig: callback => {
+      updateConfig = callback
+      return () => undefined
+    },
+    openSettings,
     href: () => options.href ?? 'https://github.com/octo?tab=repositories'
   })
   current = groups
   await groups.ready
-  return { groups, store, list, fetchRepos, savePrefs, onModeChange, mem }
+  return { groups, store, list, fetchRepos, savePrefs, onModeChange, mem, updateConfig, openSettings }
 }
 
 const root = (): HTMLElement | null => document.getElementById(ROOT_ID)
 const groupNames = (): string[] => [...document.querySelectorAll('.gtf-group-name')].map(el => el.textContent ?? '')
 
 describe('分组视图（个人主页的存储库标签页）', () => {
+  it('仓库工具栏直接打开分组排序设置', async () => {
+    const { openSettings } = await setup()
+    const button = [...root()!.querySelectorAll<HTMLButtonElement>('.gtf-toolbar button')].find(b => b.textContent === '分组排序')
+    button!.click()
+    expect(openSettings).toHaveBeenCalledWith('sort')
+  })
+
   it('挂在 GitHub 列表之前，带不翻译标记；数据就绪后隐藏原列表；暂停自动加载', async () => {
     const { groups, list, store } = await setup()
     const { id } = await store.createGroup('octo', '前端')
@@ -86,10 +98,27 @@ describe('分组视图（个人主页的存储库标签页）', () => {
     const { groups, list, fetchRepos } = await setup()
     await vi.waitFor(() => expect(groups.view?.phaseKind).toBe('ready'))
     fetchRepos.mockResolvedValueOnce({ ok: false, error: { kind: 'rate_limited', status: 403, message: '已达到限额' } })
-    root()!.querySelector<HTMLButtonElement>('.gtf-toolbar .gtf-btn:nth-of-type(2)')!.click()
+    root()!.querySelector<HTMLButtonElement>('.gtf-toolbar button[title="从 GitHub 重新读取存储库"]')!.click()
     await vi.waitFor(() => expect(groups.view?.phaseKind).toBe('error'))
     expect(list.hidden).toBe(false)
     expect(root()!.querySelector('.gtf-error')?.textContent).toContain('已达到限额')
+  })
+
+  it('切换排序立即重绘，不重新取仓库，非自定义模式保持原来的移动行为', async () => {
+    const { groups, store, updateConfig, fetchRepos } = await setup()
+    const { id: b } = await store.createGroup('octo', 'B')
+    const { id: a } = await store.createGroup('octo', 'A')
+    const view = groups.view!
+    view.refreshQuietly()
+    await vi.waitFor(() => expect(groupNames().slice(0, 2)).toEqual(['A', 'B']))
+    const calls = fetchRepos.mock.calls.length
+    view.startDragForTest({ kind: 'group', id: b })
+    expect(view.judge(document.querySelector<HTMLElement>(`[data-gtf-drop="${a}"]`)!).message).toBe('把 B 移到 A')
+    updateConfig({ ...DEFAULT_GROUPS_CONFIG, groupSort: 'custom' })
+    expect(groupNames().slice(0, 2)).toEqual(['B', 'A'])
+    updateConfig({ ...DEFAULT_GROUPS_CONFIG, groupSort: 'name' })
+    expect(groupNames().slice(0, 2)).toEqual(['A', 'B'])
+    expect(fetchRepos).toHaveBeenCalledTimes(calls)
   })
 
   it('拖放判断、移动与撤销、重做', async () => {
@@ -157,6 +186,23 @@ describe('分组视图（个人主页的存储库标签页）', () => {
     await view.undo()
     expect(document.querySelector('.gtf-toast-error')?.textContent).toContain('无法撤销')
     expect((await store.load('octo')).assign).toEqual({ '1': id, '3': id })
+  })
+
+  it('自定义模式拖放只调整同级顺序，支持撤销和重做', async () => {
+    const { groups, store } = await setup({ config: { groupSort: 'custom' } })
+    const { id: a } = await store.createGroup('octo', 'A')
+    const { id: b } = await store.createGroup('octo', 'B')
+    const view = groups.view!
+    view.refreshQuietly()
+    await vi.waitFor(() => expect(groupNames().slice(0, 2)).toEqual(['A', 'B']))
+    view.startDragForTest({ kind: 'group', id: a })
+    await view.dropOn(document.querySelector<HTMLElement>(`[data-gtf-drop="${b}"]`)!)
+    expect(groupNames().slice(0, 2)).toEqual(['B', 'A'])
+    expect((await store.load('octo')).groups).toEqual([{ id: b, name: 'B' }, { id: a, name: 'A' }])
+    await view.undo()
+    expect(groupNames().slice(0, 2)).toEqual(['A', 'B'])
+    await view.undo()
+    expect(groupNames().slice(0, 2)).toEqual(['B', 'A'])
   })
 
   it('分组不能拖进未分组；不能拖进自己的子分组', async () => {

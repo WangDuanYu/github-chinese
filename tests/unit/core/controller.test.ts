@@ -22,6 +22,7 @@ const SETTINGS: Settings = {
   customTimeFormat: 'YYYY-MM-DD HH:mm',
   translateTitle: true,
   paymentForm: true,
+  termReplacements: {},
   excludedPaths: [],
   language: 'auto',
   uiLanguage: 'auto',
@@ -97,6 +98,24 @@ afterEach(() => {
 })
 
 describe('createController', () => {
+  it('切换术语时重译现有页面，保留用户内容、自定义译文及切换语言后的偏好', () => {
+    const c = create(
+      '<button aria-label="Create repository">Repository</button><code>Repository</code><p>Private</p>',
+      {},
+      { Private: '私有存储库' },
+      [['common', { static: { Repository: '存储库' }, attributeRules: [['button', 'aria-label', /^Create repository$/, '创建存储库']] }]]
+    )
+    c.updateSettings({ ...SETTINGS, termReplacements: { 存储库: '仓库', 儲存庫: '倉庫' } })
+    expect($('button').textContent).toBe('仓库')
+    expect($('button').getAttribute('aria-label')).toBe('创建仓库')
+    expect($('code').textContent).toBe('Repository')
+    expect($('p').textContent).toBe('私有存储库')
+    c.updateLocale([['common', { static: { Repository: '儲存庫' } }]], 'zh-TW')
+    expect($('button').textContent).toBe('倉庫')
+    c.updateSettings(SETTINGS)
+    expect($('button').textContent).toBe('儲存庫')
+  })
+
   it('启用且未排除时立即翻译', () => {
     const c = create('<button aria-label="Copy">Issues</button>')
     expect(c.translator.active).toBe(true)

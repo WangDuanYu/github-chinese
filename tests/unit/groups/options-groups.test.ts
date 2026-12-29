@@ -52,13 +52,26 @@ describe.skipIf(!GroupsSection)('设置页的「分组」标签', () => {
     vi.restoreAllMocks()
   })
 
+  it('分组排序默认跟随 GitHub，切换后重新打开仍生效', async () => {
+    const { wrapper } = await render()
+    const trigger = wrapper.get('[data-test="groups-sort"]')
+    expect(trigger.get('.ui-select-label:not(.ui-select-sizer)').text()).toBe('跟随 GitHub')
+    await trigger.trigger('click')
+    await wrapper.get('[aria-labelledby="groups-sort-title"][role="listbox"]').findAll('[role="option"]')[3]!.trigger('click')
+    await settle()
+    expect((await getGroupsConfig()).groupSort).toBe('custom')
+    wrapper.unmount()
+    const reopened = await render()
+    expect(reopened.wrapper.get('[data-test="groups-sort"] .ui-select-label:not(.ui-select-sizer)').text()).toBe('自定义')
+  })
+
   it('开关：总开关、组织页、他人主页，保存在同步存储', async () => {
     const { wrapper } = await render()
     const labels = wrapper.findAll('.ui-switch-label').map(item => item.text())
     expect(labels).toEqual(['存储库分组', '在组织的存储库页启用', '在他人主页的存储库页启用'])
     await wrapper.get('[data-test="groups-others"] [role="switch"]').trigger('click')
     await settle()
-    expect(await getGroupsConfig()).toEqual({ enabled: true, orgs: true, others: true })
+    expect(await getGroupsConfig()).toEqual({ enabled: true, orgs: true, others: true, groupSort: 'github' })
     await wrapper.get('[data-test="groups-enabled"] [role="switch"]').trigger('click')
     await settle()
     expect((await getGroupsConfig()).enabled).toBe(false)

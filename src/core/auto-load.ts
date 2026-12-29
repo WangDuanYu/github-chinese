@@ -1,4 +1,5 @@
 import { AUTO_LOAD_SCOPES, autoLoadPageScope, type AutoLoadScope } from '../shared/auto-load'
+import { sanitizeContent } from './chinese-readme'
 import { completeDeferred } from './deferred-fill'
 import { pageSite, pathSegments } from './page'
 import { createPageBreak } from './page-break'
@@ -42,6 +43,8 @@ export interface AutoLoadOptions {
   readonly fetchPage: (url: string) => Promise<string>
   /** 页码分隔的文字（第 N 页） */
   readonly pageLabel?: (page: number) => string
+  /** 附件重试失败后，直接打开发行版的链接文字 */
+  readonly releaseFallbackLabel?: (tag: string) => string
   /** 列表项接入文档前处理其内容（例如时间组件尚无 datetime 的后备日期） */
   readonly preparePageItems?: (nodes: readonly Element[]) => void
   /**
@@ -89,15 +92,23 @@ export const PAGE_NAV_ATTRIBUTE = 'data-gcn-page-nav'
 /** 换下的 React 分页：隐藏 */
 export const HIDDEN_NAV_ATTRIBUTE = 'data-gcn-hidden-nav'
 
+function isReleasesPage(url: URL): boolean {
+  const parts = pathSegments(url.pathname)
+  return pageSite(url).kind === 'github' && parts.length === 3 && parts[2] === 'releases'
+}
+
+/** 只接入 GitHub 的附件列表，忽略错误页面与登录跳转。 */
+function parseReleaseAssets(html: string): Element | undefined {
+  const { body } = new DOMParser().parseFromString(html, 'text/html')
+  sanitizeContent(body)
+  const box = body.querySelector(':scope > .Box')
+  if (!box?.querySelector('.Box-row a[href*="/releases/download/"], .Box-row a[href*="/archive/"]')) return undefined
+  return box
+}
+
 /** 跟着列表一起接上的其他组：发行版侧栏目录 */
 const EXTRA_GROUPS: readonly { readonly matches: (url: URL) => boolean; readonly selector: string }[] = [
-  {
-    matches: url => {
-      const parts = pathSegments(url.pathname)
-      return pageSite(url).kind === 'github' && parts.length === 3 && parts[2] === 'releases'
-    },
-    selector: '.js-release-toc nav-list li'
-  }
+  { matches: isReleasesPage, selector: '.js-release-toc nav-list li' }
 ]
 
 /** 一个列表的自动加载状态 */
@@ -487,6 +498,56 @@ export function createAutoLoader(doc: Document, options: AutoLoadOptions): AutoL
     }
   }
 
+  /** 跨页接入的附件仍由 GitHub 懒加载。若组件报错，只重取本仓库的附件片段一次。 */
+  function watchReleaseAssets(nodes: readonly Element[], suffix: string): void {
+    const page = currentUrl()
+    if (!isReleasesPage(page)) return
+    const base = page.pathname.replace(/\/$/, '')
+    const prefix = base + '/expanded_assets/'
+    for (const fragment of nodes.flatMap(node => [...node.querySelectorAll('details include-fragment[src]')])) {
+      const src = fragment.getAttribute('src')!
+      let url: URL
+      try {
+        url = new URL(src, page)
+      } catch {
+        continue
+      }
+      if (url.origin !== page.origin || url.username || url.password || !url.pathname.startsWith(prefix)) continue
+      const tag = url.pathname.slice(prefix.length)
+      if (!tag) continue
+      const valid = (): boolean =>
+        !stopped &&
+        options.active() &&
+        inScope() &&
+        fragment.isConnected &&
+        fragment.getAttribute('src') === src &&
+        currentUrl().pathname === page.pathname
+      const retry = async (): Promise<void> => {
+        if (!valid()) return
+        try {
+          const html = await options.fetchPage(url.href)
+          if (!valid()) return
+          const box = parseReleaseAssets(html)
+          if (box) {
+            renameDuplicateIds(doc, [box], suffix)
+            fragment.replaceWith(doc.adoptNode(box))
+            return
+          }
+        } catch (error: unknown) {
+          options.onError?.(error)
+        }
+        // 替换整个加载组件，避免一直转圈或重载后退回第一页。
+        if (!valid()) return
+        const link = doc.createElement('a')
+        link.href = base + '/tag/' + tag
+        link.textContent = options.releaseFallbackLabel?.(tag) ?? tag
+        link.setAttribute('data-gcn-ignore', '')
+        fragment.replaceWith(link)
+      }
+      fragment.addEventListener('error', retry, { once: true })
+    }
+  }
+
   /** 换上的分页：收进当前文档，重复的 id 改名；React 客户端分页的 #页码 链接换成带 page 参数的地址 */
   function adoptNav(nav: Element, url: URL, suffix: string): Element {
     const adopted = adopt(doc, nav)
@@ -569,6 +630,7 @@ export function createAutoLoader(doc: Document, options: AutoLoadOptions): AutoL
       return undefined
     }
     completeDeferred(doc, nodes, next)
+    watchReleaseAssets(nodes, suffix)
     options.preparePageItems?.(nodes)
     state.page = page
     const divider = createPageBreak(doc, state.list.container, url, pageLabel(page))

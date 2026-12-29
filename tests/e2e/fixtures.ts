@@ -47,6 +47,7 @@ export const DEFAULT_SETTINGS: Settings = {
   customTimeFormat: 'YYYY-MM-DD HH:mm',
   translateTitle: true,
   paymentForm: true,
+  termReplacements: {},
   excludedPaths: [],
   language: 'auto',
   uiLanguage: 'auto',

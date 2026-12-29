@@ -10,6 +10,8 @@ import { githubTokenItem } from '../../shared/github-api'
 import { readAppToken } from './app-auth'
 import { normalizeGroupsToken } from './repos'
 
+export type GroupSort = 'github' | 'name' | 'updated' | 'custom'
+
 export interface GroupsConfig {
   /** 分组功能总开关（还受扩展总开关控制） */
   readonly enabled: boolean
@@ -17,9 +19,10 @@ export interface GroupsConfig {
   readonly orgs: boolean
   /** 在他人主页的存储库标签页也启用（默认只在自己的主页） */
   readonly others: boolean
+  readonly groupSort: GroupSort
 }
 
-export const DEFAULT_GROUPS_CONFIG: GroupsConfig = { enabled: true, orgs: true, others: false }
+export const DEFAULT_GROUPS_CONFIG: GroupsConfig = { enabled: true, orgs: true, others: false, groupSort: 'github' }
 
 export type ViewMode = 'grouped' | 'original'
 
@@ -36,6 +39,18 @@ export const UNGROUPED_KEY = '__ungrouped'
 export const groupsConfigItem = storage.defineItem<Partial<GroupsConfig>>('sync:groupsConfig', { fallback: DEFAULT_GROUPS_CONFIG })
 export const groupsPrefsItem = storage.defineItem<Partial<GroupsPrefs>>('local:groupsPrefs', { fallback: DEFAULT_GROUPS_PREFS })
 export const groupsTokenItem = storage.defineItem<string>('local:groupsToken', { fallback: '' })
+/**
+ * 排序快捷方式打不开新标签页时的一次性标志：设置页挂载时消费，等价于带 #groups-sort 打开。
+ * manifest 没有 tabs 权限，无法按 URL 找到并聚焦已打开的设置页，只能用标志兜底
+ */
+export const groupsSortFocusItem = storage.defineItem<boolean>('local:groupsSortFocus', { fallback: false })
+
+/** 消费排序快捷方式的一次性标志（读到就清除，避免下次误跳） */
+export async function consumeGroupsSortFocus(): Promise<boolean> {
+  const pending = await groupsSortFocusItem.getValue().catch(() => false)
+  if (pending) await groupsSortFocusItem.removeValue().catch(() => undefined)
+  return pending
+}
 /**
  * 最近一次在 github.com 页面上看到的登录名（meta[name=user-login]），由 content script 写入。
  * 仓库栏留空、又没有令牌时用它确定 <登录名>/github-groups-config；有令牌时仍以 API 返回的登录名为准。
@@ -61,8 +76,9 @@ export async function rememberGithubLogin(login: string | null): Promise<void> {
 export function mergeGroupsConfig(value: unknown): GroupsConfig {
   if (typeof value !== 'object' || value === null) return DEFAULT_GROUPS_CONFIG
   const v = value as Record<string, unknown>
-  const pick = (key: keyof GroupsConfig): boolean => (typeof v[key] === 'boolean' ? (v[key] as boolean) : DEFAULT_GROUPS_CONFIG[key])
-  return { enabled: pick('enabled'), orgs: pick('orgs'), others: pick('others') }
+  const pick = (key: 'enabled' | 'orgs' | 'others'): boolean => (typeof v[key] === 'boolean' ? v[key] : DEFAULT_GROUPS_CONFIG[key])
+  const groupSort = v.groupSort === 'name' || v.groupSort === 'updated' || v.groupSort === 'custom' ? v.groupSort : 'github'
+  return { enabled: pick('enabled'), orgs: pick('orgs'), others: pick('others'), groupSort }
 }
 
 export function mergeGroupsPrefs(value: unknown): GroupsPrefs {

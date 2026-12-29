@@ -134,6 +134,7 @@ export type GroupOp =
   | { op: 'create'; id: string; name: string; parent?: string | null }
   | { op: 'rename'; id: string; name: string }
   | { op: 'move'; id: string; parent: string | null }
+  | { op: 'reorder'; id: string; target: string; side: 'before' | 'after' }
   | { op: 'merge'; id: string; into: string }
   | { op: 'delete'; id: string }
   /** repoIds：数字存储库 ID，或小写全名「owner/name」（新版仓库页上没有数字 ID 的存储库） */
@@ -229,6 +230,15 @@ export function applyOps(state: OwnerGroups, ops: readonly GroupOp[]): ApplyResu
         else group.parent = op.parent
         break
       }
+      case 'reorder': {
+        const group = groups.find(g => g.id === op.id)
+        const target = groups.find(g => g.id === op.target)
+        if (!group || !target) return gone
+        if (group === target || group.parent !== target.parent) return { ok: false, error: '只能调整同级分组的顺序。' }
+        groups.splice(groups.indexOf(group), 1)
+        groups.splice(groups.indexOf(target) + (op.side === 'after' ? 1 : 0), 0, group)
+        break
+      }
       case 'merge': {
         if (!exists(op.id) || !exists(op.into)) return gone
         if (isWithin(groups, op.into, op.id)) return { ok: false, error: '不能把分组合并到它自己或它的子分组中。' }
@@ -301,6 +311,9 @@ export function parseOps(raw: unknown): GroupOp[] | null {
     } else if (op === 'move') {
       if (!isGroupId(id) || !isParent(parent)) return null
       out.push({ op, id, parent })
+    } else if (op === 'reorder') {
+      if (!isGroupId(id) || !isGroupId(r.target) || (r.side !== 'before' && r.side !== 'after')) return null
+      out.push({ op, id, target: r.target, side: r.side })
     } else if (op === 'merge') {
       if (!isGroupId(id) || !isGroupId(r.into)) return null
       out.push({ op, id, into: r.into })
@@ -379,11 +392,11 @@ export function rebuildOwner(value: unknown): ApplyResult {
   return applyOps(emptyOwnerGroups(), ops)
 }
 
-/** 分组、嵌套、归属都相同（与列出的顺序无关） */
+/** 只比较同一上级下的相对顺序，忽略重建时不同层级的交错变化。 */
 export function sameGroups(a: OwnerGroups, b: OwnerGroups): boolean {
   const key = (s: OwnerGroups): string =>
     JSON.stringify([
-      [...s.groups].map(g => [g.id, g.name, g.parent ?? null]).sort((x, y) => String(x[0]).localeCompare(String(y[0]))),
+      [...s.groups].sort((x, y) => (x.parent ?? '').localeCompare(y.parent ?? '')).map(g => [g.id, g.name, g.parent ?? null]),
       Object.entries(s.assign).sort(([x], [y]) => x.localeCompare(y))
     ])
   return key(a) === key(b)

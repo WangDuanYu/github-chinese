@@ -2,6 +2,7 @@
  * GitHub 自己的筛选控件（查找、类型、语言、排序）把状态写在地址里：从地址读取，分组视图照样筛选、排序，
  * 不碰 GitHub 的 DOM。移植自 hash7ff/github-repository-groups（MIT）的 src/core/filters.ts
  */
+import type { GroupSort } from './config'
 import { byName, reposIn, type Grouped, type RepoGroup, type RepoSummary } from './tree'
 
 export type RepoType = '' | 'public' | 'private' | 'source' | 'fork' | 'archived' | 'mirror' | 'template' | 'sponsorable'
@@ -112,7 +113,8 @@ export function sortRepos(repos: readonly RepoSummary[], sort: RepoSort): RepoSu
  * 各层分组的顺序：默认含最近更新的存储库的分组在前；名称按分组名；星标按分组中星标最多的存储库。
  * 只算显示出来的存储库，没有的分组排在最后（按名称）
  */
-export function sortGroups(groups: readonly RepoGroup[], sort: RepoSort): RepoGroup[] {
+export function sortGroups(groups: readonly RepoGroup[], sort: RepoSort | 'custom'): RepoGroup[] {
+  if (sort === 'custom') return [...groups]
   if (sort === 'name') return [...groups].sort(byName)
   const value = sort === 'stargazers' ? (r: RepoSummary): number => r.stargazers : sort === 'page' ? pageRank : timeOf
   const keys = new Map(groups.map(g => [g, reposIn(g).reduce((max, r) => Math.max(max, value(r)), -Infinity)]))
@@ -130,7 +132,7 @@ export function isFiltering(filter: GitHubFilter): boolean {
 }
 
 /** 在各层按文字、类型、语言筛选，再排序。筛选时去掉什么都不剩的分组，匹配项与其上级分组一起显示 */
-export function applyFilter(grouped: Grouped, filter: GitHubFilter): Grouped {
+export function applyFilter(grouped: Grouped, filter: GitHubFilter, groupSort: GroupSort = 'github'): Grouped {
   const keep = (repos: readonly RepoSummary[]): RepoSummary[] =>
     sortRepos(
       repos.filter(r => matchesFilter(r, filter)),
@@ -141,7 +143,7 @@ export function applyFilter(grouped: Grouped, filter: GitHubFilter): Grouped {
       groups
         .map(g => ({ ...g, repos: keep(g.repos), children: level(g.children) }))
         .filter(g => !isFiltering(filter) || reposIn(g).length > 0),
-      filter.sort
+      groupSort === 'github' ? filter.sort : groupSort
     )
   return { groups: level(grouped.groups), ungrouped: keep(grouped.ungrouped) }
 }

@@ -90,7 +90,8 @@ function start(): AutoLoader {
     watch,
     now: () => clock,
     onError,
-    pageLabel: page => `第 ${page} 页`
+    pageLabel: page => `第 ${page} 页`,
+    releaseFallbackLabel: tag => `打开发行版 ${tag}`
   })
   return loader
 }
@@ -467,6 +468,80 @@ describe('经典分页', () => {
     expect(nextPageLink(pagination()!)).toBeUndefined()
     expect(watchers.has(pagination()!)).toBe(false)
     expect(fetchPage).toHaveBeenCalledTimes(2)
+  })
+
+  describe('自动接上的发行版附件', () => {
+    const assets = RELEASES + '/expanded_assets/v3.2'
+    const row =
+      '<div class="Box"><ul><li class="Box-row"><a href="/vuejs/core/releases/download/v3.2/core.zip">core.zip</a></li></ul></div>'
+
+    async function appendAssets(src = assets): Promise<Element> {
+      pages[RELEASES + '?page=2'] = releasesPage(['v3.2'], 2).replace(
+        '<p>Sample text</p>',
+        `<details><summary>Assets</summary><include-fragment loading="lazy" src="${src}">
+          <div data-show-on-forbidden-error hidden><a href="">Please reload this page</a></div>
+        </include-fragment></details>`
+      )
+      start()
+      near(pagination())
+      await flush()
+      return document.querySelector('#release-v3\\.2 include-fragment')!
+    }
+
+    it('保留原生懒加载，仅在附件加载失败后重试一次，显示可下载的附件并清理脚本', async () => {
+      const fragment = await appendAssets()
+      expect(fetchPage).toHaveBeenCalledOnce()
+      pages[assets] = row.replace('<ul>', '<script>void 0</script><ul onclick="noop()">')
+      fragment.dispatchEvent(new Event('error'))
+      fragment.dispatchEvent(new Event('error'))
+      await flush()
+      expect(fetchPage).toHaveBeenCalledTimes(2)
+      expect(document.querySelector('details .Box-row a')?.getAttribute('href')).toBe('/vuejs/core/releases/download/v3.2/core.zip')
+      expect(document.querySelector('details :is(include-fragment, script, [onclick])')).toBeNull()
+    })
+
+    it.each([
+      'https://example.com/vuejs/core/releases/expanded_assets/v3.2',
+      '/other/project/releases/expanded_assets/v3.2',
+      '/vuejs/core/issues'
+    ])('不请求发行版附件以外的地址 %s', async src => {
+      const fragment = await appendAssets(src)
+      fragment.dispatchEvent(new Event('error'))
+      await flush()
+      expect(fetchPage).toHaveBeenCalledOnce()
+    })
+
+    it.each([true, false])('重试也失败时用发行版链接替换加载动画（错误页：%s）', async errorPage => {
+      const fragment = await appendAssets()
+      if (errorPage) pages[assets] = '<main>Unexpected page</main>'
+      fragment.dispatchEvent(new Event('error'))
+      await flush()
+      expect(fragment.isConnected).toBe(false)
+      const link = document.querySelector<HTMLAnchorElement>('details a')
+      expect(link?.href).toBe(RELEASES + '/tag/v3.2')
+      expect(link?.textContent).toBe('打开发行版 v3.2')
+      expect(document.querySelector('details')?.textContent).not.toContain('Unexpected page')
+    })
+
+    it('请求期间关闭自动加载，不再写回原页', async () => {
+      const fragment = await appendAssets()
+      pages[assets] = row
+      fragment.dispatchEvent(new Event('error'))
+      active = false
+      await flush()
+      expect(fragment.isConnected).toBe(true)
+      expect(document.querySelector('details .Box-row')).toBeNull()
+    })
+
+    it('软导航到其他存储库后丢弃迟到的附件', async () => {
+      const fragment = await appendAssets()
+      pages[assets] = row
+      fragment.dispatchEvent(new Event('error'))
+      history.replaceState(null, '', '/other/project/releases')
+      await flush()
+      expect(fragment.isConnected).toBe(true)
+      expect(document.querySelector('details .Box-row')).toBeNull()
+    })
   })
 
   it('取回中再接近视口：不重复取', async () => {

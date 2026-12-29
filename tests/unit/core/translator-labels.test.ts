@@ -638,6 +638,7 @@ describe('停用、换词典、切换语言、排除页面', () => {
       customTimeFormat: 'YYYY-MM-DD HH:mm',
       translateTitle: true,
       paymentForm: true,
+      termReplacements: {},
       excludedPaths: [],
       language: 'auto',
       uiLanguage: 'auto',

@@ -33,6 +33,18 @@ beforeEach(() => {
 })
 
 describe('mergeSettings', () => {
+  it('术语规则只接受非空的中文词语，丢弃无效或无变化的配置', () => {
+    const termReplacements = { 存储库: '仓库', 用户: 2, '': '空', 仓库: '仓库', 议题: '{}', '.*': '全部' }
+    expect(mergeSettings({ termReplacements }).termReplacements).toEqual({ 存储库: '仓库' })
+    expect(mergeSettings({}).termReplacements).toEqual({})
+  })
+
+  it('读取存储和备份时同样限制术语的长度和数量', () => {
+    const entries = Array.from({ length: 25 }, (_, i) => [String.fromCharCode(0x4e00 + i), '示例'])
+    const termReplacements = { ['长'.repeat(17)]: '短', 词语: '长'.repeat(17), ...Object.fromEntries(entries) }
+    expect(mergeSettings({ termReplacements }).termReplacements).toEqual(Object.fromEntries(entries.slice(0, 24)))
+  })
+
   it.each([undefined, null, 'x', 1, true])('非对象 %s → 默认值', input => {
     expect(mergeSettings(input)).toEqual(DEFAULT_SETTINGS)
   })

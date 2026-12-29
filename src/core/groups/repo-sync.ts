@@ -326,17 +326,24 @@ export function createRepoSyncEngine(deps: RepoEngineDeps): RepoSyncEngine {
       // 远端文件不存在（首次使用，或被删除）：以本地为准（重新）创建
       if (base?.sha && Object.keys(localBefore).length > 0) notice = `配置仓库中的 ${ctx.target.path} 已不存在，已用本机数据重新创建。`
     } else if (!(base && base.sha === remote.sha)) {
-      const merged = mergeOwners(base?.owners ?? null, localBefore, remote.owners)
+      // 拉取期间用户可能又改了分组：写回前按最新快照重算一次，否则新改动既不进合并也不进备份（只重算一轮，避免拉锯）
+      let localMerged = localBefore
+      let merged = mergeOwners(base?.owners ?? null, localMerged, remote.owners)
+      const localLatest = await readLocalOwners(local)
+      if (!sameOwners(localLatest, localMerged)) {
+        localMerged = localLatest
+        merged = mergeOwners(base?.owners ?? null, localMerged, remote.owners)
+      }
       if (merged.conflicts.length > 0) {
         const at = now()
         await addBackups(
           merged.conflicts
-            .filter(owner => localBefore[owner] !== undefined)
-            .map(owner => ({ at, owner, state: localBefore[owner] as OwnerGroups, reason: 'conflict' }))
+            .filter(owner => localMerged[owner] !== undefined)
+            .map(owner => ({ at, owner, state: localMerged[owner] as OwnerGroups, reason: 'conflict' }))
         )
         notice = `帐户 ${merged.conflicts.join('、')} 的分组在本机与配置仓库中都改过，无法自动合并，已以配置仓库为准；本机的版本已备份，可在设置页「分组」下载。`
       }
-      await writeLocalChanges(localBefore, merged.owners)
+      await writeLocalChanges(localMerged, merged.owners)
     }
     await writeBase(nextBase)
     return { base: nextBase, remoteAbsent: remote.absent, notice }

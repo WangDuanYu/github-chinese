@@ -33,6 +33,7 @@ export const SOURCES = [
   'src',
   'public',
   'scripts',
+  'patches',
   'docs',
   'package.json',
   'bun.lock',

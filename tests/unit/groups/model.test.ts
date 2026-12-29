@@ -48,6 +48,19 @@ function sample(): OwnerGroups {
 }
 
 describe('分组树操作', () => {
+  it('仅调整同级分组，保留子树、归属和原始数据', () => {
+    const s = build([{ op: 'create', id: 'eeeeeeee', name: '文档', parent: A }], sample())
+    const op = { op: 'reorder', id: B, target: 'eeeeeeee', side: 'after' } as const
+    expect(parseOps([op])).toEqual([op])
+    expect(parseOps([{ ...op, side: 'inside' }])).toBeNull()
+    const result = build([op], s)
+    expect(result.groups.filter(g => g.parent === A).map(g => g.id)).toEqual(['eeeeeeee', B])
+    expect(result.groups.find(g => g.id === C)?.parent).toBe(B)
+    expect(result.assign).toEqual(s.assign)
+    expect(s.groups.filter(g => g.parent === A).map(g => g.id)).toEqual([B, 'eeeeeeee'])
+    for (const target of [B, D, 'ffffffff']) expect(applyOps(s, [{ ...op, target }]).ok).toBe(false)
+  })
+
   it('新建：顶层与嵌套，名称去空白', () => {
     const s = build([
       { op: 'create', id: A, name: '  客户   A ' },
@@ -209,10 +222,11 @@ describe('辅助函数', () => {
     expect(newGroupId(() => 0)).toBe('000000000000')
   })
 
-  it('sameGroups 与顺序无关', () => {
+  it('sameGroups 识别同级顺序，忽略不同层级的交错和归属键顺序', () => {
     const s = sample()
     const shuffled: OwnerGroups = { groups: [...s.groups].reverse(), assign: Object.fromEntries(Object.entries(s.assign).reverse()) }
-    expect(sameGroups(s, shuffled)).toBe(true)
+    expect(sameGroups(s, shuffled)).toBe(false)
+    expect(sameGroups(s, { ...shuffled, groups: [s.groups[0]!, s.groups[3]!, s.groups[1]!, s.groups[2]!] })).toBe(true)
     expect(sameGroups(s, build([{ op: 'assign', repoIds: [1], groupId: null }], s))).toBe(false)
   })
 })

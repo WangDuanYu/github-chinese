@@ -49,6 +49,8 @@ a.gtf-btn { text-decoration: none; display: inline-block; }
 
 /* drag and drop */
 .gtf-dragging { opacity: .45; }
+.gtf-drop-before { box-shadow: 0 -3px var(--fgColor-accent); }
+.gtf-drop-after { box-shadow: 0 3px var(--fgColor-accent); }
 .gtf-drop-target { outline: 2px solid var(--fgColor-accent); outline-offset: -2px; }
 .gtf-drop-target > .gtf-group-head, .gtf-drop-target > .gtf-group-head .gtf-group-header { background: var(--bgColor-accent-muted, var(--bgColor-neutral-muted)); }
 .gtf-drop-invalid { outline: 2px dashed var(--fgColor-danger); outline-offset: -2px; }

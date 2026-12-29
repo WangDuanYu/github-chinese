@@ -39,7 +39,7 @@ function section(wrapper: VueWrapper, title: string): DOMWrapper<Element> {
   return found
 }
 
-/** 汉化设置里词库的标签：自定义词库、内置词库 */
+/** 汉化设置里词库和术语的标签 */
 function dictionaryTabLabels(wrapper: VueWrapper): string[] {
   return wrapper
     .get('[role="tablist"][aria-label="词库"]')
@@ -127,7 +127,7 @@ describe.skipIf(!App)('设置页组件', () => {
   })
 
   describe('布局', () => {
-    it('先是汉化设置（汉化开关、汉化付款表单开关、排除路径；自定义词库、内置词库两个标签）、加速设置、净化设置、增强设置（自动加载、下载次数、新标签页打开、更新时间着色、时间格式、中英对照、存储库分组七个标签）、企业版设置五个标签页，再是关于；常规开关、语言下拉、快捷键都不在这里', async () => {
+    it('设置页分区、词库与增强设置的标签顺序及开关归属', async () => {
       const wrapper = await render()
       expect(wrapper.get('h1').text()).toBe('GitHub 中文化')
       expect(wrapper.get('[role="tablist"]').attributes('aria-label')).toBe('设置')
@@ -148,11 +148,12 @@ describe.skipIf(!App)('设置页组件', () => {
         '时间格式',
         '对照样式',
         '范围',
+        '分组排序',
         '存储位置',
         '更新',
         '关于'
       ])
-      expect(dictionaryTabLabels(wrapper)).toEqual(['自定义词库', '内置词库'])
+      expect(dictionaryTabLabels(wrapper)).toEqual(['自定义词库', '内置词库', '术语替换'])
       expect(
         wrapper
           .get('[role="tablist"][aria-label="增强设置"]')
@@ -170,7 +171,7 @@ describe.skipIf(!App)('设置页组件', () => {
       ).toBe(tab(wrapper, '增强设置').attributes('id'))
       expect(section(wrapper, '自定义词库').isVisible()).toBe(true)
       expect(section(wrapper, '内置词库').isVisible()).toBe(false)
-      for (const title of ['排除路径', '自定义词库', '内置词库']) {
+      for (const title of ['排除路径', '自定义词库', '内置词库', '术语替换']) {
         expect(
           section(wrapper, title).element.closest('.options-main > .ui-tabs > [role="tabpanel"]')?.getAttribute('aria-labelledby')
         ).toBe(tab(wrapper, '汉化设置').attributes('id'))
@@ -229,17 +230,32 @@ describe.skipIf(!App)('设置页组件', () => {
         '在他人主页的存储库页启用',
         '自动检查更新'
       ])
-      // 下拉只有时间格式、中英对照样式、内置词库的翻译语言、加速设置的替换原链接与检查频率、分组的存储方式；没有界面语言下拉
+      // 设置页包含分组排序和存储方式两个下拉框，不含界面语言下拉。
       expect(wrapper.findAll('[role="combobox"]').map(item => item.attributes('data-test'))).toEqual([
         'dictionary-language',
         'replace-category',
         'release-accelerate-position',
         'time-format',
         'bilingual-style',
+        'groups-sort',
         'groups-backend',
         'update-interval'
       ])
       expect(wrapper.text()).not.toContain('快捷键')
+    })
+
+    it('从仓库工具栏跳转时打开增强设置并聚焦分组排序', async () => {
+      const previous = location.href
+      try {
+        history.replaceState(null, '', '#groups-sort')
+        const wrapper = await render()
+        expect(visiblePanels(wrapper)).toEqual(['增强设置'])
+        const field = wrapper.get('[data-test="groups-sort"]')
+        expect(field.isVisible()).toBe(true)
+        await vi.waitFor(() => expect(document.activeElement).toBe(field.element))
+      } finally {
+        history.replaceState(null, '', previous)
+      }
     })
 
     it('汉化开关在汉化设置顶部，默认开启，改动即时保存', async () => {
@@ -361,6 +377,7 @@ describe.skipIf(!App)('设置页组件', () => {
           'Time format',
           'Display style',
           'Scope',
+          'Group order',
           'Storage',
           'Updates',
           'About'
@@ -388,6 +405,7 @@ describe.skipIf(!App)('设置页组件', () => {
           '時間格式',
           '對照樣式',
           '範圍',
+          '分組排序',
           '儲存位置',
           '更新',
           '關於'
@@ -631,6 +649,26 @@ describe.skipIf(!App)('设置页组件', () => {
       expect(head.height).toBe('36px')
       expect(frame.scrollPaddingTop).toBe(head.height)
     })
+  })
+
+  it('术语按页面语言提供预设，能添加和删除，不能覆盖已有规则', async () => {
+    await updateSettings({ language: 'zh-TW' })
+    const wrapper = await render()
+    await button(wrapper, '术语替换').trigger('click')
+    const panel = section(wrapper, '术语替换')
+    await pressButton(panel, '[data-test="term-preset"]')
+    expect((await getSettings()).termReplacements).toEqual({ 儲存庫: '倉庫' })
+    await panel.get('input[aria-label="原术语"]').setValue('議題')
+    await panel.get('input[aria-label="替换为"]').setValue('問題')
+    await panel.get('form').trigger('submit')
+    await settle()
+    expect((await getSettings()).termReplacements).toEqual({ 儲存庫: '倉庫', 議題: '問題' })
+    await panel.get('input[aria-label="原术语"]').setValue('議題')
+    await panel.get('input[aria-label="替换为"]').setValue('事項')
+    expect(button(panel, '添加').element.disabled).toBe(true)
+    await pressButton(panel, 'button[aria-label="删除 儲存庫"]')
+    expect((await getSettings()).termReplacements).toEqual({ 議題: '問題' })
+    expect(panel.find('[data-test="term-preset"]').exists()).toBe(true)
   })
 
   describe('自定义词库', () => {

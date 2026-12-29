@@ -17,7 +17,7 @@ export interface ViewActions {
   setMode(mode: ViewMode): void
   refresh(): void
   retry(): void
-  openSettings(): void
+  openSettings(target?: 'sort'): void
   /** 新建顶层分组；子分组从分组的「⋯」菜单新建 */
   newGroup(): void
   undo(): void
@@ -90,6 +90,7 @@ export function buildToolbar(actions: ViewActions): Toolbar {
     { className: 'gtf-toolbar' },
     seg,
     newGroup,
+    h('button', { className: 'gtf-btn', type: 'button', title: '打开分组排序设置', onClick: () => actions.openSettings('sort') }, '分组排序'),
     h(
       'button',
       { className: 'gtf-btn gtf-btn-with-icon', type: 'button', title: '从 GitHub 重新读取存储库', onClick: () => actions.refresh() },

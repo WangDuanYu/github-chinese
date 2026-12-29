@@ -4,7 +4,7 @@
  * 改为直接经 GroupStore 读写分组、经后台读取存储库列表，界面文字为中文。
  * 根节点与浮层都带不翻译标记（见 ui/h.ts 的 noTranslate），汉化引擎不处理
  */
-import { UNGROUPED_KEY, type GroupsPrefs, type ViewMode } from './config'
+import { UNGROUPED_KEY, type GroupSort, type GroupsPrefs, type ViewMode } from './config'
 import { applyFilter, EMPTY_FILTER, isFiltering, parseFilterFromUrl, type GitHubFilter } from './filters'
 import type { ReposResponse } from './messages'
 import {
@@ -87,6 +87,7 @@ const elementOf = (t: EventTarget | null): Element | null => (t instanceof Eleme
 interface Verdict {
   verdict: 'ok' | 'same' | 'bad'
   message: string
+  side?: 'before' | 'after'
   apply?: () => Promise<void>
 }
 /** 最近一次修改：可撤销一次；撤销后保存撤销本身，再按即重做 */
@@ -109,9 +110,10 @@ type Phase =
 export interface GroupedViewDeps {
   readonly store: GroupStore
   readonly fetchRepos: (owner: string, kind: PageKind, force: boolean) => Promise<ReposResponse>
+  readonly groupSort: () => GroupSort
   readonly prefs: () => GroupsPrefs
   readonly setPrefs: (patch: Partial<GroupsPrefs>) => void
-  readonly openSettings: () => void
+  readonly openSettings: (target?: 'sort') => void
   /** 分组视图显示与否（模式、数据就绪）变化时回调：内容脚本据此暂停自动加载 */
   readonly onModeChange?: () => void
   readonly now?: () => number
@@ -160,7 +162,7 @@ export class GroupedView {
       setMode: mode => this.setMode(mode),
       refresh: () => void this.load(true),
       retry: () => void this.load(true),
-      openSettings: () => deps.openSettings(),
+      openSettings: deps.openSettings,
       newGroup: () => this.openNewGroup(null),
       undo: () => this.undo(),
       groupMenu: (groupId, a) => this.openGroupMenu(groupId, a),
@@ -217,6 +219,12 @@ export class GroupedView {
 
   isListOf(ctx: PageContext, adapter: PageAdapter): boolean {
     return this.adapter === adapter && this.ctx.kind === ctx.kind && this.ctx.owner.toLowerCase() === ctx.owner.toLowerCase()
+  }
+
+  refreshGroupSort(): void {
+    closeAllMenus()
+    this.endDrag()
+    this.renderBody()
   }
 
   /** GitHub 的筛选改了地址：按新筛选重绘，保留已读取的列表、撤销与提示 */
@@ -459,6 +467,10 @@ export class GroupedView {
     openDestinationDialog(`把 ${group.name} 移动到…`, items, target => void this.moveGroupTo(groupId, target))
   }
 
+  private reorderGroup(id: string, target: string, side: 'before' | 'after'): Promise<void> {
+    return this.applyOps([{ op: 'reorder', id, target, side }], { label: '调整分组顺序', flash: id })
+  }
+
   private openGroupMenu(groupId: string, anchor: HTMLElement): void {
     if (this.phase.kind !== 'ready') return
     const { data, state, grouped } = this.phase
@@ -467,9 +479,19 @@ export class GroupedView {
     if (!group || !def) return
     const parentId = def.parent ?? null
     const full = group.depth >= MAX_DEPTH
+    const orderItems: MenuItem[] = []
+    if (this.deps.groupSort() === 'custom') {
+      const siblings = childrenOf(state.groups, parentId)
+      const index = siblings.indexOf(def)
+      const prev = siblings[index - 1]
+      const next = siblings[index + 1]
+      if (prev) orderItems.push({ label: '上移', onSelect: () => void this.reorderGroup(groupId, prev.id, 'before') })
+      if (next) orderItems.push({ label: '下移', onSelect: () => void this.reorderGroup(groupId, next.id, 'after') })
+    }
     openMenu(anchor, [
       { label: '新建子分组', disabled: full, note: full ? `最多 ${MAX_DEPTH} 层` : undefined, onSelect: () => this.openNewGroup(groupId) },
       { label: '移动到…', onSelect: () => this.openMoveGroup(groupId) },
+      ...orderItems,
       {
         label: '添加存储库…',
         onSelect: () =>
@@ -648,6 +670,19 @@ export class GroupedView {
     const group = state.groups.find(g => g.id === d.id)
     if (!group) return { verdict: 'same', message: '' }
     if (key === UNGROUPED_KEY) return { verdict: 'bad', message: `分组不能放进${UNGROUPED_NAME}。要成为顶层分组，请放到顶部的条上。` }
+    // 自定义模式拖到同级分组时占据目标位置，改层级仍可用「移动到…」。
+    if (this.deps.groupSort() === 'custom' && key !== TOP_KEY && key !== group.id) {
+      const targetGroup = state.groups.find(g => g.id === key)
+      if (targetGroup && targetGroup.parent === group.parent) {
+        const side = state.groups.indexOf(group) < state.groups.indexOf(targetGroup) ? 'after' : 'before'
+        return {
+          verdict: 'ok',
+          side,
+          message: `把 ${group.name} 移到 ${targetGroup.name} ${side === 'before' ? '之前' : '之后'}`,
+          apply: () => this.reorderGroup(group.id, key, side)
+        }
+      }
+    }
     const parent = key === TOP_KEY ? null : key
     const problem = moveGroupProblem(state.groups, group.id, parent)
     if (problem === 'current' || problem === 'self') return { verdict: 'same', message: '' }
@@ -694,7 +729,7 @@ export class GroupedView {
 
   private setDropTarget(target: HTMLElement | null): Verdict | null {
     if (target === this.dropTarget) return this.dropVerdict
-    this.dropTarget?.classList.remove('gtf-drop-target', 'gtf-drop-invalid')
+    this.dropTarget?.classList.remove('gtf-drop-target', 'gtf-drop-invalid', 'gtf-drop-before', 'gtf-drop-after')
     this.dropTarget = target
     this.dropVerdict = null
     if (!target) {
@@ -702,7 +737,7 @@ export class GroupedView {
       return null
     }
     const v = (this.dropVerdict = this.judge(target))
-    if (v.verdict === 'ok') target.classList.add('gtf-drop-target')
+    if (v.verdict === 'ok') target.classList.add(v.side ? `gtf-drop-${v.side}` : 'gtf-drop-target')
     if (v.verdict === 'bad') target.classList.add('gtf-drop-invalid')
     if (v.verdict === 'same') this.toaster?.hideHint()
     else (this.toaster ??= new Toaster()).hint(v.verdict === 'ok' ? 'ok' : 'bad', v.message)
@@ -857,7 +892,8 @@ export class GroupedView {
     const p = this.phase
     if (p.kind === 'loading') return renderLoading(this.body)
     if (p.kind === 'error') return renderError(this.body, p.error, this.actions)
-    renderGroups(this.body, applyFilter(p.grouped, this.urlFilter), this.prefs.collapsed, isFiltering(this.urlFilter), this.actions)
+    const visible = applyFilter(p.grouped, this.urlFilter, this.deps.groupSort())
+    renderGroups(this.body, visible, this.prefs.collapsed, isFiltering(this.urlFilter), this.actions)
   }
 
   /** 测试用：当前阶段 */

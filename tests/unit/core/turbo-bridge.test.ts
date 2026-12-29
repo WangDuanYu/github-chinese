@@ -1652,6 +1652,7 @@ describe('与控制器一起：排除路径', () => {
         customTimeFormat: 'YYYY-MM-DD HH:mm',
         translateTitle: true,
         paymentForm: true,
+        termReplacements: {},
         excludedPaths,
         language: 'auto',
         uiLanguage: 'auto',

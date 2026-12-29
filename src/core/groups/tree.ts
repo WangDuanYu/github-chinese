@@ -105,9 +105,13 @@ export function groupRepos(repos: readonly RepoSummary[], state: OwnerGroups): G
   const build = (parent: string | null, depth: number): RepoGroup[] =>
     depth > MAX_DEPTH
       ? []
-      : childrenOf(state.groups, parent)
-          .map(g => ({ id: g.id, name: g.name, depth, repos: (lists.get(g.id) ?? []).sort(byName), children: build(g.id, depth + 1) }))
-          .sort(byName)
+      : childrenOf(state.groups, parent).map(g => ({
+          id: g.id,
+          name: g.name,
+          depth,
+          repos: (lists.get(g.id) ?? []).sort(byName),
+          children: build(g.id, depth + 1)
+        }))
   ungrouped.sort(byName)
   return { groups: build(null, 1), ungrouped }
 }

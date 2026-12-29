@@ -59,7 +59,7 @@ async function flush(): Promise<void> {
 async function chooseBackend(wrapper: VueWrapper, index: number): Promise<void> {
   // data-test 在原生控件（下拉按钮）上；分组标签里只有这一个下拉框
   await wrapper.get('[data-test="groups-backend"]').trigger('click')
-  await wrapper.findAll('.ui-select [role="option"]')[index]!.trigger('click')
+  await wrapper.findAll('[data-test="groups-storage"] [role="option"]')[index]!.trigger('click')
   await settle()
 }
 

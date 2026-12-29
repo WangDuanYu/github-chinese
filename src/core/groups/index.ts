@@ -33,7 +33,7 @@ export interface RepoGroupsOptions {
   readonly loadConfig?: () => Promise<GroupsConfig>
   readonly loadPrefs?: () => Promise<GroupsPrefs>
   readonly savePrefs?: (prefs: GroupsPrefs) => Promise<unknown>
-  readonly openSettings?: () => void
+  readonly openSettings?: GroupedViewDeps['openSettings']
   readonly watchConfig?: (callback: (config: GroupsConfig) => void) => () => void
   readonly href?: () => string
 }
@@ -58,8 +58,8 @@ async function requestRepos(owner: string, kind: PageKind, force: boolean): Prom
   return { ok: false, error: { kind: 'other', status: 0, message: '后台没有应答，请刷新页面后重试。' } }
 }
 
-function openGroupsSettings(): void {
-  const message: GroupsRequest = { type: 'ghp:groups-options' }
+function openGroupsSettings(target?: 'sort'): void {
+  const message: GroupsRequest = { type: 'ghp:groups-options', target }
   browser.runtime.sendMessage(message).catch(() => undefined)
 }
 
@@ -86,6 +86,7 @@ export function createRepoGroups(doc: Document, options: RepoGroupsOptions): Rep
   const deps = (): GroupedViewDeps => ({
     store: (store ??= getGroupStore()),
     fetchRepos: options.fetchRepos ?? requestRepos,
+    groupSort: () => config.groupSort,
     prefs: () => prefs,
     setPrefs: patch => {
       prefs = { ...prefs, ...patch }
@@ -186,7 +187,9 @@ export function createRepoGroups(doc: Document, options: RepoGroupsOptions): Rep
   }
 
   const unwatchConfig = (options.watchConfig ?? watchGroupsConfig)(next => {
+    const sortChanged = next.groupSort !== config.groupSort
     config = next
+    if (sortChanged) activeView?.refreshGroupSort()
     scheduleMount()
     options.onModeChange?.()
   })

@@ -602,6 +602,21 @@ describe('dashboard 静态词条', () => {
       ['Public monitoring adds alerts for generic patterns', '公共监控新增通用模式警报', '公開監控新增通用模式警示'],
       ['Secret scanning adds a detector for Confluent', '机密扫描新增 Confluent 检测器', '機密掃描新增 Confluent 偵測器'],
       [
+        'Secret scanning adds Anthropic and Baseten detectors',
+        '机密扫描新增 Anthropic 和 Baseten 检测器',
+        '機密掃描新增 Anthropic 和 Baseten 偵測器'
+      ],
+      [
+        'Automations cron trigger and more in Copilot for JetBrains',
+        'JetBrains 版 Copilot 新增自动化 cron 触发条件等功能',
+        'JetBrains 版 Copilot 新增自動化 cron 觸發條件等功能'
+      ],
+      [
+        'Secret scanning adds CrowdStrike and GoDaddy detectors',
+        '机密扫描新增 CrowdStrike 和 GoDaddy 检测器',
+        '機密掃描新增 CrowdStrike 和 GoDaddy 偵測器'
+      ],
+      [
         'Per-model token breakdown in the AI usage REST API',
         'AI 使用情况 REST API 中新增按模型分类的额度明细',
         'AI 使用量 REST API 中新增依模型分類的額度明細'
